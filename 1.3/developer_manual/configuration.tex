@@ -1,7 +1,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%% SECTION CONFIGURATIONS %%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 \newcommand{\sectionbreak}{\clearpage}
 
 \setcounter{secnumdepth}{5}
@@ -15,7 +14,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%% LISTINGS CONFIGURATION %%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 \definecolor{mybg}{rgb}{1,1,0.8}
 \definecolor{mygreen}{rgb}{0,0.6,0}
 \definecolor{mygray}{rgb}{0.5,0.5,0.5}
@@ -55,3 +53,21 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%% OTHER CONFIGURATION %%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Horizontal line
+\newcommand{\HRule}{
+  \rule{\linewidth}{0.5mm}
+}
+
+% Color box for comments
+\newcommand{\colorComment}[1]{
+\begin{table}[h]
+    \centering
+    \begin{tabular}{p{0.8\textwidth}}
+        \cellcolor{orange}\begin{center}
+	  #1 \\
+        \end{center}
+        \\
+    \end{tabular}
+\end{table}
+}
