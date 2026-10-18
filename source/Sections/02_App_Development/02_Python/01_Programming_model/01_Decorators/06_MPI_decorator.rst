@@ -103,6 +103,50 @@ supported by adding its corresponding properties file in the folder
 ``$COMPSS_HOME/Runtime/configuration/mpi``.
 
 
+Checkpointing MPI tasks
+-----------------------
+
+A long MPI task can be checkpointed, so that if it crashes it resumes from the
+last saved point instead of starting the simulation again. It applies to tasks
+that invoke a **binary**; mpi4py tasks (``@mpi`` without ``binary``) are not
+checkpointed, and the ``checkpoint`` property is ignored for them.
+
+Choose the backend with the ``checkpoint`` property:
+
+* ``checkpoint=True`` uses **MANA**: transparent, no changes in the MPI binary.
+* ``checkpoint=False`` (default) uses **SCR**: cheaper, but you have to
+  instrument the application with the SCR API.
+
+.. code-block:: python
+    :name: mpi_checkpoint_example
+    :caption: MPI task checkpointed with MANA
+
+    from pycompss.api.mpi import mpi
+
+    @mpi(binary="simulation.bin", runner="mpirun", processes=64, checkpoint=True)
+    @task()
+    def simulation():
+        pass
+
+Checkpointing only happens if the application is launched with
+``--checkpointMPI`` and ``--ckptMPI_dir``, so the same code can be run with and
+without it:
+
+.. code-block:: console
+
+    $ runcompss --checkpointMPI --ckptMPI_dir=/gpfs/scratch/ckpt \
+                --ckptMPI_interval=600 my_application.py
+
+.. WARNING::
+
+    Writing ``interval=`` in the decorator implicitly turns ``checkpoint`` on,
+    so the task switches to MANA. To give a different frequency to an SCR task,
+    keep ``checkpoint=False`` and use ``--ckptMPI_interval``.
+
+See :ref:`Sections/04_Ecosystem/06_Checkpointing:MPI task checkpointing` for the
+step-by-step instructions of each backend.
+
+
 Summary
 -------
 
@@ -123,5 +167,14 @@ defined in curly braces.
 | **processes_per_node** | Integer defining the number of co-allocated MPI processes per node. The ``processes`` value should be multiple of this value            |
 +------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 | **args**               | Args string to be added to end of the execution command of the binary. It can contain python task parameters defined in curly braces.   |
++------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
+| **checkpoint**         | Boolean selecting the MPI checkpointing backend: ``True`` uses MANA (transparent), ``False`` (default) uses SCR                         |
+|                        | (requires instrumenting the application). Only effective with ``--checkpointMPI`` and on binary tasks.                                  |
++------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
+| **interval**           | Integer defining the checkpoint interval in seconds for this task. Overrides ``--ckptMPI_interval``.                                    |
+|                        | Setting it implies ``checkpoint=True`` (MANA).                                                                                          |
++------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
+| **ckpt_iter**          | Integer defining an additional checkpoint every n iterations. Only used by the SCR backend. (Default 0,                                 |
+|                        | disabled)                                                                                                                               |
 +------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 

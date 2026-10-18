@@ -305,3 +305,10 @@ jdk
 systemwide
 ro-crate-inveniordm
 inveniordm
+MANA
+SCR
+libscr
+srun
+OpenMPI
+Lustre
+ckpt
