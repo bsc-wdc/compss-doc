@@ -621,7 +621,7 @@ Execution options, accepted both by ``runcompss`` and ``enqueue_compss``:
 +----------------------------+---------------------------------------------------------------------+
 | ``--ckptMPI_dir=<path>``   | Directory where the checkpoints are stored. Mandatory when          |
 |                            | ``--checkpointMPI`` is used. It must be visible from every node     |
-|                            | running the task (e.g. GPFS or Lustre).                             |
+|                            | running the task (e.g. GPFS).                                       |
 +----------------------------+---------------------------------------------------------------------+
 | ``--ckptMPI_interval=<n>`` | How often a checkpoint is taken, in seconds. Default: 30.           |
 +----------------------------+---------------------------------------------------------------------+
