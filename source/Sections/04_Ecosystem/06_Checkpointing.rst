@@ -312,13 +312,20 @@ Putting the two sequences together:
 .. NOTE::
 
     SCR has many `configuration options
-    <https://scr.readthedocs.io/en/latest/users/config.html>`_ of its own. Be
-    aware that the ones controlling where checkpoints are stored and how often
-    they are taken (``SCR_PREFIX``, ``SCR_CACHE_BASE``, ``SCR_CNTL_BASE``,
-    ``SCR_CHECKPOINT_SECONDS``, ``SCR_CHECKPOINT_INTERVAL``) are set by COMPSs
-    from ``--ckptMPI_dir``, ``--ckptMPI_interval`` and ``ckpt_iter``. Setting
-    them by hand overrides what COMPSs configured and can make two tasks share
-    the same checkpoint.
+    <https://scr.readthedocs.io/en/latest/users/config.html>`_ of its own. The
+    ones controlling where checkpoints are stored and how often they are taken
+    are set by COMPSs for every task, and take precedence over your own values:
+
+    * ``SCR_PREFIX``, from ``--ckptMPI_dir``.
+    * ``SCR_CHECKPOINT_SECONDS``, from ``--ckptMPI_interval`` or ``interval``.
+    * ``SCR_CHECKPOINT_INTERVAL``, from ``ckpt_iter``.
+    * ``SCR_CACHE_BASE`` and ``SCR_CNTL_BASE``: a directory per task, created
+      under the value you set or under ``/dev/shm``.
+    * ``SCR_CACHE_BYPASS=0``, so that a failure while writing a checkpoint
+      does not damage the previous one.
+    * ``SCR_FLUSH=1``, so that every checkpoint is copied to ``--ckptMPI_dir``
+      and a retry on another node can use it. If you set ``SCR_FLUSH``
+      yourself, your value is kept.
 
 Then compile it linking against the SCR library:
 
@@ -639,17 +646,17 @@ Properties of the ``@mpi`` decorator:
 | ``checkpoint``     | ``True`` to use MANA, ``False`` (default) to use SCR.                     |
 +--------------------+---------------------------------------------------------------------------+
 | ``interval``       | Checkpoint interval, in seconds, for this task only. Overrides            |
-|                    | ``--ckptMPI_interval``. **Using it selects MANA**, see the warning below. |
+|                    | ``--ckptMPI_interval``. Selects MANA unless ``checkpoint=False``.         |
 +--------------------+---------------------------------------------------------------------------+
 | ``ckpt_iter``      | Take an additional checkpoint every ``n`` iterations. SCR only.           |
 |                    | Default: ``0`` (disabled).                                                |
 +--------------------+---------------------------------------------------------------------------+
 
-.. WARNING::
+.. NOTE::
 
-    Writing ``interval=`` in the decorator implicitly turns ``checkpoint`` on,
-    so the task switches to MANA. To give a different frequency to an SCR task,
-    keep ``checkpoint=False`` and use ``--ckptMPI_interval``.
+    Writing ``interval=`` in the decorator turns ``checkpoint`` on, so the task
+    uses MANA, unless ``checkpoint=False`` is also given: then the task keeps
+    SCR and is checkpointed with that interval.
 
 
 Frequently asked questions

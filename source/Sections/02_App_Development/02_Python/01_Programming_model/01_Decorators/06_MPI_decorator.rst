@@ -137,11 +137,11 @@ without it:
     $ runcompss --checkpointMPI --ckptMPI_dir=/gpfs/scratch/ckpt \
                 --ckptMPI_interval=600 my_application.py
 
-.. WARNING::
+.. NOTE::
 
-    Writing ``interval=`` in the decorator implicitly turns ``checkpoint`` on,
-    so the task switches to MANA. To give a different frequency to an SCR task,
-    keep ``checkpoint=False`` and use ``--ckptMPI_interval``.
+    Writing ``interval=`` in the decorator turns ``checkpoint`` on, so the task
+    uses MANA, unless ``checkpoint=False`` is also given: then the task keeps
+    SCR and is checkpointed with that interval.
 
 See :ref:`Sections/04_Ecosystem/06_Checkpointing:MPI task checkpointing` for the
 step-by-step instructions of each backend.
@@ -172,7 +172,7 @@ defined in curly braces.
 |                        | (requires instrumenting the application). Only effective with ``--checkpointMPI`` and on binary tasks.                                  |
 +------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 | **interval**           | Integer defining the checkpoint interval in seconds for this task. Overrides ``--ckptMPI_interval``.                                    |
-|                        | Setting it implies ``checkpoint=True`` (MANA).                                                                                          |
+|                        | Setting it implies ``checkpoint=True`` (MANA), unless ``checkpoint=False`` is given.                                                    |
 +------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 | **ckpt_iter**          | Integer defining an additional checkpoint every n iterations. Only used by the SCR backend. (Default 0,                                 |
 |                        | disabled)                                                                                                                               |
