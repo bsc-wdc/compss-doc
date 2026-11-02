@@ -400,7 +400,7 @@ Next, we provide detailed information about the ``enqueue_compss`` command:
                                                 Default: Mandatory when --checkpointMPI is set
         --ckptMPI_interval=<int>                Default checkpoint interval in seconds for MPI tasks. Used when
                                                 @mpi(interval=) is not explicitly set.
-                                                Default: 30
+                                                Default: 300
         --ckptMPI_keep                          Keep the MANA checkpoints (mana_ckpt_* in --ckptMPI_dir) when the
                                                 application ends successfully. They are always kept when it fails,
                                                 so that a new execution can resume from them.

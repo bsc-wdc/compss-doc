@@ -630,7 +630,7 @@ Execution options, accepted both by ``runcompss`` and ``enqueue_compss``:
 |                            | ``--checkpointMPI`` is used. It must be visible from every node     |
 |                            | running the task (e.g. GPFS).                                       |
 +----------------------------+---------------------------------------------------------------------+
-| ``--ckptMPI_interval=<n>`` | How often a checkpoint is taken, in seconds. Default: 30.           |
+| ``--ckptMPI_interval=<n>`` | How often a checkpoint is taken, in seconds. Default: 300.          |
 +----------------------------+---------------------------------------------------------------------+
 | ``--ckptMPI_keep``         | Keep the MANA checkpoints when the application ends successfully.   |
 |                            | By default they are removed on success, and kept when it fails so   |
