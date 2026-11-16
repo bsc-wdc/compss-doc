@@ -305,6 +305,8 @@ jdk
 systemwide
 ro-crate-inveniordm
 inveniordm
+MANA
+SCR
 Dockerized
 unicore
 Apptainer
