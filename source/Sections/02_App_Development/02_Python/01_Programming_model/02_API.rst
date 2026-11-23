@@ -14,7 +14,8 @@ Synchronization
 
 The main program of the application is a sequential code that contains
 calls to the selected tasks. In addition, when synchronizing for task
-data from the main program, there exist six API functions that can be invoked:
+data from the main program, there exist eight API functions that can be
+invoked:
 
 compss_open(file_name, mode='r')
    Similar to the Python *open()* call.
@@ -59,6 +60,21 @@ compss_wait_on(\*obj, mode="r" | "rw")
    returned object. It is possible to wait on a list of objects. In this
    particular case, it will synchronize all future objects contained in
    the list recursively.
+
+compss_wait_on_any(collection, mode="r" | "rw")
+   Waits until any of the future objects contained in *collection* becomes
+   available and returns it, without waiting for the rest of the tasks to
+   complete. It is therefore useful to obtain the result of the fastest task
+   as soon as it is ready. It can have an optional string parameter *mode*,
+   which defaults to *rw*, with the same meaning as in *compss_wait_on*.
+
+compss_wait_on_generator(collection, mode="r" | "rw")
+   Returns an iterator that yields the future objects contained in
+   *collection* as they become available, that is, in completion order
+   instead of submission order. It allows to start processing each result
+   as soon as its task finishes, rather than waiting for all of them.
+   It can have an optional string parameter *mode*, which defaults to *rw*,
+   with the same meaning as in *compss_wait_on*.
 
 
 To illustrate the use of the aforementioned API functions, the following
@@ -153,6 +169,59 @@ The corresponding task definition for the example above would be
             ...
 
             l = compss_wait_on(l)
+
+
+Synchronization in Completion Order
+"""""""""""""""""""""""""""""""""""
+
+Both *compss_wait_on* and *compss_barrier* wait for every task of interest to
+finish before the main program continues. When the results can be processed
+independently, it is possible to proceed as soon as each one is ready.
+
+*compss_wait_on_any* (:numref:`wait_on_any_python`) returns the result of the
+first task that finishes, without waiting for the remaining ones.
+
+.. code-block:: python
+    :name: wait_on_any_python
+    :caption: compss_wait_on_any example
+
+    from pycompss.api.task import task
+    from pycompss.api.api import compss_wait_on_any
+
+    @task(returns=1)
+    def sleep_task(task_id, seconds):
+        import time
+        time.sleep(seconds)
+        return task_id
+
+    if __name__=='__main__':
+        futures = [sleep_task(i, s) for i, s in enumerate([10, 5, 15])]
+        # Returns after about 5 seconds, with the result of task 1
+        print(compss_wait_on_any(futures))
+
+*compss_wait_on_generator* (:numref:`wait_on_generator_python`) iterates over
+all the results, yielding each one as its task finishes. Note that the
+objects are obtained in completion order, which does not need to match the
+order in which the tasks were submitted.
+
+.. code-block:: python
+    :name: wait_on_generator_python
+    :caption: compss_wait_on_generator example
+
+    from pycompss.api.task import task
+    from pycompss.api.api import compss_wait_on_generator
+
+    @task(returns=1)
+    def sleep_task(task_id, seconds):
+        import time
+        time.sleep(seconds)
+        return task_id
+
+    if __name__=='__main__':
+        futures = [sleep_task(i, s) for i, s in enumerate([15, 1, 5])]
+        # Prints 1, 2 and 0: the shortest task first
+        for result in compss_wait_on_generator(futures):
+            print(result)
 
 .. IMPORTANT::
 
@@ -400,6 +469,12 @@ used in the main program of a COMPSs Python application.
     |                 | compss_barrier_group(group_name)             | Wait for all tasks that belong to *group_name* group submitted before the barrier.      |
     |                 +----------------------------------------------+-----------------------------------------------------------------------------------------+
     |                 | compss_wait_on(\*obj, mode="r" | "rw")       | Synchronizes for the last version of an object (or a list of objects) and returns it.   |
+    |                 +----------------------------------------------+-----------------------------------------------------------------------------------------+
+    |                 | compss_wait_on_any(collection,               | Waits for the first object of *collection* to be available and returns it, without      |
+    |                 | mode="r" | "rw")                             | waiting for the rest of the tasks to complete.                                          |
+    |                 +----------------------------------------------+-----------------------------------------------------------------------------------------+
+    |                 | compss_wait_on_generator(collection,         | Returns an iterator that yields the objects of *collection* as they become available,   |
+    |                 | mode="r" | "rw")                             | in completion order instead of submission order.                                        |
     +-----------------+----------------------------------------------+-----------------------------------------------------------------------------------------+
     | File/Object     | compss_delete_file(\*file_name)              | Notifies the runtime to remove the given file/s.                                        |
     | deletion        +----------------------------------------------+-----------------------------------------------------------------------------------------+
