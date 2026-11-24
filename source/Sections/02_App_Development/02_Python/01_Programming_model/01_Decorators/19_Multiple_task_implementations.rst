@@ -1,5 +1,5 @@
-@implements
-===========
+@implement
+==========
 
 As in Java COMPSs applications, it is possible to define multiple
 implementations for each task. In particular, a programmer can define a

@@ -236,7 +236,7 @@ definition of different versions for a tasks. The following code shows
 an IDL file where a function has two implementations, with their
 corresponding constraints. It show an example where the
 *multiplyBlocks_GPU* is defined as a implementation of *multiplyBlocks*
-using the annotation/decoration *@Implements*. It also shows how to set
+using the annotation/decoration *@Implement*. It also shows how to set
 a processor constraint which requires a GPU processor and a CPU core for
 managing the offloading of the computation to the GPU.
 
@@ -253,7 +253,7 @@ managing the offloading of the computation to the GPU.
             @Constraints(processors={
                    @Processor(ProcessorType=CPU, ComputingUnits=1)});
                    @Processor(ProcessorType=GPU, ComputingUnits=1)});
-            @Implements(multiplyBlocks);
+            @Implement(multiplyBlocks);
             void multiplyBlocks_GPU(inout Block block1,
                                     in Block block2,
                                     in Block block3);
