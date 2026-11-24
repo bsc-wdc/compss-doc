@@ -38,7 +38,7 @@ The programming model for Python is structured in the following sections:
 
                     .. grid-item-card::
 
-                        :ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/19_Multiple_task_implementations:@implements`
+                        :ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/19_Multiple_task_implementations:@implement`
 
             .. grid-item::
                 :columns: 2
