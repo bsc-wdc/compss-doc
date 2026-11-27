@@ -49,6 +49,27 @@ The parameter metadata is available from the *pycompss* library
 
     from pycompss.api.parameter import *
 
+Parameter Cache
+^^^^^^^^^^^^^^^
+
+The user can define that a parameter should be cached by the runtime by using the ``Cache``
+property within the explicit metadata definition of the parameter.
+When a parameter is cached, the next task that requires the same parameter will find it
+in the cache and not deserialize it from file.
+
+Task return values can also be cached by defining ``cache_returns=True``.
+
+.. code-block:: python
+    :name: task_parameter_cache_python
+    :caption: Python task example with parameter cache
+
+    from pycompss.api.task import task
+    from pycompss.api.parameter import Cache
+
+    @task(data={Cache: True})
+    def heavy_computation(data):
+        # This task will be skipped if 'data' has been processed before
+        ...
 
 Objects
 ^^^^^^^
