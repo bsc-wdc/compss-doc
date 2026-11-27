@@ -36,27 +36,31 @@ dependency graph.
     :caption: Python task *priority* example
 
     @task(priority=True)
-    def func():
+    def critical_path_task():
         ...
 
-Moreover, the user can also mark a task as distributed with the
-*is_distributed* argument or as replicated with the *is_replicated*
-argument (:numref:`task_isdistributed_isreplicated_python`). When a task is marked with *is_distributed=True*, the method
-must be scheduled in a forced round robin among the available resources.
-On the other hand, when a task is marked with *is_replicated=True*, the
-method must be executed in all the worker nodes when invoked from the
-main application. The default value for these parameters is False.
+Moreover, the user can control the distribution of tasks across the infrastructure using the following hints:
+
+*   **Distributed Tasks (``is_distributed=True``):** 
+    Forces the runtime to schedule the task using a round-robin strategy among the available resources. This is particularly useful for **load balancing** when executing multiple instances of a computationally intensive task that does not depend on large local data, ensuring that no single worker becomes a bottleneck.
+
+*   **Replicated Tasks (``is_replicated=True``):** 
+    Ensures that the task is executed on **all** available worker nodes. This is typically used for **infrastructure initialization** or data distribution, such as creating a local copy of a configuration file or a read-only dataset on every node before the main computation starts.
+
+The default value for both parameters is ``False``.
 
 .. code-block:: python
     :name: task_isdistributed_isreplicated_python
     :caption: Python task *is_distributed* and *is_replicated* examples
 
+    # Example: Load balancing a heavy computation
     @task(is_distributed=True)
-    def func():
+    def heavy_compute_task(data):
         ...
 
+    # Example: Initializing every worker node
     @task(is_replicated=True)
-    def func2():
+    def init_worker_node():
         ...
 
 On failure task behavior
