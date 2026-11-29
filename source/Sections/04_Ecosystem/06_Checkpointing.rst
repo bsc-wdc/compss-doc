@@ -83,7 +83,9 @@ COMPSs release contains three predefined policies, each leveraging on only one o
     +-----------------------------------+------------------------------------------------------------------------------------+-------------------------+------------------------------------------+
     | Finished Tasks (FT)               | es.bsc.compss.checkpoint.policies.CheckpointPolicyFinishedTasks                    | finished.tasks          | Checkpoints every n finished tasks       |
     +-----------------------------------+------------------------------------------------------------------------------------+-------------------------+------------------------------------------+
-    | Instantiated Tasks Group (ITG)    | es.bsc.compss.checkpoint.policies.CheckpointPolicyInstantiatedGroup                | instantiated.group      | Checkpoints every n instantiated tasks   |
+    | Instantiated Tasks Group (ITG)    | es.bsc.compss.checkpoint.policies.CheckpointPolicyInstantiatedGroup                | instantiated.group      | Groups each n consecutively instantiated |
+    |                                   |                                                                                    |                         | tasks and checkpoints the outputs of a   |
+    |                                   |                                                                                    |                         | group as its tasks finish                |
     +-----------------------------------+------------------------------------------------------------------------------------+-------------------------+------------------------------------------+
 
 In order to use checkpointing it is needed to specify three flags in the ``enqueue_compss`` and ``runcompss``. These are:
