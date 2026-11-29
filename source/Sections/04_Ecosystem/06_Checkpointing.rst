@@ -154,7 +154,8 @@ checkpoint more often.
 .. IMPORTANT::
 
     Checkpointing applies to ``@mpi`` tasks that invoke a **binary**, that is,
-    those declaring the ``binary`` property. Tasks written with mpi4py (``@mpi``
+    those declaring the ``binary`` property, and to ``@mpmd_mpi`` tasks (see
+    `Checkpointing @mpmd_mpi tasks`_). Tasks written with mpi4py (``@mpi``
     without ``binary``) are executed by a different mechanism and are **not**
     checkpointed: the ``checkpoint`` property is accepted but ignored for them,
     and the task runs normally without saving any state.
@@ -645,6 +646,47 @@ nothing happened: the task simply took longer to finish.
     the few kilobytes of state this example actually needs.
 
 
+Checkpointing @mpmd_mpi tasks
+=============================
+
+Tasks defined with
+:ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/07_MPMD_MPI_decorator:@mpmd_mpi`
+are checkpointed in the same way, and accept the same ``checkpoint``,
+``interval`` and ``ckpt_iter`` properties as ``@mpi``. They apply to the whole
+task, that is, to all of its programs at once:
+
+.. code-block:: python
+    :name: mpmd_mpi_checkpoint_task
+    :caption: MPMD MPI task checkpointed with MANA
+
+    from pycompss.api.mpmd_mpi import mpmd_mpi
+    from pycompss.api.task import task
+
+    @mpmd_mpi(runner="mpirun",
+              programs=[
+                   dict(binary="fluid.bin", processes=7),
+                   dict(binary="solid.bin", processes=3)
+              ],
+              checkpoint=True)
+    @task()
+    def coupled_simulation():
+        pass
+
+The application is launched with ``--checkpointMPI`` and ``--ckptMPI_dir``, as
+with ``@mpi``. If the task fails, COMPSs relaunches all of its programs and
+the task resumes from its last checkpoint.
+
+* With **MANA** (``checkpoint=True``), every program is launched under MANA and
+  each checkpoint contains all the processes of the task. The binaries are used
+  as they are.
+* With **SCR** (``checkpoint=False``), **every** program of the task must be
+  instrumented with SCR. ``SCR_Init`` and the checkpoint calls are collective
+  over all the processes of the task (``MPI_COMM_WORLD``), so a program that
+  does not call them makes the task hang. All the programs share the same
+  ``SCR_PREFIX``, so their file names must not collide: include the rank in
+  ``MPI_COMM_WORLD`` in them, for instance.
+
+
 Options reference
 =================
 
@@ -667,7 +709,7 @@ Execution options, accepted both by ``runcompss`` and ``enqueue_compss``:
 |                            | it fails so that a new execution can resume from them.              |
 +----------------------------+---------------------------------------------------------------------+
 
-Properties of the ``@mpi`` decorator:
+Properties of the ``@mpi`` and ``@mpmd_mpi`` decorators:
 
 +--------------------+---------------------------------------------------------------------------+
 | Property           | Description                                                               |
