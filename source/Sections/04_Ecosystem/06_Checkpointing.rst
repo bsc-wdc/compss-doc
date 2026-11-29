@@ -320,12 +320,34 @@ Putting the two sequences together:
     * ``SCR_CHECKPOINT_SECONDS``, from ``--ckptMPI_interval`` or ``interval``.
     * ``SCR_CHECKPOINT_INTERVAL``, from ``ckpt_iter``.
     * ``SCR_CACHE_BASE`` and ``SCR_CNTL_BASE``: a directory per task, created
-      under the value you set or under ``/dev/shm``.
-    * ``SCR_CACHE_BYPASS=0``, so that a failure while writing a checkpoint
-      does not damage the previous one.
-    * ``SCR_FLUSH=1``, so that every checkpoint is copied to ``--ckptMPI_dir``
-      and a retry on another node can use it. If you set ``SCR_FLUSH``
-      yourself, your value is kept.
+      under the value you set or under ``/dev/shm``. When the task ends
+      successfully, COMPSs removes them from the node that launched the task.
+      On the other nodes of the task they are left to the cleanup of the job,
+      such as the epilog of the queue system.
+    * ``SCR_CACHE_BYPASS=0``, so that every checkpoint is first written to the
+      memory of the nodes and a failure while writing it does not damage the
+      previous one.
+
+    COMPSs also sets these defaults, so that every checkpoint is protected with
+    XOR redundancy among the nodes of the task (SCR can rebuild the part of a
+    lost node from the others) and copied to ``--ckptMPI_dir`` in the
+    background, while the application goes on:
+
+    * ``SCR_COPY_TYPE=XOR``
+    * ``SCR_FLUSH=1``
+    * ``SCR_FLUSH_ASYNC=1``
+    * ``SCR_FLUSH_TYPE=PTHREAD``
+
+    If you set any of these four variables in the environment of the workers,
+    your value is kept instead.
+
+.. WARNING::
+
+    ``SCR_PREFIX_SIZE=2`` (keep only the last two checkpoints in
+    ``--ckptMPI_dir``) is only safe if your application saves each checkpoint
+    in its own directory, for instance ``$SCR_PREFIX/ckpt.<step>/``. If every
+    checkpoint uses the same file names, as in the complete example below,
+    removing an old checkpoint can also remove the files of the newest one.
 
 Then compile it linking against the SCR library:
 
@@ -370,6 +392,14 @@ the default, so nothing special is needed in the decorator:
                 --ckptMPI_dir=/gpfs/scratch/my_project/ckpt \
                 --ckptMPI_interval=600 \
                 my_application.py
+
+.. NOTE::
+
+    With MANA and with SCR, the checkpoints in ``--ckptMPI_dir`` are removed
+    when the application ends successfully, so the next execution starts from
+    the beginning. Use ``--ckptMPI_keep`` to keep them. When the application
+    fails they are kept, and launching it again with the same ``--ckptMPI_dir``
+    resumes every task from its last checkpoint.
 
 
 A complete example
@@ -632,10 +662,9 @@ Execution options, accepted both by ``runcompss`` and ``enqueue_compss``:
 +----------------------------+---------------------------------------------------------------------+
 | ``--ckptMPI_interval=<n>`` | How often a checkpoint is taken, in seconds. Default: 300.          |
 +----------------------------+---------------------------------------------------------------------+
-| ``--ckptMPI_keep``         | Keep the MANA checkpoints when the application ends successfully.   |
-|                            | By default they are removed on success, and kept when it fails so   |
-|                            | that a new execution can resume from them. It does not affect SCR:  |
-|                            | SCR checkpoints are never removed automatically.                    |
+| ``--ckptMPI_keep``         | Keep the MANA and SCR checkpoints when the application ends         |
+|                            | successfully. By default they are removed on success, and kept when |
+|                            | it fails so that a new execution can resume from them.              |
 +----------------------------+---------------------------------------------------------------------+
 
 Properties of the ``@mpi`` decorator:
@@ -681,8 +710,13 @@ In that case COMPSs detects that the MANA checkpoint is incomplete and starts
 the task again from the beginning, instead of failing on every retry.
 
 **How do I force a run to start from the beginning?**
-Delete the checkpoint directory. With SCR, that is not enough: SCR also keeps a
-copy in the local memory of each node, so remove it there too:
+After an execution that ended successfully there is nothing to do, unless you
+used ``--ckptMPI_keep``: its checkpoints are already removed. After one that
+failed, delete the checkpoint directory before launching again, for instance
+when you change the input or the parameters of the application. With SCR, also
+remove the copy that SCR keeps in the local memory of each node (COMPSs only
+removes it when the task ends successfully, and only on the node that launched
+it):
 
 .. code-block:: console
 

@@ -165,9 +165,9 @@ parameters are grouped in *Runtime configuration*, *Tools enablers* and
         --ckptMPI_interval=<int>                Default checkpoint interval in seconds for MPI tasks. Used when
                                                 @mpi(interval=) is not explicitly set.
                                                 Default: 300
-        --ckptMPI_keep                          Keep the MANA checkpoints (mana_ckpt_* in --ckptMPI_dir) when the
-                                                application ends successfully. They are always kept when it fails,
-                                                so that a new execution can resume from them.
+        --ckptMPI_keep                          Keep the MANA and SCR checkpoints (mana_ckpt_* and scr_ckpt_* in
+                                                --ckptMPI_dir) when the application ends successfully. They are always
+                                                kept when it fails, so that a new execution can resume from them.
                                                 Default: removed on success
         --library_path=<path>                   Non-standard directories to search for libraries (e.g. Java JVM library, Python library, C binding library)
                                                 Default: Working Directory
