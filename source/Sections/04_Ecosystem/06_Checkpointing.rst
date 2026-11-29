@@ -83,7 +83,9 @@ COMPSs release contains three predefined policies, each leveraging on only one o
     +-----------------------------------+------------------------------------------------------------------------------------+-------------------------+------------------------------------------+
     | Finished Tasks (FT)               | es.bsc.compss.checkpoint.policies.CheckpointPolicyFinishedTasks                    | finished.tasks          | Checkpoints every n finished tasks       |
     +-----------------------------------+------------------------------------------------------------------------------------+-------------------------+------------------------------------------+
-    | Instantiated Tasks Group (ITG)    | es.bsc.compss.checkpoint.policies.CheckpointPolicyInstantiatedGroup                | instantiated.group      | Checkpoints every n instantiated tasks   |
+    | Instantiated Tasks Group (ITG)    | es.bsc.compss.checkpoint.policies.CheckpointPolicyInstantiatedGroup                | instantiated.group      | Groups each n consecutively instantiated |
+    |                                   |                                                                                    |                         | tasks and checkpoints the outputs of a   |
+    |                                   |                                                                                    |                         | group as its tasks finish                |
     +-----------------------------------+------------------------------------------------------------------------------------+-------------------------+------------------------------------------+
 
 In order to use checkpointing it is needed to specify three flags in the ``enqueue_compss`` and ``runcompss``. These are:
@@ -154,7 +156,8 @@ checkpoint more often.
 .. IMPORTANT::
 
     Checkpointing applies to ``@mpi`` tasks that invoke a **binary**, that is,
-    those declaring the ``binary`` property. Tasks written with mpi4py (``@mpi``
+    those declaring the ``binary`` property, and to ``@mpmd_mpi`` tasks (see
+    `Checkpointing @mpmd_mpi tasks`_). Tasks written with mpi4py (``@mpi``
     without ``binary``) are executed by a different mechanism and are **not**
     checkpointed: the ``checkpoint`` property is accepted but ignored for them,
     and the task runs normally without saving any state.
@@ -320,12 +323,34 @@ Putting the two sequences together:
     * ``SCR_CHECKPOINT_SECONDS``, from ``--ckptMPI_interval`` or ``interval``.
     * ``SCR_CHECKPOINT_INTERVAL``, from ``ckpt_iter``.
     * ``SCR_CACHE_BASE`` and ``SCR_CNTL_BASE``: a directory per task, created
-      under the value you set or under ``/dev/shm``.
-    * ``SCR_CACHE_BYPASS=0``, so that a failure while writing a checkpoint
-      does not damage the previous one.
-    * ``SCR_FLUSH=1``, so that every checkpoint is copied to ``--ckptMPI_dir``
-      and a retry on another node can use it. If you set ``SCR_FLUSH``
-      yourself, your value is kept.
+      under the value you set or under ``/dev/shm``. When the task ends
+      successfully, COMPSs removes them from the node that launched the task.
+      On the other nodes of the task they are left to the cleanup of the job,
+      such as the epilog of the queue system.
+    * ``SCR_CACHE_BYPASS=0``, so that every checkpoint is first written to the
+      memory of the nodes and a failure while writing it does not damage the
+      previous one.
+
+    COMPSs also sets these defaults, so that every checkpoint is protected with
+    XOR redundancy among the nodes of the task (SCR can rebuild the part of a
+    lost node from the others) and copied to ``--ckptMPI_dir`` in the
+    background, while the application goes on:
+
+    * ``SCR_COPY_TYPE=XOR``
+    * ``SCR_FLUSH=1``
+    * ``SCR_FLUSH_ASYNC=1``
+    * ``SCR_FLUSH_TYPE=PTHREAD``
+
+    If you set any of these four variables in the environment of the workers,
+    your value is kept instead.
+
+.. WARNING::
+
+    ``SCR_PREFIX_SIZE=2`` (keep only the last two checkpoints in
+    ``--ckptMPI_dir``) is only safe if your application saves each checkpoint
+    in its own directory, for instance ``$SCR_PREFIX/ckpt.<step>/``. If every
+    checkpoint uses the same file names, as in the complete example below,
+    removing an old checkpoint can also remove the files of the newest one.
 
 Then compile it linking against the SCR library:
 
@@ -370,6 +395,14 @@ the default, so nothing special is needed in the decorator:
                 --ckptMPI_dir=/gpfs/scratch/my_project/ckpt \
                 --ckptMPI_interval=600 \
                 my_application.py
+
+.. NOTE::
+
+    With MANA and with SCR, the checkpoints in ``--ckptMPI_dir`` are removed
+    when the application ends successfully, so the next execution starts from
+    the beginning. Use ``--ckptMPI_keep`` to keep them. When the application
+    fails they are kept, and launching it again with the same ``--ckptMPI_dir``
+    resumes every task from its last checkpoint.
 
 
 A complete example
@@ -615,6 +648,47 @@ nothing happened: the task simply took longer to finish.
     the few kilobytes of state this example actually needs.
 
 
+Checkpointing @mpmd_mpi tasks
+=============================
+
+Tasks defined with
+:ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/07_MPMD_MPI_decorator:@mpmd_mpi`
+are checkpointed in the same way, and accept the same ``checkpoint``,
+``interval`` and ``ckpt_iter`` properties as ``@mpi``. They apply to the whole
+task, that is, to all of its programs at once:
+
+.. code-block:: python
+    :name: mpmd_mpi_checkpoint_task
+    :caption: MPMD MPI task checkpointed with MANA
+
+    from pycompss.api.mpmd_mpi import mpmd_mpi
+    from pycompss.api.task import task
+
+    @mpmd_mpi(runner="mpirun",
+              programs=[
+                   dict(binary="fluid.bin", processes=7),
+                   dict(binary="solid.bin", processes=3)
+              ],
+              checkpoint=True)
+    @task()
+    def coupled_simulation():
+        pass
+
+The application is launched with ``--checkpointMPI`` and ``--ckptMPI_dir``, as
+with ``@mpi``. If the task fails, COMPSs relaunches all of its programs and
+the task resumes from its last checkpoint.
+
+* With **MANA** (``checkpoint=True``), every program is launched under MANA and
+  each checkpoint contains all the processes of the task. The binaries are used
+  as they are.
+* With **SCR** (``checkpoint=False``), **every** program of the task must be
+  instrumented with SCR. ``SCR_Init`` and the checkpoint calls are collective
+  over all the processes of the task (``MPI_COMM_WORLD``), so a program that
+  does not call them makes the task hang. All the programs share the same
+  ``SCR_PREFIX``, so their file names must not collide: include the rank in
+  ``MPI_COMM_WORLD`` in them, for instance.
+
+
 Options reference
 =================
 
@@ -632,13 +706,12 @@ Execution options, accepted both by ``runcompss`` and ``enqueue_compss``:
 +----------------------------+---------------------------------------------------------------------+
 | ``--ckptMPI_interval=<n>`` | How often a checkpoint is taken, in seconds. Default: 300.          |
 +----------------------------+---------------------------------------------------------------------+
-| ``--ckptMPI_keep``         | Keep the MANA checkpoints when the application ends successfully.   |
-|                            | By default they are removed on success, and kept when it fails so   |
-|                            | that a new execution can resume from them. It does not affect SCR:  |
-|                            | SCR checkpoints are never removed automatically.                    |
+| ``--ckptMPI_keep``         | Keep the MANA and SCR checkpoints when the application ends         |
+|                            | successfully. By default they are removed on success, and kept when |
+|                            | it fails so that a new execution can resume from them.              |
 +----------------------------+---------------------------------------------------------------------+
 
-Properties of the ``@mpi`` decorator:
+Properties of the ``@mpi`` and ``@mpmd_mpi`` decorators:
 
 +--------------------+---------------------------------------------------------------------------+
 | Property           | Description                                                               |
@@ -681,8 +754,13 @@ In that case COMPSs detects that the MANA checkpoint is incomplete and starts
 the task again from the beginning, instead of failing on every retry.
 
 **How do I force a run to start from the beginning?**
-Delete the checkpoint directory. With SCR, that is not enough: SCR also keeps a
-copy in the local memory of each node, so remove it there too:
+After an execution that ended successfully there is nothing to do, unless you
+used ``--ckptMPI_keep``: its checkpoints are already removed. After one that
+failed, delete the checkpoint directory before launching again, for instance
+when you change the input or the parameters of the application. With SCR, also
+remove the copy that SCR keeps in the local memory of each node (COMPSs only
+removes it when the task ends successfully, and only on the node that launched
+it):
 
 .. code-block:: console
 

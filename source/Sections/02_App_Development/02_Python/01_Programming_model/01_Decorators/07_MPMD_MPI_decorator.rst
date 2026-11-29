@@ -85,6 +85,10 @@ an ``FILE_OUT_STDOUT`` param:
 
 Other parameters of *@mpmd_mpi* decorator such as ``working_dir``, ``fail_by_exit_value``, ``processes_per_node``, have the same behaviors as in *@mpi*.
 
+*@mpmd_mpi* tasks can also be checkpointed with MANA or SCR, through the ``checkpoint``, ``interval`` and ``ckpt_iter``
+parameters, as described in
+:ref:`Sections/04_Ecosystem/06_Checkpointing:Checkpointing @mpmd_mpi tasks`.
+
 
 Summary
 -------
@@ -104,4 +108,10 @@ defined in curly braces.
 | **fail_by_exit_value** | If set to 'False', and ``returns`` value of the 'task' definition is 'int', exit code of the MPI command will be returned.              |
 +------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 | **programs**           | List of single MPI program dictionaries where program specific parameters (``binary``, ``processes``, ``args``) are defined.            |
++------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
+| **checkpoint**         | ``True`` to checkpoint the task with MANA, ``False`` (default) to use SCR. Only with ``--checkpointMPI``.                               |
++------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
+| **interval**           | Checkpoint interval in seconds for this task. Overrides ``--ckptMPI_interval``. Selects MANA unless ``checkpoint=False``.               |
++------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
+| **ckpt_iter**          | Take an additional checkpoint every ``n`` iterations (SCR only). Default: ``0`` (disabled).                                             |
 +------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+

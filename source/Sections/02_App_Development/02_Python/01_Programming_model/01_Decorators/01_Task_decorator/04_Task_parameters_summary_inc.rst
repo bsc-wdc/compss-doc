@@ -69,7 +69,8 @@ Task Parameters Summary
     |                     +-----------------------+------------------------------------------------------------------------------------------------+
     |                     | STDERR                | The parameter is a file for standard error redirection (only for binaries).                    |
     |                     +-----------------------+------------------------------------------------------------------------------------------------+
-    |                     | Explicit: ``{Type:(empty=object)/FILE/COLLECTION/DICTIONARY, Direction:(empty=IN)/IN/IN_DELETE/INOUT/OUT/CONCURRENT, Cache:True/False}`` |
+    |                     | Explicit: ``{Type:(empty=object)/FILE/COLLECTION/DICTIONARY, Direction:(empty=IN)/IN/IN_DELETE/INOUT/OUT/CONCURRENT,   |
+    |                     | Cache:True/False}``                                                                                                    |
     +---------------------+------------------------------------------------------------------------------------------------------------------------+
     | returns             | Return type or number of returned elements                                                                             |
     +---------------------+------------------------------------------------------------------------------------------------------------------------+
