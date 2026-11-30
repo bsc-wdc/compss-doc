@@ -210,15 +210,17 @@ COMPSs leverages task execution profiles and configurable parameters to optimize
 Controlling the number of tasks to schedule
 *******************************************
 
-Schedulers and other objects of the runtime may suffer some overload if the number of tasks grows uncontrollably. As a consequence of this overload, the performance of the runtime may be impacted in some cases. This only occurs in a small amount of applications with very specific characteristics. However, the runtime incorporates a tool to control and limit the number of tasks waiting to be scheduled. The control of the number of tasks can be done through the usage of two environment variables.
-
+Schedulers and other objects of the runtime may suffer some overload if the number of tasks grows uncontrollably. As a consequence of this overload, the performance of the runtime may be impacted in some cases. This only occurs in a small amount of applications with very specific characteristics. However, the runtime incorporates a tool to control and limit the number of tasks waiting to be scheduled. This tool is known as *throttling*, and implements a **backpressure mechanism**: when the number of alive tasks (created but not yet finished) reaches the defined limit, the runtime blocks the main code (task generation) until running tasks finish, slowing down the application instead of overwhelming the runtime. The control of the number of tasks can be done through the usage of the following environment variable.
 
 Environment Variables
-*********************
+=====================
 
-  * **COMPSS_TRHOTTLE_MAX_TASKS**: This environment variable defines the maximum number of tasks that the runtime can have in the queue for scheduling. Once the number of waiting tasks reaches this number the runtime stops the task generation. This environment variable must be defined as an integer.
-  * **COMPSS_THROTTLE_INTERVAL**: This environment variable defines the number of tasks that must be scheduled when the number of tasks reaches the limit before the runtime starts to generate new tasks again. This environment variable must be an integer.
+  * **COMPSS_THROTTLE_MAX_TASKS**: This environment variable defines the maximum number of tasks that the runtime can have alive (i.e. created but not yet finished). Once the number of alive tasks reaches this number, the runtime stops the task generation and resumes it as soon as a running task finishes and releases its slot. This environment variable must be defined as an integer.
 
-In order to clarify, for example, if the ``COMPSS_TRHOTTLE_MAX_TASKS`` is defined to 100000 and the ``COMPSS_TRHOTTLE_MAX_TASKS`` variable is set to 10000, the runtime will create tasks until it has 100000 tasks that are not scheduled and are pending to be scheduled. The task generation will not stop if the runtime never reaches the number of 100000 tasks waiting to be scheduled. Once this number is reached, the runtime has to execute 10000 tasks before it again generates tasks, this means that the number of pending tasks is going to be reduced down to 90000.
-By default, this is, when these environment variables are not defined, the runtime generates any number of tasks that it finds in the application being executed. This default behavior is usually the best option. Only few applications with very specific characteristics, for example, applications with a huge number of tasks (near a million or more) can benefit from limiting the number of generated tasks.
+In order to clarify, for example, if the ``COMPSS_THROTTLE_MAX_TASKS`` variable is set to 100000, the runtime will create tasks until it has 100000 tasks that are not finished yet. The task generation will not stop if the runtime never reaches the number of 100000 alive tasks. Once this number is reached, the main code is blocked until a task finishes, and the task generation resumes automatically from that moment.
+By default, this is, when the environment variable is not defined, the runtime generates any number of tasks that it finds in the application being executed. This default behavior is usually the best option. Only few applications with very specific characteristics, for example, applications with a huge number of tasks (near a million or more) can benefit from limiting the number of generated tasks, since it prevents the master from exhausting its memory by accumulating the metadata of all the pending tasks, and avoids overloading the scheduler.
+
+.. NOTE::
+
+    The ``COMPSS_THROTTLE_MAX_TASKS`` variable limits the task generation at the **master** side. To limit the number of simultaneous tasks running on each **worker node**, use the ``--max_tasks_per_node=<int>`` option of the ``runcompss`` or ``enqueue_compss`` commands instead. Both mechanisms can be combined: ``COMPSS_THROTTLE_MAX_TASKS`` controls how many tasks are in flight in the whole runtime, while ``max_tasks_per_node`` controls the execution parallelism of each node.
 
