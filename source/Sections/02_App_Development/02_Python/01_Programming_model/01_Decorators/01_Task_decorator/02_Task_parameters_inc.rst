@@ -314,12 +314,31 @@ In addition to files, it is possible to define that a parameter is a directory
     * - PARAMETER
       - DESCRIPTION
     * - ``DIRECTORY_IN``
-      - The parameter is a directory and the direction is ``IN``. The directory will be compressed before any transfer among nodes.
+      - The parameter is a read-only directory.
     * - ``DIRECTORY_INOUT``
-      - The parameter is a read-write directory. The directory will be compressed before any transfer among nodes.
+      - The parameter is a read-write directory.
     * - ``DIRECTORY_OUT``
-      - The parameter is a write-only directory. The directory will be compressed before any transfer among nodes.
+      - The parameter is a write-only directory.
 
+
+The semantics of each direction are the same as for files:
+
+* ``DIRECTORY_IN``: the directory is staged-in to the node executing the task,
+  which can only read its contents.
+* ``DIRECTORY_INOUT``: the directory is staged-in to the node executing the
+  task, which can read and modify its contents.
+* ``DIRECTORY_OUT``: the directory is **not** staged-in to the node executing
+  the task. The task receives the path of the directory and is responsible
+  for creating it and producing its contents.
+
+The directory will be compressed before any transfer among nodes.
+
+.. NOTE::
+
+    Since a ``DIRECTORY_OUT`` parameter is not transferred to the worker
+    before the task execution, the task must create the directory before
+    writing files within it (e.g. with ``os.makedirs``); otherwise, opening
+    a file inside a non-existing directory will raise an error.
 
 The definition of a ``DIRECTORY`` parameter is shown in
 :numref:`task_example_python_directory`. The decorator specifies that ``foo``
@@ -359,9 +378,11 @@ And finally synchronizes the values of the ``d_inout`` and ``d_out`` directories
                 f.write(content)
             ...
         ...
-        # Write files to d_out
+        # Create d_out and write the result files within it
+        os.makedirs(d_out, exist_ok=True)
         for file in os.listdir(d_in):
-            with open(file, "w") as f:  # Open in write mode
+            out_file = os.path.join(d_out, file)
+            with open(out_file, "w") as f:  # Open in write mode
                 f.write(new_content)
             ...
         ...
