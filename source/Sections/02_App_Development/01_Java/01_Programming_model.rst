@@ -526,13 +526,13 @@ shows an example of how to use this method.
     :caption: Programmatic task group cancellation example
 
     ...
-    try (COMPSsGroup a - new COMPSsGroup("Group_to_cancel", false)) {
-        for (int j - 0; j < N; j++) {
+    try (COMPSsGroup a = new COMPSsGroup("Group_to_cancel", false)) {
+        for (int j = 0; j < N; j++) {
             Test.taskWithCOMPSsException(FILE_NAME);
         }
     }
     ...
-    COMPSs.barrierGroup("Group_to_cancel");
+    COMPSs.cancelGroup("Group_to_cancel");
     ...
 
 .. ATTENTION::
