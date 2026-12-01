@@ -361,7 +361,7 @@ defined in curly braces.
 | **fail_by_exit_value**  | If set to 'False', and ``returns`` value of the 'task' definition is 'int', exit code of the MPI command is returned. (Default True)    |
 +-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 | **<param_name>_layout** | Data layout of the ``<param_name>`` collection parameter. Defines ``block_count``, ``block_length`` and ``stride``. Only for mpi4py.    |
-+--------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
++--------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
 | **checkpoint**          | Boolean selecting the MPI checkpointing backend: ``True`` uses MANA (transparent), ``False`` (default) uses SCR (requires instrumenting |
 |                         | the application). Only effective with ``--checkpointMPI`` and on binary tasks.                                                          |
 +-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
