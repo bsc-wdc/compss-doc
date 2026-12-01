@@ -432,7 +432,58 @@ compss_cancel_group(group_name)
             compss_barrier_group('Group1')
         except COMPSsException:
             ...  # React to the failure (maybe calling other tasks or with other parameters)
-    
+
+    if __name__=='__main__':
+        main()
+
+
+The previous pattern can be extended when several task groups run
+concurrently: the barrier of one group detects a failure, and the tasks of
+another group are canceled because their results are no longer useful. Bear
+in mind that the runtime only cancels the tasks of the failing group
+automatically; hence, canceling the tasks of the other groups is the user's
+responsibility. :numref:`cancel_task_group_failure` shows this pattern with
+two concurrent groups.
+
+.. code-block:: python
+    :name: cancel_task_group_failure
+    :caption: PyCOMPSs Task group cancellation upon another group's failure
+
+    from pycompss.api.task import task
+    from pycompss.api.api import TaskGroup
+    from pycompss.api.api import compss_barrier_group
+    from pycompss.api.api import compss_cancel_group
+    from pycompss.api.exceptions import COMPSsException
+
+    @task()
+    def validate(fragment):
+        ...
+        if not valid:
+            raise COMPSsException('Invalid fragment')
+
+    @task()
+    def process(fragment):
+        ...
+
+    def main():
+        # Creation of a non-blocking group of validation tasks
+        with TaskGroup('Validation', False):
+            for fragment in fragments:
+                validate(fragment)
+
+        # Concurrent, non-blocking group of processing tasks
+        with TaskGroup('Processing', False):
+            for fragment in fragments:
+                process(fragment)
+
+        # Wait for the validation group; if it fails, cancel the
+        # processing group since its results are no longer useful
+        try:
+            compss_barrier_group('Validation')
+        except COMPSsException:
+            compss_cancel_group('Processing')
+            ...  # React to the failure (maybe calling other tasks or with other parameters)
+
     if __name__=='__main__':
         main()
 
