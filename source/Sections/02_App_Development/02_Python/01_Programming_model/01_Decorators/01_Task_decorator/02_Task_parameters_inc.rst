@@ -141,12 +141,13 @@ for objects (:numref:`task_example_python_object_simplified`):
   the information related to the object will be released as soon as possible.
 
 
-The user can also define that the access to a object is concurrent
-with ``CONCURRENT`` (:numref:`task_concurrent_python_object`). Tasks that share
-a ``CONCURRENT`` parameter will be executed in parallel, if any other dependency
-prevents this.
-The ``CONCURRENT`` direction allows users to have access from multiple tasks to
-the same object/file during their executions.
+The user can also define that the access to an object is concurrent
+with ``CONCURRENT`` (:numref:`task_concurrent_python_object`). Tasks that
+share a ``CONCURRENT`` parameter are executed in parallel (unless other
+dependencies prevent it), and the runtime does not impose any ordering
+between them: all the tasks may read and modify the same object at the same
+time. Consequently, it is the responsibility of the tasks to coordinate
+their accesses.
 
 .. code-block:: python
     :name: task_concurrent_python_object
@@ -155,20 +156,34 @@ the same object/file during their executions.
     from pycompss.api.task import task
     from pycompss.api.parameter import CONCURRENT
 
-    @task(obj=CONCURRENT)
-    def foo(obj, i):
-         ...
+    @task(progress=CONCURRENT)
+    def mark_done(progress, step):
+        # May run in parallel with the other mark_done tasks: the
+        # accesses to the `progress` object must be coordinated by the
+        # developer
+        progress[step] = True
 
 .. CAUTION::
 
   COMPSs does not manage the interaction with the objects used/modified
   concurrently. Taking care of the access/modification of the concurrent
-  objects is responsibility of the developer.
+  objects is responsibility of the developer. In particular, since each
+  task receives the current version of the object, concurrent updates
+  that are not coordinated can overwrite each other or lost.
 
-Or even, the user can also define that the access to a parameter is commutative
-with ``COMMUTATIVE`` (:numref:`task_commutative_python_object`).
-The execution order of tasks that share a ``COMMUTATIVE`` parameter can be changed
-by the runtime following the commutative property.
+Or even, the user can also define that the access to a parameter is
+commutative with ``COMMUTATIVE`` (:numref:`task_commutative_python_object`).
+Tasks that share a ``COMMUTATIVE`` parameter are mutually exclusive: the
+runtime executes them one at a time, so they never access the object
+simultaneously. However, contrary to ``INOUT``, the runtime can change
+their execution order: whenever a task that uses the parameter becomes
+ready, it can run immediately instead of waiting for the previously
+submitted ones.
+
+This is useful when many tasks update the same object and the final result
+does not depend on the order in which the updates are applied. For
+instance, :numref:`task_commutative_python_object` shows a set of tasks
+that record measurements into a shared collection.
 
 .. code-block:: python
     :name: task_commutative_python_object
@@ -176,10 +191,39 @@ by the runtime following the commutative property.
 
     from pycompss.api.task import task
     from pycompss.api.parameter import COMMUTATIVE
+    from pycompss.api.api import compss_wait_on
 
-    @task(obj=COMMUTATIVE)
-    def foo(obj, i):
-         ...
+    @task(measurements=COMMUTATIVE)
+    def record_measurement(measurements, value):
+        # Appending is order-independent: the final collection contains
+        # all the measurements regardless of the execution order
+        measurements.append(value)
+
+    def main():
+        measurements = []
+        for sensor in range(10):
+            record_measurement(measurements, sensor * 0.5)
+
+        measurements = compss_wait_on(measurements)
+        average = sum(measurements) / len(measurements)
+
+.. NOTE::
+
+  To choose the direction of a parameter shared by many tasks, consider
+  how their accesses are:
+
+  * ``INOUT``: the tasks must run in the submission order, so a task
+    that is delayed blocks all the subsequent ones.
+  * ``COMMUTATIVE``: the tasks run one at a time in any order; the
+    runtime enforces the exclusion.
+  * ``CONCURRENT``: the tasks run in parallel; the developer coordinates
+    the accesses.
+
+.. CAUTION::
+
+  The result of the tasks that share a ``COMMUTATIVE`` parameter must not
+  depend on their execution order. If the tasks must be applied in a
+  specific order, use ``INOUT`` instead.
 
 
 Files
@@ -260,12 +304,13 @@ specifies that ``foo`` has a parameter called ``f``, of type ``FILE`` and
             g = None
             num_lines_g = foo(g)  # num_lines_g == -1
 
-The user can also define that the access to file parameter is concurrent
-with ``FILE_CONCURRENT`` (:numref:`task_concurrent_python`).
-Tasks that share a ``FILE_CONCURRENT`` parameter will be executed in parallel,
-if any other dependency prevents this.
-The ``CONCURRENT`` direction allows users to have access from multiple tasks to
-the same file during their executions.
+The user can also define that the access to a file parameter is concurrent
+with ``FILE_CONCURRENT`` (:numref:`task_concurrent_python`). Tasks that
+share a ``FILE_CONCURRENT`` parameter are executed in parallel (unless
+other dependencies prevent it), and the runtime does not impose any
+ordering between them: all the tasks may read and write the same file at
+the same time. A typical use is a set of tasks that append entries to a
+shared log file, as shown in :numref:`task_concurrent_python`.
 
 .. code-block:: python
     :name: task_concurrent_python
@@ -273,22 +318,42 @@ the same file during their executions.
 
     from pycompss.api.task import task
     from pycompss.api.parameter import FILE_CONCURRENT
+    from pycompss.api.api import compss_barrier
 
-    @task(f=FILE_CONCURRENT)
-    def foo(f, i):
-         ...
+    @task(log_file=FILE_CONCURRENT)
+    def log_result(log_file, result):
+        # Appends one line: the tasks run in parallel, so the order of
+        # the lines in the log is not defined
+        with open(log_file, "a") as f:
+            f.write("Result: {}\n".format(result))
+
+    def main():
+        log_file = "/path/to/results.log"
+        open(log_file, "w").close()  # Create an empty log
+
+        for i in range(10):
+            log_result(log_file, i * i)
+
+        compss_barrier()
 
 .. CAUTION::
 
   COMPSs does not manage the interaction with the files used/modified
   concurrently. Taking care of the access/modification of
-  the concurrent files is responsibility of the developer.
+  the concurrent files is responsibility of the developer. For instance,
+  in the example above each task appends a single line, which is
+  typically safe, while rewriting the whole file from every task is not.
 
 
-Or even, the user can also define that the access to a parameter is a file
-``FILE_COMMUTATIVE`` (:numref:`task_commutative_python`).
-The execution order of tasks that share a ``FILE_COMMUTATIVE`` parameter can be
-changed by the runtime following the commutative property.
+Or even, the user can also define that the access to a file parameter is
+commutative with ``FILE_COMMUTATIVE`` (:numref:`task_commutative_python`).
+It has the same semantics as ``COMMUTATIVE`` (see above): tasks that share
+the file are mutually exclusive but can be executed in any order. This is
+the right choice when each task reads and rewrites the whole file, which
+is not safe to do in parallel, and the final content does not depend on
+the order of the updates. For instance,
+:numref:`task_commutative_python` accumulates partial results into a
+counter file.
 
 .. code-block:: python
     :name: task_commutative_python
@@ -296,10 +361,27 @@ changed by the runtime following the commutative property.
 
     from pycompss.api.task import task
     from pycompss.api.parameter import FILE_COMMUTATIVE
+    from pycompss.api.api import compss_open
 
-    @task(f=FILE_COMMUTATIVE)
-    def foo(f, i):
-         ...
+    @task(counter_file=FILE_COMMUTATIVE)
+    def accumulate(counter_file, value):
+        # Reads and rewrites the whole file: the runtime execute the
+        # tasks in any order, so the final total is always correct
+        with open(counter_file, "r") as f:
+            total = int(f.read())
+        with open(counter_file, "w") as f:
+            f.write(str(total + value))
+
+    def main():
+        counter_file = "/path/to/total.txt"
+        with open(counter_file, "w") as f:
+            f.write("0")  # Initialize the counter
+
+        for value in range(1, 11):
+            accumulate(counter_file, value)
+
+        with compss_open(counter_file, "r") as f:
+            total = int(f.read())  # 55 = 1 + 2 + ... + 10
 
 
 Directories
