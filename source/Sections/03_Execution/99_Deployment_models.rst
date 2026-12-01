@@ -1,8 +1,5 @@
 .. spelling:word-list::
 
-   centric
-   Wi
-   Fi
    px
 
 Deployment Models

@@ -2,16 +2,6 @@
 
    <br />
 
-.. spelling:word-list::
-
-   ab
-   cd
-   ef
-   gh
-   abcd
-   efgh
-
-
 Let's write your first R application parallelized with PyCOMPSs. |qpybrr|
 Consider the following code:
 

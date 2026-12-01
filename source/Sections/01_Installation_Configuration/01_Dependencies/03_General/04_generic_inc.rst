@@ -1,7 +1,3 @@
-.. spelling:word-list::
-
-   pre
-
 The following table provides a list of dependencies for installing COMPSs package.
 
 The exact names may vary depending on the Linux/macOS distribution but this

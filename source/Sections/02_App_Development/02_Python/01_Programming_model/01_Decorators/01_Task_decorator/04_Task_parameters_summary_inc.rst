@@ -1,7 +1,7 @@
 Task Parameters Summary
 -----------------------
 
-:numref:``task_arguments`` summarizes all arguments that can be found in the *@task* decorator.
+:numref:`task_arguments` summarizes all arguments that can be found in the *@task* decorator.
 
 .. table:: Arguments of the *@task* decorator
     :name: task_arguments

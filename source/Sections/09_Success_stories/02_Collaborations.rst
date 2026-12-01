@@ -3,11 +3,8 @@
     Rosnet
     Buaala
     qBeast
-    Thuwal
-    Abdullah
     Knowdle
     CoE
-
 
 Collaborations
 ##############

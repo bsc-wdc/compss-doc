@@ -238,7 +238,7 @@ is defined by:
   (typically, the number of MPI processes).
 * ``block_length``: number of consecutive elements of each block.
 * ``stride``: offset between the starting positions of two consecutive
-  blocks. The *i*-th block contains the elements from position
+  blocks. Block ``i`` contains the elements from position
   ``i * stride`` to ``i * stride + block_length - 1``. Note that
   ``stride = block_length`` produces disjoint blocks, while smaller values
   produce overlapping blocks.

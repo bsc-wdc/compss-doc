@@ -373,6 +373,6 @@ Users can check the available options by running:
 
 
 
-If none of the :spelling:ignore:`pre`-build queue configurations adapts to your
+If none of the pre-built queue configurations adapts to your
 infrastructure (LSF, PBS, SLURM, etc.) please check the :ref:`Sections/01_Installation_Configuration/03_Configuration/02_Supercomputer:Configuration`
 Section or contact the COMPSs team at support-compss@bsc.es to find out a solution.

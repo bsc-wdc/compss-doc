@@ -18,7 +18,7 @@
                <span class="toast-icon">🚀</span>
                <div class="toast-text">
                    <strong>New CLI version!</strong><br>
-                   Ready to be used (v3.4.8)
+                   Ready to be used (v4.0.0)
                    <a href="Sections/04_Ecosystem/09_CLI.html" class="toast-link">See documentation →</a>
                </div>
                <button class="toast-close" onclick="this.parentElement.parentElement.style.display='none'">&times;</button>

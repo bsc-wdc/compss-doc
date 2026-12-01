@@ -226,7 +226,7 @@ Environments can be managed using the following actions:
         ├──────────┼────────┼────────┤
         │ test_env │ remote │   -    │
         │ tutorial │ docker │   -    │
-        │ default  │ local  │   ✔   │
+        │ default  │ local  │   ✔    │
         └──────────┴────────┴────────┘
 
 - **Changing**: Activate a specific environment using ``environment change <NAME>`` (shortcuts: ``env c``, ``activate``, or ``use``). Use ``default`` to switch back to the default environment.

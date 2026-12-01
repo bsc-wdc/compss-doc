@@ -209,8 +209,8 @@ nbsphinx_allow_errors = True
 nbsphinx_requirejs_path = ''
 
 # Spelling configuration
-spelling_lang='en'
-tokenizer_lang='en'
+spelling_lang='en_US'
+tokenizer_lang='en_US'
 spelling_word_list_filename='spelling_wordlist.txt'
 spelling_exclude_patterns=['ignored_*']
 spelling_show_suggestions=True

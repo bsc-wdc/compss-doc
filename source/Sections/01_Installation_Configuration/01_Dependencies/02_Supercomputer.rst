@@ -1,8 +1,3 @@
-.. spelling:word-list::
-
-   pre
-
-
 Supercomputer
 *************
 

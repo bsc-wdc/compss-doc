@@ -1,7 +1,3 @@
-.. spelling:word-list::
-
-    rw
-
 API
 ***
 
@@ -266,8 +262,6 @@ each parameter.
         append_three_ones(v)
         # v is automatically synchronized when calling the scale_vector function.
         w = scale_vector(v, 2)
-
-
 
 
 File/Object deletion

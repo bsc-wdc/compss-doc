@@ -1,10 +1,8 @@
 .. spelling:word-list::
 
-   pre
    pre-computed
    pre-requisites
    PredefinedTS
-
 
 |:scroll:| Schedulers
 #####################
