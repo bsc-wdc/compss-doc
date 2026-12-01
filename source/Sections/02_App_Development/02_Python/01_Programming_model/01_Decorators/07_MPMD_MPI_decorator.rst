@@ -1,3 +1,7 @@
+.. spelling:word-list::
+
+   coupler
+
 @mpmd_mpi
 =========
 
@@ -288,7 +292,7 @@ The main features of this example are:
   raises a ``COMPSsException`` if a task of the member has failed or has
   raised it (e.g. the checkpoint task detecting a diverged member through
   ``get_member_status``, which abstracts the retrieval of the analysis
-  results of the original workflow). The main program reacts by cancelling
+  results of the original workflow). The main program reacts by canceling
   the remaining tasks of the member with ``compss_cancel_group`` and
   cleaning up its data. See
   :ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/18_Failures_and_exceptions:@on_failure`

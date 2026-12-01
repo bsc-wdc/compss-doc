@@ -1,19 +1,6 @@
 .. spelling:word-list::
 
-   Catalunya
-   Generalitat
-   Programme
-   Optimis
-   transPLANT
-   Euroserver
-   MuG
-   mf
-   Landsupport
-   BiDaaS
-   eFlows
-   HPC
    Severo
-
 
 Projects
 ########

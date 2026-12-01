@@ -1,13 +1,3 @@
-.. spelling:word-list::
-
-   ab
-   cd
-   ef
-   gh
-   abcd
-   efgh
-
-
 Addition
 ********
 

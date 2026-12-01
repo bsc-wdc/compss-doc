@@ -10,7 +10,7 @@ COMPSs installation.
 
 However, if the administrators are not willing to install COMPSs through
 the packaging system, we also provide a **COMPSs zipped file**
-containing a :spelling:ignore:`pre`-build script to easily install COMPSs. Next subsections
+containing a pre-built script to easily install COMPSs. Next subsections
 provide further information about this process.
 
 

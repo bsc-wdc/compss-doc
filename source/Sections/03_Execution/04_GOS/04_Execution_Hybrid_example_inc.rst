@@ -1,7 +1,3 @@
-.. spelling:word-list::
-
-   env
-
 Hybrid execution example
 ------------------------
 
@@ -165,7 +161,6 @@ stored in ``/home/user/simple``. Next lines show the XML files for this example:
     </Project>
 
 
-
 .. code-block:: xml
     :name: hybrid_gos_resources_xml
     :caption: hybrid_resources.xml
@@ -267,7 +262,6 @@ It must be done using the following command within the local machine:
     The same command can be used to run Java or C applications using the GOS
     adaptor (but take into account that the ``--classpath`` flag is will
     be needed for Java and ``--library_path`` will be needed for C).
-
 
 
 Notebook

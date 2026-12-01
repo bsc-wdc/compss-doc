@@ -1,7 +1,3 @@
-.. spelling:word-list::
-
-    rw
-
 API
 ===
 
