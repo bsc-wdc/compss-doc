@@ -356,7 +356,7 @@ defined in curly braces.
 +-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 | **args**                | Args string to be added to end of the execution command of the binary. It can contain python task parameters defined in curly braces.   |
 +-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
-| **flags**               | String with additional arguments for the MPI runner command (e.g. ``"--map-by node"``).                                                 |
+| **flags**               | String with additional arguments for the MPI runner command (e.g. ``--map-by node``).                                                   |
 +-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 | **fail_by_exit_value**  | If set to 'False', and ``returns`` value of the 'task' definition is 'int', exit code of the MPI command is returned. (Default True)    |
 +-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
