@@ -478,8 +478,8 @@ Consequently, the *COMPSsException* must be combined with task groups.
     :caption: COMPSs Exception example
 
     ...
-        try (COMPSsGroup a - new COMPSsGroup("GroupA")) {
-            for (int j - 0; j < N; j++) {
+        try (COMPSsGroup a = new COMPSsGroup("GroupA")) {
+            for (int j = 0; j < N; j++) {
                 Test.taskWithCOMPSsException(FILE_NAME);
             }
         } catch (COMPSsException e) {
@@ -498,19 +498,19 @@ groups without retrieving data while other tasks are being executed.
     :caption: COMPSs Exception example
 
     ...
-    for (int i-0; i<10; i++){
-        try (COMPSsGroup a - new COMPSsGroup("Group" + i, false)) {
-            for (int j - 0; j < N; j++) {
+    for (int i = 0; i < 10; i++) {
+        try (COMPSsGroup a = new COMPSsGroup("Group" + i, false)) {
+            for (int j = 0; j < N; j++) {
                 Test.taskWithCOMPSsException(FILE_NAME);
             }
         } catch (Exception e) {
-            //This is just for compilation. Exception not catch here!
+            // This is just for compilation. Exception not caught here!
         }
     }
-    for (int i-0; i<10; i++){
+    for (int i = 0; i < 10; i++) {
         // The group exception will be thrown from the barrier
         try {
-            COMPSs.barrierGroup(""Group" + i");
+            COMPSs.barrierGroup("Group" + i);
         } catch (COMPSsException e) {
             System.out.println("Exception caught in barrier!!");
             Test.otherTask(FILE_NAME);
@@ -526,18 +526,18 @@ shows an example of how to use this method.
     :caption: Programmatic task group cancellation example
 
     ...
-    try (COMPSsGroup a - new COMPSsGroup("Group_to_cancel", false)) {
-        for (int j - 0; j < N; j++) {
+    try (COMPSsGroup a = new COMPSsGroup("Group_to_cancel", false)) {
+        for (int j = 0; j < N; j++) {
             Test.taskWithCOMPSsException(FILE_NAME);
         }
     }
     ...
-    COMPSs.barrierGroup("Group_to_cancel");
+    COMPSs.cancelGroup("Group_to_cancel");
     ...
 
 .. ATTENTION::
 
-   Method tasks are executed on top of Java threads, to perform a secure cancellation of a running task in a thread when using the time *timeout* property and *COMPSsExceptions, you have to use the *COMPSsWorker.cancellationPoint* method to indicate the points where it is secure to cancel a task. When the task code reaches this method, it will check if the current task must be canceled and perform a save cancellation, otherwise it will continue with this. An example about how to use the cancellation point is shown in :numref:`cancellation_point_java`
+   Method tasks are executed on top of Java threads, to perform a secure cancellation of a running task in a thread when using the time *timeout* property and *COMPSsExceptions*, you have to use the *COMPSsWorker.cancellationPoint* method to indicate the points where it is secure to cancel a task. When the task code reaches this method, it will check if the current task must be canceled and perform a safe cancellation, otherwise it will continue with it. An example about how to use the cancellation point is shown in :numref:`cancellation_point_java`.
 
    .. code-block:: java
     :name: cancellation_point_java

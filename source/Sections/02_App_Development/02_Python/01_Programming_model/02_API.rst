@@ -328,16 +328,20 @@ The corresponding task definition for the example above would be
 Task Groups
 ^^^^^^^^^^^
 
-COMPSs also enables to specify task groups. To this end, COMPSs provides the
-*TaskGroup* context (:numref:`task_group`) which can be tuned with the group name,
-and a second parameter (boolean) to perform an implicit barrier for the whole group.
-Users can also define task groups within task groups.
+COMPSs enables users to define task groups: sets of tasks that can be
+waited on, checked for failures and canceled as a whole. To this end, COMPSs
+provides the *TaskGroup* context (:numref:`task_group`), which can be tuned
+with the group name and a second boolean parameter to perform an implicit
+barrier for the whole group when leaving the context. Users can also define
+task groups within task groups.
 
 TaskGroup(group_name, implicit_barrier=True)
    Python context to define a group of tasks. All tasks submitted within the
-   context will belong to *group_name* context and are sensitive to wait for
-   them while the rest are being executed. Tasks groups are depicted within
-   a box into the generated task dependency graph.
+   context belong to the *group_name* group. When leaving the context, the
+   group is closed, so no more tasks can be added to it; if *implicit_barrier*
+   is ``True`` (default), the context exit also waits for all the tasks of
+   the group to finish. Task groups are depicted within a box in the
+   generated task dependency graph.
 
 
 .. code-block:: python
@@ -356,23 +360,38 @@ TaskGroup(group_name, implicit_barrier=True)
     def func2():
         ...
 
-    if __name__=='__main__':
-        # Creation of group
+    def main():
+        # Creation of a non-blocking group
         with TaskGroup('Group1', False):
             for i in range(NUM_TASKS):
                 func1()
                 func2()
             ...
         ...
+        # Explicit barrier: wait for all the tasks of the group
         compss_barrier_group('Group1')
         ...
 
+    if __name__=='__main__':
+        main()
+
 compss_barrier_group(group_name)
-    Task Groups are commonly used to implement the exception mechanism in PyCOMPSs
-    applications (see :ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/18_Failures_and_exceptions:@on_failure`
-    section for more information about this feature.). Moreover, developers can also cancel
-    task groups using the *compss_cancel_group* API call, indicating the name of the
-    group to cancel as depicted in (:numref:`cancel_task_group`).
+   Blocks the main program until all the tasks that belong to *group_name*
+   have finished. If a task of the group has raised a ``COMPSsException``,
+   the barrier raises it in the main program so that the user can react to
+   the failure (e.g. with a ``try``/``except`` block). Please, refer to the
+   :ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/18_Failures_and_exceptions:@on_failure`
+   section for further details about failure management with task groups.
+
+compss_cancel_group(group_name)
+   Cancels all the tasks of the *group_name* group that have not finished
+   yet (both running and pending) and blocks until the cancellation has been
+   applied. It enables user-defined cancellation logic, e.g. aborting the
+   tasks of a group when their results are no longer needed. Note that when
+   a task of a group raises a ``COMPSsException``, the runtime already
+   cancels the remaining tasks of the group automatically. A real example
+   combining ``compss_barrier_group`` and ``compss_cancel_group`` can be
+   found in :numref:`mpmd_mpi_task_esm_main`.
 
 .. code-block:: python
     :name: cancel_task_group
@@ -380,7 +399,9 @@ compss_barrier_group(group_name)
 
     from pycompss.api.task import task
     from pycompss.api.api import TaskGroup
+    from pycompss.api.api import compss_barrier_group
     from pycompss.api.api import compss_cancel_group
+    from pycompss.api.exceptions import COMPSsException
 
     @task()
     def func1():
@@ -390,16 +411,81 @@ compss_barrier_group(group_name)
     def func2():
         ...
 
-    if __name__=='__main__':
-        # Creation of group
+    def main():
+        # Creation of a non-blocking group
         with TaskGroup('Group1', False):
             for i in range(NUM_TASKS):
                 func1()
                 func2()
             ...
+
+        # ... perform other work while the tasks of the group run ...
+
+        # Programmatically cancel the tasks of the group that have not
+        # finished yet (e.g. their results are no longer needed)
+        if not results_needed:
+            compss_cancel_group('Group1')
+
+        # Wait for the group to finish; raises COMPSsException if a task
+        # of the group has failed
+        try:
+            compss_barrier_group('Group1')
+        except COMPSsException:
+            ...  # React to the failure (maybe calling other tasks or with other parameters)
+
+    if __name__=='__main__':
+        main()
+
+
+The previous pattern can be extended when several task groups run
+concurrently: the barrier of one group detects a failure, and the tasks of
+another group are canceled because their results are no longer useful. Bear
+in mind that the runtime only cancels the tasks of the failing group
+automatically; hence, canceling the tasks of the other groups is the user's
+responsibility. :numref:`cancel_task_group_failure` shows this pattern with
+two concurrent groups.
+
+.. code-block:: python
+    :name: cancel_task_group_failure
+    :caption: PyCOMPSs Task group cancellation upon another group's failure
+
+    from pycompss.api.task import task
+    from pycompss.api.api import TaskGroup
+    from pycompss.api.api import compss_barrier_group
+    from pycompss.api.api import compss_cancel_group
+    from pycompss.api.exceptions import COMPSsException
+
+    @task()
+    def validate(fragment):
         ...
-        compss_cancel_group('Group1')
+        if not valid:
+            raise COMPSsException('Invalid fragment')
+
+    @task()
+    def process(fragment):
         ...
+
+    def main():
+        # Creation of a non-blocking group of validation tasks
+        with TaskGroup('Validation', False):
+            for fragment in fragments:
+                validate(fragment)
+
+        # Concurrent, non-blocking group of processing tasks
+        with TaskGroup('Processing', False):
+            for fragment in fragments:
+                process(fragment)
+
+        # Wait for the validation group; if it fails, cancel the
+        # processing group since its results are no longer useful
+        try:
+            compss_barrier_group('Validation')
+        except COMPSsException:
+            compss_cancel_group('Processing')
+            ...  # React to the failure (maybe calling other tasks or with other parameters)
+
+    if __name__=='__main__':
+        main()
 
 
 Other
@@ -419,7 +505,7 @@ compss_file_exists(\*file_name)
 
     from pycompss.api.api import compss_file_exists
 
-    if __name__=='__main__':
+    def main():
         my_file = 'file.txt'
         func(my_file)
         if compss_file_exists(my_file):
@@ -427,6 +513,9 @@ compss_file_exists(\*file_name)
         else:
             print("Not exists")
         ...
+    
+    if __name__=='__main__':
+        main()
 
 The corresponding task definition for the example above would be
 (:numref:`api_file_exists_usage_tasks_python`):
@@ -476,7 +565,7 @@ used in the main program of a COMPSs Python application.
     +-----------------+----------------------------------------------+-----------------------------------------------------------------------------------------+
     | Task Groups     | TaskGroup(group_name, implicit_barrier=True) | Context to define a group of tasks. *implicit_barrier* forces waiting on context exit.  |
     |                 +----------------------------------------------+-----------------------------------------------------------------------------------------+
-    |                 | compss_cancel_group(group_name)              | Cancel all the task defined in a TaskGroup                                              |
+    |                 | compss_cancel_group(group_name)              | Cancel all the tasks of the given group that have not finished yet.                     |
     +-----------------+----------------------------------------------+-----------------------------------------------------------------------------------------+
     | Other           | compss_file_exists(\*file_name)              | Check if a file or files exist.                                                         |
     +-----------------+----------------------------------------------+-----------------------------------------------------------------------------------------+
