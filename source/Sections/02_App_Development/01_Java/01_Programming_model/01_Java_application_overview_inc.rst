@@ -10,8 +10,8 @@ A COMPSs application is composed of three parts:
    declares the methods to be run as remote tasks along with metadata
    information needed by the runtime to properly schedule the tasks.
 
-The main application file name has to be the same of the main class and
-starts with capital letter, in this case it is **Simple.java**. The Java
+The main application file name has to be the same as the main class and
+starts with a capital letter, in this case it is **Simple.java**. The Java
 annotated interface filename is *application name + Itf.java*, in this
 case it is **SimpleItf.java**. And the code that implements the remote
 tasks is defined in the *application name + Impl.java* file, in this
@@ -51,7 +51,7 @@ the generation of a remote task that will be executed on an available node.
 
       public static void main(String[] args) {
         String counterName = "counter";
-        int initialValue = args[0];
+        int initialValue = Integer.parseInt(args[0]);
 
         //--------------------------------------------------------------//
         // Creation of the file which will contain the counter variable //
@@ -131,7 +131,7 @@ about the tasks. The metadata can be of three different types:
    method, such as the number of processors or main memory size.
 
 The task description interface of the Simple app example is shown in the
-following figure. It includes the description of the *Increment()* method
+following figure. It includes the description of the *increment()* method
 metadata. The method interface contains a single input parameter, a string
 containing a path to the file counterFile. In this example there are
 constraints on the minimum number of processors and minimum memory size

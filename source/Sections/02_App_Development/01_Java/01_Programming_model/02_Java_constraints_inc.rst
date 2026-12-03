@@ -3,7 +3,7 @@ is the name of the constraint. :numref:`java_supported_constraints` details the
 available constraints names for *Java*, its value type, its default value
 and a brief description.
 
-.. table:: Arguments of the `@Constraint` decorator
+.. table:: Arguments of the `@Constraints` decorator
     :name: java_supported_constraints
 
     +-------------------------------+------------------------------------------+---------------------+------------------------------------------------------------------------------------------+
