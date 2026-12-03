@@ -56,6 +56,14 @@ To build COMPSs from sources you will also need ``wget``, ``git`` and
 ``maven`` (`maven web <https://maven.apache.org/>`_).
 To install with Pip, ``pip`` for the target Python version is required.
 
+.. TIP::
+
+    When building on Linux distributions that place the MPI libraries
+    in a multiarch folder (e.g. Debian and Ubuntu), the
+    ``EXTRAE_MPI_LIBS`` environment variable must be defined before
+    building. Please, check the :ref:`install_from_sources` Section for
+    more details.
+
 
 Optional Dependencies
 =====================

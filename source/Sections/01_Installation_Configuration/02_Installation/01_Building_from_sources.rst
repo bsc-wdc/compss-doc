@@ -30,6 +30,21 @@ Then, you need to download the embedded dependencies from the git submodules (fr
             $ export LIBTOOLIZE=`which glibtoolize`
             $ export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 
+.. WARNING::
+
+        Some Linux distributions (e.g. Debian and Ubuntu) place the MPI libraries in a
+        multiarch folder that the Extrae installation script cannot infer automatically.
+        In these distributions, it is necessary to define the ``EXTRAE_MPI_LIBS``
+        environment variable before running the installation script:
+
+        .. code-block:: console
+
+            $ export EXTRAE_MPI_LIBS="/usr/lib/$(uname -m)-linux-gnu"
+
+        For custom MPI installations, the ``EXTRAE_MPI_PATH`` (MPI root folder) and
+        ``EXTRAE_MPI_HEADERS`` (MPI headers folder) environment variables can be used
+        to override the automatic MPI detection of the Extrae installation script.
+
 
 Finally you just need to run the installation script. You have two options:
 
