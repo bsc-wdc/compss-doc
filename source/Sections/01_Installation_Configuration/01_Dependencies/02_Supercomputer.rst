@@ -20,7 +20,14 @@ correct installation and environment of the following software:
 
 -  BOOST
 
--  Java 21 JRE
+-  Java JRE (versions 17 to 21)
+
+.. TIP::
+
+    The COMPSs CLI includes the ``compss dep_check --hpc`` command, which
+    checks the pre-requisites of a supercomputer installation without
+    installing anything (no administrator privileges needed). Please, check
+    the :ref:`pycompss_cli` Section for more details.
 
 The following environment variables must be defined:
 
@@ -39,8 +46,9 @@ The tracing system can be enhanced with:
 Build Dependencies
 ==================
 
-To build COMPSs from sources you will also need ``wget``, ``git`` and
-``maven`` (`maven web <https://maven.apache.org/>`_).
+To build COMPSs from sources you will also need ``wget``, ``git``,
+``maven`` (`maven web <https://maven.apache.org/>`_) and
+``gradle`` (`gradle web <https://gradle.org/>`_).
 To install with Pip, ``pip`` for the target Python version is required.
 
 
