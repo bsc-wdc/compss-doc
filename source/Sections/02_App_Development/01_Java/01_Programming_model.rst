@@ -3,7 +3,7 @@ Programming Model
 
 This section shows how the COMPSs programming model is used to develop
 a Java task-based parallel application for distributed computing. First,
-We introduce the structure of a COMPSs Java application and with a simple
+we introduce the structure of a COMPSs Java application with a simple
 example. Then, we will provide a complete guide about how to define the
 application tasks. Finally, we will show special API calls and other
 optimization hints.
@@ -40,13 +40,13 @@ three different types:
 #. Scheduler hint annotation provides information about how to deal with
    tasks of this type at scheduling and execution.
 
-A complete and detailed explanation of the usage of the metadata
-includes:
+A complete and detailed explanation of the usage of the metadata is
+included in the following subsections:
 
 Task-definition Annotations
 ===========================
 
-For each declared methods, developers has to define a task type.
+For each declared method, developers have to define a task type.
 The following list enumerates the possible task types:
 
 -  **@Method:** Defines the Java method as a task
@@ -55,11 +55,11 @@ The following list enumerates the possible task types:
          implements the Java method.
 
       -  **targetDirection** This field specifies the direction of the
-         target object of an object method. It can be defined as: INOUT"
+         target object of an object method. It can be defined as: "INOUT"
          (default value) if the method modifies the target object,
          "CONCURRENT" if this object modification can be done
          concurrently, or "IN" if the method does not modify the target
-         object. ().
+         object.
 
       -  **priority** "true" if the task takes priority and "false"
          otherwise. This parameter is used by the COMPSs scheduler (it
@@ -93,16 +93,16 @@ The following list enumerates the possible task types:
       -  **binary** (Mandatory) String defining the full path of the
          binary that must be executed.
 
-      -  **processes** String defining the number of MPI processes spawn
+      -  **processes** String defining the number of MPI processes spawned
          in the task execution. This can be combined with the constraints
-         annotation to create define a MPI+OpenMP task. (Default is 1)
+         annotation to define an MPI+OpenMP task. (Default is 1)
 
       -  **scaleByCU** It indicates that the defined *processes* will be
          scaled by the defined *computingUnits* in the constraints. So, the
          total MPI processes will be *processes* multiplied by *computingUnits*.
-         This functionality is used to groups MPI processes per node. Number
-         of groups will be set in processes and the number of processes per
-         node will be indicated by *computingUnits*
+         This functionality is used to group MPI processes per node. The
+         number of groups will be set in the *processes* property and the
+         number of processes per node will be indicated by *computingUnits*.
 
       -  **workingDir** Full path of the binary working directory inside
          the COMPSs Worker.
@@ -139,7 +139,13 @@ The following list enumerates the possible task types:
 
       - **updates** (PyCOMPSs only) In case of INOUT dictionaries, the user can update the INOUT dict with a value extracted from the JSON response.
 
-For task which are not methods, a representative method has to be defined in an specific class depending on the task type (binary.BINARY in the case of binary tasks, mpi.MPI for mpi tasks, ...). This is required just for compilation and to enable the invocation of the task from the main code, the runtime will substitute this code by the real execution of the defined task. An example of this representative method can be found in :numref:`MPI_task_dummy_java`
+For tasks which are not methods, a representative method has to be
+defined in a specific class depending on the task type (binary.BINARY in
+the case of binary tasks, mpi.MPI for MPI tasks, ...). This is required
+just for compilation and to enable the invocation of the task from the
+main code; the runtime will substitute this code by the real execution
+of the defined task. An example of this representative method can be
+found in :numref:`MPI_task_dummy_java`.
 
 .. code-block:: java
     :name: MPI_task_dummy_java
@@ -150,16 +156,14 @@ For task which are not methods, a representative method has to be defined in an 
     public class MPI {
       public static int mpiExecution(int i, String outFile) {
         // Nothing to do
-        return 0
+        return 0;
       }
-
-
 
 Parameter-level annotations
 ---------------------------
 
-For each parameter of task (method declared in the interface), the user
-must include a **@Parameter** annotation. The properties
+For each parameter of a task (method declared in the interface), the
+user must include a **@Parameter** annotation. Its properties are:
 
    -  **Direction:** Describes how a task uses the parameter (Default is IN).
 
@@ -167,13 +171,13 @@ must include a **@Parameter** annotation. The properties
 
       -  **Direction.INOUT:** Task reads and modifies
 
-      -  **Direction.OUT:** Task completely modify the data, or previous content
-         or not modified data is not important.
+      -  **Direction.OUT:** Task completely modifies the data; the previous
+         content of the data is not important.
 
       -  **Direction.COMMUTATIVE:** An INOUT usage of the data which can be
          re-ordered with other executions of the defined task.
 
-      -  **Direction.CONCURRENT:** The task allow concurrent modifications
+      -  **Direction.CONCURRENT:** The task allows concurrent modifications
          of this data. It requires a storage backend that manages concurrent
          modifications.
 
@@ -206,15 +210,15 @@ must include a **@Parameter** annotation. The properties
       -  **Object:** An object parameter is defined with *Type.Object*. It can
          have any direction (IN, INOUT, COMMUTATIVE or CONCURRENT).
 
-      -  **Streams:** A Task parameters can be defined as stream with
-         Type.STREAM. It can have direction IN, if the task pull data from
+      -  **Streams:** A task parameter can be defined as a stream with
+         Type.STREAM. It can have direction IN, if the task pulls data from
          the stream, or OUT if the task pushes data to the stream.
 
    -  **Return type:** Any object or a generic class object. In this
       case the direction is always OUT.
       Basic types are also supported as return types. However, we do
       not recommend to use them because they cause an implicit
-      synchronization
+      synchronization.
 
    -  **StdIOStream:** For non-native tasks (binaries, MPI, and OmpSs) COMPSs
       supports the automatic redirection of the Linux streams by
@@ -229,10 +233,10 @@ must include a **@Parameter** annotation. The properties
       the Linux joint-prefixes as parameters of the binary execution.
 
    -  **Weight:** Provides a hint of the size of this parameter compared to
-      a default one. For instance, if a parameters is 3 times larger than the
-      others, set the weigh property of this parameter to 3.0. (Default is 1.0).
+      a default one. For instance, if a parameter is 3 times larger than the
+      others, set the weight property of this parameter to 3.0. (Default is 1.0).
 
-   -  **keepRename:** Runtime rename files to avoid some data dependencies.
+   -  **keepRename:** Runtime renames files to avoid some data dependencies.
       It is transparent to the final user because we rename back the filename
       when invoking the task at worker. This management creates an overhead,
       if developers know that the task is not name nor extension sensitive
@@ -259,9 +263,10 @@ Prolog & Epilog annotations
 
          -  **params**: describe the command line arguments of the binary.
 
-         -  **failByExitValue**: is used to indicate the behavior when the prolog or epilog
-            returns an exit value different than zero. Users can set the ```failByExitValue``` to
-            *True*, if they want to consider the exit value as a task failure.
+         -  **failByExitValue**: is used to indicate the behavior when the
+            prolog or epilog returns an exit value different than zero.
+            Users can set ``failByExitValue`` to ``true`` if they want to
+            consider the exit value as a task failure.
 
    -  **@Epilog:** Defines a binary to be run right after the task execution finishes.
 
@@ -296,10 +301,10 @@ sort and quick sort that are respectively hosted in the
     :name: alternative_implementations_java
     :caption: Alternative sorting method definition example
 
-    @Method(declaringClass - "packagepath.Mergesort")
-    @Method(declaringClass - "packagepath.Quicksort")
+    @Method(declaringClass = "packagepath.Mergesort")
+    @Method(declaringClass = "packagepath.Quicksort")
     void sort(
-        @Parameter(type - Type.OBJECT, direction - Direction.INOUT)
+        @Parameter(type = Type.OBJECT, direction = Direction.INOUT)
         int[] array
     );
 
@@ -322,11 +327,11 @@ one core is required to run the method of both sorting algorithms.
     :name: constraint_java
     :caption: Alternative sorting method definition with constraint example
 
-    @Constraints(computingUnits - "1")
-    @Method(declaringClass - "packagepath.Mergesort")
-    @Method(declaringClass - "packagepath.Quicksort")
+    @Constraints(computingUnits = "1")
+    @Method(declaringClass = "packagepath.Mergesort")
+    @Method(declaringClass = "packagepath.Quicksort")
     void sort(
-        @Parameter(type - Type.OBJECT, direction - Direction.INOUT)
+        @Parameter(type = Type.OBJECT, direction = Direction.INOUT)
         int[] array
     );
 
@@ -344,18 +349,18 @@ quicksort.
     :name: specific_implementation_constraints_java
     :caption: Alternative sorting method definition with specific constraints example
 
-    @Constraints(computingUnits - "1")
-    @Method(declaringClass - "packagepath.Mergesort", constraints - @Constraints(memorySize - "2.0"))
-    @Method(declaringClass - "packagepath.Quicksort", constraints - @Constraints(memorySize - "0.5"))
+    @Constraints(computingUnits = "1")
+    @Method(declaringClass = "packagepath.Mergesort", constraints = @Constraints(memorySize = "2.0"))
+    @Method(declaringClass = "packagepath.Quicksort", constraints = @Constraints(memorySize = "0.5"))
     void sort(
-        @Parameter(type - Type.OBJECT, direction - Direction.INOUT)
+        @Parameter(type = Type.OBJECT, direction = Direction.INOUT)
         int[] array
     );
 
 Java API calls
 ==============
 
-COMPSs also provides a explicit synchronization call, namely *barrier*,
+COMPSs also provides an explicit synchronization call, namely *barrier*,
 which can be used through the COMPSs Java API. The use of *barrier*
 forces to wait for all tasks that have been submitted before the barrier
 is called. When all tasks submitted before the *barrier* have finished,
@@ -379,14 +384,14 @@ the execution continues (:numref:`barrier_java`).
         }
     }
 
-When an object is used in a task, COMPSs runtime store the references of
-these object in the runtime data structures and generate replicas and
-versions in remote workers. COMPSs is automatically removing these
-replicas for obsolete versions. However, the reference of the last
-version of these objects could be stored in the runtime data-structures
-preventing the garbage collector to remove it when there are no
+When an object is used in a task, the COMPSs runtime stores the
+references of these objects in the runtime data structures and generates
+replicas and versions in remote workers. COMPSs automatically removes
+the replicas of obsolete versions. However, the reference of the last
+version of these objects could be stored in the runtime data structures,
+preventing the garbage collector from removing it when there are no
 references in the main code. To avoid this situation, developers can
-indicate the runtime that an object is not going to use any more by
+indicate to the runtime that an object is not going to be used anymore by
 calling the *deregisterObject* API call. :numref:`deregisterObject_java`
 shows a usage example of this API call.
 
@@ -398,9 +403,9 @@ shows a usage example of this API call.
 
     public class Main {
         public static void main(String[] args) {
-            final int ITERATIONS - 10;
-            for (int i - 0; i < ITERATIONS; ++i) {
-                Dummy d - new Dummy(d);
+            final int ITERATIONS = 10;
+            for (int i = 0; i < ITERATIONS; ++i) {
+                Dummy d = new Dummy();
                 TaskImpl.task(d);
                 /*Allows garbage collector to delete the
                   object from memory when the task is finished */
@@ -410,7 +415,7 @@ shows a usage example of this API call.
     }
 
 To synchronize files, the *getFile* API call synchronizes a file,
-returning the last version of file with its original name. :numref:`getFile_java`
+returning the last version of the file with its original name. :numref:`getFile_java`
 contains an example of its usage.
 
 .. code-block:: java
@@ -421,41 +426,42 @@ contains an example of its usage.
 
     public class Main {
         public static void main(String[] args) {
-            for (int i-0; i<1; i++) {
+            for (int i = 0; i < 1; i++) {
                 TaskImpl.task(FILE_NAME, i);
             }
             /*Waits until all tasks have finished and
               synchronizes the file with its last version*/
             COMPSs.getFile(FILE_NAME);
-    	}
+        }
     }
 
 Managing Failures in Tasks
 ==========================
 
-COMPSs provide mechanism to manage failures in tasks. Developers can specify two
-properties in the task definition what the runtime should do when a task is
-blocked or failed.
+COMPSs provides mechanisms to manage failures in tasks. Developers can
+specify two properties in the task definition that define what the
+runtime should do when a task is blocked or failed.
 
-The *timeOut* property indicates the runtime that a task of this type is considered failed
-when its duration is larger than the value specified in the property (in seconds)
+The *timeOut* property indicates the runtime that a task of this type is
+considered failed when its duration is larger than the value specified
+in the property (in seconds).
 
 The *onFailure* property indicates what to do when a task of this type is failed.
 The possible values are:
 
-- *OnFaiure.RETRY* (Default): The task is executed twice in the same worker and a different worker.
+- *OnFailure.RETRY* (Default): The task is executed twice on the same worker and on a different worker.
 - *OnFailure.CANCEL_SUCCESSORS*: All successors of this task are canceled.
 - *OnFailure.FAIL*: The task failure produces a failure of the whole application.
 - *OnFailure.IGNORE*: The task failure is ignored and the output parameters are set with empty values.
 
-Usage examples of these properties are shown in :numref:`failures_java`
+Usage examples of these properties are shown in :numref:`failures_java`.
 
 .. code-block:: java
     :name: failures_java
     :caption: Failure example
 
     public interface FailuresItf{
-       @Method(declaringClass - "example.Example", timeOut - "3000", onFailure - OnFailure.IGNORE)
+       @Method(declaringClass = "example.Example", timeOut = "3000", onFailure = OnFailure.IGNORE)
        void task_example(@Parameter(type - Type.FILE, direction - Direction.OUT) String fileName);
     }
 
@@ -463,14 +469,14 @@ Usage examples of these properties are shown in :numref:`failures_java`
 Tasks Groups and COMPSs exceptions
 ==================================
 
-COMPSs allows users to define task groups which can be combined with an special exception (``COMPSsException``) that the user can use
+COMPSs allows users to define task groups which can be combined with a special exception (``COMPSsException``) that the user can use
 to achieve parallel distributed try/catch blocks; :numref:`compss_exception_java`
 shows an example of *COMPSsException* raising. In this case, the group
-definition is blocking, and waits for all task groups to finish.
+definition is blocking, and waits for all the tasks of the group to finish.
 If a task of the group raises a *COMPSsException*, it will be captured by the
 runtime which reacts to it by canceling the running and pending tasks of the
-group and forwarding the COMPSsException to enable the execution
-except clause.
+group and forwarding the COMPSsException to enable the execution of the
+*except* clause.
 Consequently, the *COMPSsException* must be combined with task groups.
 
 .. code-block:: java
@@ -537,21 +543,21 @@ shows an example of how to use this method.
 
 .. ATTENTION::
 
-   Method tasks are executed on top of Java threads, to perform a secure cancellation of a running task in a thread when using the time *timeout* property and *COMPSsExceptions*, you have to use the *COMPSsWorker.cancellationPoint* method to indicate the points where it is secure to cancel a task. When the task code reaches this method, it will check if the current task must be canceled and perform a safe cancellation, otherwise it will continue with it. An example about how to use the cancellation point is shown in :numref:`cancellation_point_java`.
+   Method tasks are executed on top of Java threads, to perform a safe cancellation of a running task in a thread when using the time *timeout* property and *COMPSsExceptions*, you have to use the *COMPSsWorker.cancellationPoint* method to indicate the points where it is safe to cancel a task. When the task code reaches this method, it will check if the current task must be canceled and perform a safe cancellation, otherwise it will continue with it. An example about how to use the cancellation point is shown in :numref:`cancellation_point_java`.
 
    .. code-block:: java
     :name: cancellation_point_java
-    :caption: COMPSs Exception example
+    :caption: Cancellation point example
 
     import es.bsc.compss.worker.COMPSsWorker;
 
     public class TasksImpl {
 
       public static void cancellableTask(String fileName) throws Exception {
-        boolean condition - true
+        boolean condition = true;
         while (condition) {
             COMPSsWorker.cancellationPoint();
-            condition - computeIteration(...);
+            condition = computeIteration(...);
         }
       }
     }

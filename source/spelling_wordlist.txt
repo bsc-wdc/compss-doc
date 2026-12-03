@@ -37,6 +37,8 @@ Cholesky
 cholesky
 COMPSs
 compss
+Conda
+conda
 computingUnits
 conf
 config

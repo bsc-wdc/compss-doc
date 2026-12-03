@@ -395,11 +395,137 @@ python used in the call:
     compss@bsc:~$ cd tutorial_apps/python/simple/
     compss@bsc:~/tutorial_apps/python/simple$ python3 -m pycompss simple.py <initial_number>
 
-Finally, both *runcompss* and *pycompss* module provide a particular
-flag for virtual environment propagation
-(``--python_propagate_virtual_environment=<bool>``). This, flag is
-intended to activate the current virtual environment in the worker nodes
-when set to true.
+Python virtual environments
+"""""""""""""""""""""""""""
+
+Python virtual environments (created with ``venv``, ``virtualenv`` or
+``conda``) allow users to isolate the application dependencies from the
+rest of the system. COMPSs integrates with them transparently: when an
+application is launched from within an environment, the runtime can
+detect it and activate the same environment in the worker nodes so that
+the tasks are executed with the same interpreter and packages as the
+main program.
+
+.. WARNING::
+
+    Take into account that if COMPSs is installed system-wide, its C
+    extension (``compss.so``) is compiled against the system Python.
+    Consequently, if the Python version within the virtual environment
+    is different, the application will crash with an ``ImportError``
+    when importing the ``compss`` module.
+
+    In this case, we recommend installing COMPSs within the virtual
+    environment.
+
+**Virtual environments (venv / virtualenv)**
+
+Environments created with ``venv`` or ``virtualenv`` are automatically
+detected and propagated. The next example shows all the steps to create
+an environment, install the application dependencies and run the
+application with COMPSs:
+
+.. code-block:: console
+
+    # 1. Create the environment (only once)
+    compss@bsc:~$ python3 -m venv ~/envs/tutorial_env
+
+    # 2. Activate it
+    compss@bsc:~$ source ~/envs/tutorial_env/bin/activate
+    (tutorial_env) compss@bsc:~$
+
+    # 3. Run the application with COMPSs
+    (tutorial_env) compss@bsc:~$ runcompss --pythonpath=. ./simple.py 10
+
+.. TIP::
+
+    No additional flag is required: the *runcompss* command detects the
+    active environment (through the ``VIRTUAL_ENV`` environment variable)
+    and propagates it to the workers automatically. This also applies
+    when launching through the *pycompss* module in interactive environments.
+
+
+**Conda environments**
+
+Conda environments are **not** automatically detected by the *runcompss*
+command. Consequently, the interpreter of the environment must be
+explicitly indicated through the ``--python_interpreter`` flag, which is
+used both in the master and in the workers:
+
+.. code-block:: console
+
+    # 1. Create the environment (only once)
+    compss@bsc:~$ conda create -n tutorial_env python=3.12 numpy
+
+    # 2. Activate it
+    compss@bsc:~$ conda activate tutorial_env
+
+    # 3. Run the application with the interpreter of the environment
+    (tutorial_env) compss@bsc:~$ runcompss \
+                    --python_interpreter=$CONDA_PREFIX/bin/python3 \
+                    --pythonpath=. \
+                    ./simple.py 10
+
+The ``$CONDA_PREFIX`` variable is defined by the ``conda activate``
+command and contains the full path to the active environment.
+
+.. IMPORTANT::
+
+    For executions in multiple nodes, the environment must be accessible
+    from all the worker nodes. To this end, create it on a shared
+    filesystem by using the ``-p`` flag of the ``conda create`` command:
+
+    .. code-block:: console
+
+        compss@bsc:~$ conda create -p /shared/envs/tutorial_env python=3.12
+        compss@bsc:~$ conda activate /shared/envs/tutorial_env
+        (tutorial_env) compss@bsc:~$ runcompss \
+                        --python_interpreter=$CONDA_PREFIX/bin/python3 \
+                        --pythonpath=. \
+                        ./simple.py 10
+
+.. TIP::
+
+    When using the interactive mode (``pycompss.interactive.start()`` in
+    a Python shell or a Jupyter notebook) both ``venv`` and ``conda``
+    environments are detected automatically, and the
+    ``propagate_virtual_environment`` parameter (``True`` by default)
+    controls whether the environment is also activated in the workers.
+
+**Propagating the environment to the workers**
+
+The activation of the master's environment in the worker nodes is
+enabled by default, and can be disabled with the
+``--python_propagate_virtual_environment=<bool>`` flag:
+
+.. code-block:: console
+
+    (tutorial_env) compss@bsc:~$ runcompss \
+                    --python_propagate_virtual_environment=false \
+                    --pythonpath=. \
+                    ./simple.py 10
+
+.. IMPORTANT::
+
+    The environment propagation requires the environment to be available
+    at the **same path** in all the worker nodes (e.g. on a shared
+    filesystem), since each worker activates it by sourcing its
+    ``bin/activate`` script.
+
+**Tips and tricks**
+
+- To run the application with the system Python, deactivate the
+  environment before launching it (``deactivate`` for ``venv`` and
+  ``virtualenv`` environments, ``conda deactivate`` for ``conda``
+  environments).
+
+- The ``--python_interpreter=<string>`` flag accepts both interpreter
+  names (``python3``) and absolute paths
+  (``/shared/envs/tutorial_env/bin/python3``). Absolute paths guarantee
+  that exactly the same interpreter is used in the master and in the
+  workers.
+
+- The environment detection also works with the ``enqueue_compss``
+  command when submitting jobs to a supercomputer queuing system.
 
 Specific flags
 ^^^^^^^^^^^^^^
@@ -415,12 +541,16 @@ Some of the **runcompss** flags are only for PyCOMPSs application execution:
     Default: false
 
 --python_interpreter=<string>
-    Python interpreter to use (python/python2/python3).
+    Python interpreter to use (python/python3).
     Default: "python" version
 
---python_propagate_virtual_environment=<true>
+    See: :ref:`Sections/03_Execution/01_Local:Python virtual environments`
+
+--python_propagate_virtual_environment=<bool>
     Propagate the master virtual environment to the workers (true/false).
     Default: true
+
+    See: :ref:`Sections/03_Execution/01_Local:Python virtual environments`
 
 --python_mpi_worker=<false>
     Use MPI to run the python worker instead of multiprocessing. (true/false).
