@@ -29,8 +29,11 @@
 
         .. WARNING::
 
-            OpenSuse provides Python 3.4 from its repositories, which is not supported
-            by the COMPSs python binding.
+            OpenSuse 42.2 reached its End of Life in January 2018. Please,
+            consider using OpenSuse Leap or Tumbleweed for new installations.
+
+            Also, OpenSuse provides Python 3.4 from its repositories, which is
+            not supported by the COMPSs python binding.
             Please, update Python 3 (``python`` and ``python-devel``) to a higher
             version if you expect to install COMPSs from sources.
 

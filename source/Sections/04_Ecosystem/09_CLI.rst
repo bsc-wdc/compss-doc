@@ -1,3 +1,5 @@
+.. _pycompss_cli:
+
 |:magic_wand:| CLI
 ##################
 

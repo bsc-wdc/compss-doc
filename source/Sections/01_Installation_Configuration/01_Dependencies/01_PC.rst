@@ -8,6 +8,13 @@ There are 3 types:
  * *Build*: Extra packages to build COMPSs from sources.
  * *Optional*: Extra packages recommended for performance purposes.
 
+.. TIP::
+
+    The COMPSs CLI can automatically check and install these dependencies on
+    the supported distributions through the ``compss dep_check`` and
+    ``compss install`` commands. Please, check the :ref:`pycompss_cli`
+    Section for more details.
+
 Essential Requirements
 ======================
 
@@ -44,16 +51,17 @@ They are, depending on your OS and version, shown here:
 
 .. IMPORTANT::
 
-    Python version 3.8 or higher is recommended since some of the Python
-    binding features are only supported in these Python versions (e.g.
-    worker cache)
+    Python version 3.8 or higher is required by the Python binding, since
+    some of its features are only supported in these Python versions
+    (e.g. worker cache)
 
 
 Build Dependencies
 ==================
 
-To build COMPSs from sources you will also need ``wget``, ``git`` and
-``maven`` (`maven web <https://maven.apache.org/>`_).
+To build COMPSs from sources you will also need ``wget``, ``git``,
+``maven`` (`maven web <https://maven.apache.org/>`_) and
+``gradle`` (`gradle web <https://gradle.org/>`_).
 To install with Pip, ``pip`` for the target Python version is required.
 
 .. TIP::
@@ -63,6 +71,45 @@ To install with Pip, ``pip`` for the target Python version is required.
     ``EXTRAE_MPI_LIBS`` environment variable must be defined before
     building. Please, check the :ref:`install_from_sources` Section for
     more details.
+
+
+Environment Variables
+=====================
+
+Before installing it is important to have a proper ``JAVA_HOME`` environment
+variable definition. This variable must contain a valid path to a **Java JDK**
+(as a remark, it must point to a **JDK**, not JRE).
+So, please, export this variable and include it into your ``.bashrc``:
+
+.. code-block:: console
+
+    $ export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which javac))))
+    $ echo "export JAVA_HOME=${JAVA_HOME}" >> ~/.bashrc
+
+On macOS the ``JAVA_HOME`` variable can be defined as follows:
+
+.. code-block:: console
+
+    $ export JAVA_HOME=$(dirname $(readlink $(which javac)))/java_home
+    $ echo "export JAVA_HOME=${JAVA_HOME}" >> ~/.bashrc
+
+It is also necessary to export the ``GRADLE_HOME`` environment variable and
+include its binaries path into the ``PATH`` environment variable (replace
+``8.14.2`` with your gradle version if needed):
+
+.. code-block:: console
+
+    $ export GRADLE_HOME=/opt/gradle-8.14.2
+    $ echo 'export GRADLE_HOME=/opt/gradle-8.14.2' >> ~/.bashrc
+    $ export PATH=/opt/gradle-8.14.2/bin:$PATH
+    $ echo 'export PATH=/opt/gradle-8.14.2/bin:$PATH' >> ~/.bashrc
+
+.. NOTE::
+
+    Building the tracing system on Linux distributions that place the MPI
+    libraries in a multiarch folder requires the ``EXTRAE_MPI_LIBS``,
+    ``EXTRAE_MPI_PATH`` and ``EXTRAE_MPI_HEADERS`` environment variables.
+    Please, check the :ref:`install_from_sources` Section for more details.
 
 
 Optional Dependencies
@@ -75,6 +122,12 @@ For the Python binding it is recommended to have ``dill`` (`dill project <https:
 * The ``dill`` package increases the variety of serializable objects by Python (for example: lambda functions)
 * The ``guppy3`` package is needed to use the ``@local`` decorator.
 * The ``numpy`` package is useful to improve the serialization/deserialization performance since its internal mechanisms are used by the Python binding.
+
+The Python binding can also take advantage of the following packages:
+
+* The ``matplotlib`` and ``tabulate`` packages are used by the interactive task monitoring functions of the Python binding.
+* The ``memory_profiler`` package is needed to use the ``@profile`` decorator.
+* The ``jupyter`` package (or ``jupyterlab``) is needed to run the COMPSs notebooks and tutorials.
 
 
 For the Workflow Provenance generation, some distributions may not have installed ``yaml`` and ``pytz``, so you
@@ -94,3 +147,9 @@ MPI processes instead of multiprocessing, it is necessary to have ``openmpi``,
     .. code-block:: console
 
         $ sudo apt-get install libopenmpi-dev  # Adapt for your OS package manager
+
+Other optional system dependencies are:
+
+* ``nodejs`` (version 12 or higher): needed by the new COMPSs monitor.
+* ``docker`` (version 24 or higher): needed for the containerized environments
+  managed by the COMPSs CLI.
