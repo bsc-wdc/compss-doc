@@ -12,7 +12,8 @@ user can choose the task behavior using the *on_failure* argument within the
 The possible values are:
   - **'RETRY'** (Default):  The task will be resubmitted when failed.
   - **'FAIL'**: The execution will stop when the task fails.
-  - **'IGNORE'**: The execution will continue ignoring the task and the tasks that depend on it.
+  - **'IGNORE'**: The failure of the task is ignored and the execution continues normally: its output
+    parameters get empty values (or the defaults set in *@on_failure*), and the tasks that depend on it still run.
   - **'CANCEL_SUCCESSORS'**: If the task fails, its successors will not be executed.
 
 Apart from failures, COMPSs can also manage blocked tasks executions. Users can
