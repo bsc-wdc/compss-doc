@@ -143,6 +143,13 @@ Next, we provide detailed information about the ``enqueue_compss`` command:
       General submision arguments:
         --exec_time=<minutes>                   Expected execution time of the application (in minutes)
                                                 Default: 10
+        --shutdown_signal_time=<seconds>        Seconds before the walltime when COMPSs starts to stop the application.
+                                                With --forward_time_limit, the runtime wall clock is set to the walltime
+                                                minus this time, and the queue system (if it supports it, e.g. SLURM)
+                                                signals the job halfway through it as a backup. Without it, the signal
+                                                is sent this time before the walltime. 0 disables it (the forwarded
+                                                wall clock is then the walltime minus 60 s, with no signal).
+                                                Default: a tenth of the walltime, between 60 and 180 s
         --job_name=<name>                       Job name
                                                 Default: COMPSs
         --queue=<name>                          Queue/partition name to submit the job. Depends on the queue system.
@@ -177,7 +184,8 @@ Next, we provide detailed information about the ``enqueue_compss`` command:
         --job_dependency=<jobID>                Postpone job execution until the job dependency has ended.
                                                 Default: None
         --forward_time_limit=<true|false>       Forward the queue system time limit to the runtime.
-                                                It will stop the application in a controlled way.
+                                                It will stop the application in a controlled way,
+                                                --shutdown_signal_time seconds before the walltime.
                                                 Default: true
         --storage_home=<string>                 Root installation dir of the storage implementation.
                                                 Can be defined with the STORAGE_HOME environment variable.
