@@ -1,13 +1,6 @@
-# Minimal CI for the COMPSs documentation.
-# docs:html and docs:pdf are blocking; docs:linkcheck is advisory
-# (the corpus has many pre-existing dead external links, out of scope).
+# CI for the COMPSs documentation.
 
 image: python:3.12
-
-# The notebooks (nbsphinx) need pandoc at read time in every builder.
-# conf.py loads sphinxcontrib.spelling in every builder, so every job needs
-# libenchant-2-2 (the C library pyenchant imports); only the spelling build
-# itself also needs the hunspell-en-us dictionary.
 
 docs:html:
   script:
@@ -26,9 +19,7 @@ docs:pdf:
     - test -f build/latex/COMPSs.pdf
 
 docs:linkcheck:
-  # Advisory only: sphinx exits 1 on the corpus's pre-existing broken
-  # external links; allow_failure turns that into a warning, so there is
-  # deliberately no post-check here.
+  # Advisory only: sphinx exits 1 on the corpus's pre-existing broken external links
   allow_failure: true
   script:
     - apt-get update && apt-get install -y pandoc libenchant-2-2

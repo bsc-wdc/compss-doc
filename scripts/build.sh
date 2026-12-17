@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 
+# Always run from the repository root, wherever this script is invoked from
+cd "$(dirname "$0")/.." || exit 1
 
 # 1st step: activate the virtual environment
 if [ ! -f "documentation-builder/bin/activate" ]; then
     echo "Virtual environment not found. Creating..."
-    ./create_venv.sh
+    scripts/create_venv.sh
     echo "Virtual environment created: OK"
 fi
 source documentation-builder/bin/activate

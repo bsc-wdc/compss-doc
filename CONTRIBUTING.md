@@ -11,7 +11,7 @@ Every change follows the same loop: **issue → branch → edit → build → fi
 flowchart TD
     A["Open a GitLab issue<br/>describing what and why"] --> B["Create branch + MR<br/>from the issue page"]
     B --> C["Edit the RST files<br/>under source/Sections/"]
-    C --> D["Build locally:<br/>./build.sh"]
+    C --> D["Build locally:<br/>./scripts/build.sh"]
     D --> E{"Red lines<br/>in the output?"}
     E -- yes --> F["Fix the errors"] --> D
     E -- no --> G["Review the rendered HTML<br/>in your browser"]
@@ -37,7 +37,7 @@ flowchart TD
 2. **Create the branch and the merge request from the issue.** GitLab links
    all three automatically.
 3. **Edit** the `.rst` files under `source/Sections/`.
-4. **Build locally** with `./build.sh` and fix every red line.
+4. **Build locally** with `./scripts/build.sh` and fix every red line.
 5. **Commit and push.** The merge request updates itself.
 6. **Rebase onto master**, wait for CI to go green.
 7. **Merge.** The issue closes automatically.
@@ -59,7 +59,7 @@ git clone https://gitlab.bsc.es/wdc/compss/documentation.git
 cd documentation
 ```
 
-`./build.sh` creates the virtual environment on its first run. There is
+`./scripts/build.sh` creates the virtual environment on its first run. There is
 nothing else to configure.
 
 ## The Issue-First Workflow
@@ -159,7 +159,7 @@ editor. This is the most forgotten step in the whole process.
 
 Your change is ready for merge review only when **all** of these are true:
 
-- [ ] `./build.sh` runs to completion with **zero red lines**.
+- [ ] `./scripts/build.sh` runs to completion with **zero red lines**.
 - [ ] The built HTML (`build/html/index.html`) renders your change as intended.
 - [ ] Every new file is referenced from its section's toctree.
 - [ ] No files outside your issue's scope were modified.
@@ -167,9 +167,7 @@ Your change is ready for merge review only when **all** of these are true:
 ## Commits
 
 - One logical change per commit.
-- Subject line: short and imperative ("Add Python bindings page", not
-  "update").
- The body, if present, explains *why*.
+- Subject line: short and imperative ("Add Python bindings page", not "update"). The body, if present, explains *why*.
 - Push as often as you want. The MR picks up every push automatically.
 
 ## Merge Requests
@@ -183,16 +181,15 @@ git pull --rebase origin master
 - No conflicts → push, wait for CI, merge.
 - Conflicts → fix, `git add <files>`, `git rebase --continue`, and repeat.
 
-Merge once CI is green. The issue closes itself via the `Closes #N` line
-in the MR description.
+Merge once CI is green. The issue closes itself via the `Closes #N` line in the MR description.
 
 ## What CI Checks (and How to React)
 
-| CI job | Nature | What it verifies | If it fails |
-|--------|--------|------------------|-------------|
-| `docs:html` | Blocking | HTML build + spelling | RST syntax is probably broken. Read the log, fix locally, push again. |
-| `docs:pdf` | Blocking | PDF build (LaTeX) | LaTeX-incompatible content. Check the log for the offending file. |
-| `docs:linkcheck` | Advisory | External links | Fix the link if your change introduced it. |
+| CI job           | Nature   | What it verifies      | If it fails                                                           |
+|------------------|----------|-----------------------|-----------------------------------------------------------------------|
+| `docs:html`      | Blocking | HTML build + spelling | RST syntax is probably broken. Read the log, fix locally, push again. |
+| `docs:pdf`       | Blocking | PDF build (LaTeX)     | LaTeX-incompatible content. Check the log for the offending file.     |
+| `docs:linkcheck` | Advisory | External links        | Fix the link if your change introduced it.                            |
 
 The spelling build flags typos; fix them before merging.
 
@@ -200,8 +197,7 @@ The spelling build flags typos; fix them before merging.
 
 Once the MR is merged into `master`:
 
-1. Go to the Jenkins job `compss-doc-github-mirroring`:
-   <https://compss.bsc.es/jenkins/view/Mirrorings/job/compss-doc-github-mirroring/>
+1. Go to the Jenkins job `compss-doc-github-mirroring`:<https://compss.bsc.es/jenkins/view/Mirrorings/job/compss-doc-github-mirroring/>
 2. Click **Build with Parameters**, then **Ejecución**.
 
 This mirrors the internal GitLab `master` branch into the public GitHub
@@ -213,7 +209,7 @@ repository. ReadTheDocs detects the update automatically and rebuilds
 When you are done working:
 
 ```bash
-./clean.sh
+./scripts/clean.sh
 ```
 
 This removes the virtual environment, the built documentation and the

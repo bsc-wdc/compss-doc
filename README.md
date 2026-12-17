@@ -31,10 +31,10 @@ html (with/for the readTheDocs format).
 
 ## Where This Documentation Is Published
 
-| Build | URL |
-|-------|-----|
+| Build                    | URL                                            |
+|--------------------------|------------------------------------------------|
 | Stable — tracks `master` | <https://compss-doc.readthedocs.io/en/stable/> |
-| Latest | <https://compss-doc.readthedocs.io/en/latest/> |
+| Latest                   | <https://compss-doc.readthedocs.io/en/latest/> |
 
 ## Repository Layout
 
@@ -44,31 +44,42 @@ documentation/
 │   ├── Sections/         # One numbered folder per major section
 │   └── conf.py           # Sphinx configuration
 ├── doc/                  # Build requirements (pip)
-├── build/               # Generated output (created by builds, not committed)
-├── build.sh             # One-command local build (HTML + spelling + PDF)
-├── clean.sh             # Removes virtualenv, builds and temporary files
+├── scripts/              # Build and environment shell scripts
+├── build/                # Generated output (created by builds, not committed)
 └── Makefile             # Sphinx make targets
 ```
 
+### Build Scripts
+
+| Script                            | Purpose                                                                        |
+|-----------------------------------|--------------------------------------------------------------------------------|
+| `scripts/build.sh`                | Full local build (HTML + spelling + PDF). Creates the virtualenv on first run. |
+| `scripts/clean.sh`                | Removes the virtualenv, the builds and the temporary files.                    |
+| `scripts/create_venv.sh`          | Creates the `documentation-builder` virtualenv.                                |
+| `scripts/install_dependencies.sh` | Installs the Python requirements into the virtualenv.                          |
+| `scripts/create_conda.sh`         | Creates the conda environment (alternative to the virtualenv).                 |
+| `scripts/activate_conda.sh`       | Activates the conda environment.                                               |
+| `scripts/build_with_conda.sh`     | Builds the documentation using the conda environment.                          |
+
 ## Documentation Contents
 
-| # | Section | What you will find |
-|---|---------|--------------------|
-| 00 | Quickstart | Installing COMPSs and creating your first application |
+| #  | Section                      | What you will find                                              |
+|----|------------------------------|-----------------------------------------------------------------|
+| 00 | Quickstart                   | Installing COMPSs and creating your first application           |
 | 01 | Installation & Configuration | Dependencies, installation, configuration and post-installation |
-| 02 | Application Development | Developing COMPSs applications in Java, Python, C and R |
-| 03 | Execution | Executing COMPSs applications |
-| 04 | Ecosystem | Tools for monitoring and measuring performance |
-| 05 | Sample Applications | Example applications in Java, Python, C/C++ and R |
-| 06 | PyCOMPSs Notebooks | PyCOMPSs tutorial notebooks |
-| 07 | Troubleshooting | Answers to the most common issues |
-| 08 | Tutorial | Seven guided tutorials on COMPSs usage |
-| 09 | Success Stories | Research fields where COMPSs is used successfully |
+| 02 | Application Development      | Developing COMPSs applications in Java, Python, C and R         |
+| 03 | Execution                    | Executing COMPSs applications                                   |
+| 04 | Ecosystem                    | Tools for monitoring and measuring performance                  |
+| 05 | Sample Applications          | Example applications in Java, Python, C/C++ and R               |
+| 06 | PyCOMPSs Notebooks           | PyCOMPSs tutorial notebooks                                     |
+| 07 | Troubleshooting              | Answers to the most common issues                               |
+| 08 | Tutorial                     | Seven guided tutorials on COMPSs usage                          |
+| 09 | Success Stories              | Research fields where COMPSs is used successfully               |
 
 ## Building Locally
 
 ```bash
-./build.sh
+./scripts/build.sh
 ```
 
 Then open `build/html/index.html`. The full workflow — branching, reviewing,
