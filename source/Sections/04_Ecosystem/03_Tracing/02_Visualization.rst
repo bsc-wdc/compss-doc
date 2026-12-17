@@ -13,7 +13,7 @@ file, and how to adjust the view to display the data properly.
 
 For further information about Paraver, please visit the following site:
 
-http://www.bsc.es/computer-sciences/performance-tools/paraver
+https://tools.bsc.es/paraver
 
 Trace Loading
 =============

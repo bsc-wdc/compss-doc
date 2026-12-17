@@ -678,13 +678,13 @@ COMPSs can produce a task graph showing the dependencies respected during execut
     $ cd python/matmul_files/src
     $ pycompss run --graph matmul_files.py 4 4
 
-Once the application finishes, the graph is stored in the ``.COMPSs\app_name_XX\monitor\complete_graph.dot`` file. This `.dot` file can be converted to PDF (or other formats) for easier visualization using the ``gengraph`` action:
+Once the application finishes, the graph is stored in the ``.COMPSs\app_name_XX\monitor\complete_graph.dot`` file. This ``.dot`` file can be converted to PDF (or other formats) for easier visualization using the ``gengraph`` action:
 
 .. code-block:: console
 
     $ pycompss gengraph .COMPSs/matmul_files.py_01/monitor/complete_graph.dot
 
-The resulting PDF will be stored in the same folder as the `.dot` file.
+The resulting PDF will be stored in the same folder as the ``.dot`` file.
 
 Tracing Applications and Notebooks
 ----------------------------------

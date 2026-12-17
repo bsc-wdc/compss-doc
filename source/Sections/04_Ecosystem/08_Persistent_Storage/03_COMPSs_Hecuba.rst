@@ -240,7 +240,7 @@ Hecuba Specific Configuration Parameters for the ``storage_props`` file
 
     CONTACT_NAMES (default value: empty)
       If this variable is set in the ``storage_props`` file, then COMPSs
-      assumes that the variable contains the list of of an already running
+      assumes that the variable contains the list of nodes of an already running
       Cassandra cluster. If this variable is not set in the ``storage_props``
       file, then the ``enqueue_compss`` command will use the Hecuba scripts
       to deploy and launch a new Cassandra cluster using all the nodes

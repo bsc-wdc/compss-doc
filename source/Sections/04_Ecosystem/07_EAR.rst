@@ -167,7 +167,7 @@ Once the application has finished, the EAR metrics will be created in the
     ├── ear.gs23r3b54.time.csv
     └── ear.gs23r3b54.time.loops.csv
 
-Note that with the ``launch_kmeans_ear.sh`` script also enables de trace
+Note that the ``launch_kmeans_ear.sh`` script also enables trace
 generation:
 
 .. code-block:: console

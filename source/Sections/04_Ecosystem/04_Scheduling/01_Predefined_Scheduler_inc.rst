@@ -236,7 +236,7 @@ If a task has multiple implementations (e.g., CPU and GPU versions), specify whi
 Generating Configuration from Logs
 ----------------------------------
 
-You can generate a configuration file from a previous execution's `runtime.log`:
+You can generate a configuration file from a previous execution's ``runtime.log``:
 
 .. code-block:: console
 
@@ -266,7 +266,7 @@ Design and operation
         "resource": "COMPSsWorker01"
     }
 
-2. The scheduler reads `SLURM_NODELIST` and maps:
+2. The scheduler reads ``SLURM_NODELIST`` and maps:
 
 .. code-block:: console
 
@@ -279,7 +279,7 @@ Design and operation
 Example
 ^^^^^^^
 
-If `SLURM_NODELIST=node[01-03]` and your config has 5 workers:
+If ``SLURM_NODELIST=node[01-03]`` and your config has 5 workers:
 
 .. code-block:: console
 
@@ -311,8 +311,8 @@ Configuration Not Loaded
 
 **Solutions**:
 - Check file path is absolute or relative to execution directory
-- Verify JSON syntax: `python3 -m json.tool config.json`
-- Check `runtime.log` for error messages
+- Verify JSON syntax: ``python3 -m json.tool config.json``
+- Check ``runtime.log`` for error messages
 
 Tasks Not Scheduled as Expected
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -330,7 +330,7 @@ Resource Not Found
 **Symptom**: Error about unknown resource
 
 **Solutions**:
-- Verify resource names in `project.xml` and `resources.xml`
+- Verify resource names in ``project.xml`` and ``resources.xml``
 - Check for typos in resource names
 - Ensure workers are actually available
 
@@ -340,7 +340,7 @@ Invalid JSON
 **Symptom**: Parser error when loading configuration
 
 **Solutions**:
-* Validate JSON: `python3 -m json.tool config.json`
+* Validate JSON: ``python3 -m json.tool config.json``
 * Check for:
 
   * Missing commas

@@ -8,8 +8,8 @@ that the ``--provenance`` flag accepts a custom name for the YAML file with the 
 This is specified using the ``--provenance=my_yaml_file.yaml`` option, as shown in the ``runcompss`` help.  
 Also, the ``-z`` or ``--zip_provenance`` flag can be used to specify that the provenance RO-Crate will be yielded in .zip format and 
 the ``--provenance_folder=<path>`` flag can be used to give a specific name to the folder or zip file where the experiment's provenance is
-going to be generated. Any of these flags activates provenance on its own (e.g. using only `--provenance_folder=<path>`` or ``-z``
-is equivalent to adding ``-p`` as well):`
+going to be generated. Any of these flags activates provenance on its own (e.g. using only ``--provenance_folder=<path>`` or ``-z``
+is equivalent to adding ``-p`` as well):
 
 .. code-block:: console
 

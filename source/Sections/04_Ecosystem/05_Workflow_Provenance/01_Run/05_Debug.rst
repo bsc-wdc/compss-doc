@@ -2,7 +2,7 @@ Time statistics, log and debug
 ==============================
 
 When provenance generation is activated, and after the application has finished, the workflow provenance generation
-script will be automatically triggered. A number of log messages related to provenance can bee seen, which return
+script will be automatically triggered. A number of log messages related to provenance can be seen, which return
 interesting information regarding the provenance generation process. They can all be filtered by doing a ``grep`` in
 the output log of the application using the ``PROVENANCE`` expression.
 

@@ -14,16 +14,16 @@ The tracing system uses Extrae [1]_ to generate tracefiles of the execution
 that, in turn, can be visualized with Paraver [2]_. Both tools are developed
 and maintained by the Performance Tools team of the BSC and are
 available on its web page
-http://www.bsc.es/computer-sciences/performance-tools.
+https://www.bsc.es/computer-sciences/performance-tools.
 
 Extrae keeps track of the events in an intermediate format file (with *.mpit*
-extension). At the end of the execution, all these files can bee gathered
+extension). At the end of the execution, all these files can be gathered
 and merged with Extrae's ``mpi2prv`` command to create the final tracefile, a Paraver
 format file (.prv). See the :ref:`Sections/04_Ecosystem/03_Tracing/02_Visualization:Visualization`
 Section for further information about the Paraver tool.
 
 For further information about Extrae, please visit the following site:
-http://www.bsc.es/computer-science/extrae
+https://tools.bsc.es/extrae
 
 
 When tracing is enabled, Extrae instruments computing threads and some resources
@@ -409,7 +409,7 @@ COMPSs applications, where the trace contains the events for all the nodes
 within the infrastructure, with the Agents approach, each Agent generates its
 own trace.
 
-To activate the tracing  the ``compss_agent_start`` command allows the ``-t``,
+To activate the tracing, the ``compss_agent_start`` command allows the ``-t``,
 ``--tracing`` and ``--tracing=<level>`` options with the same meaning as with
 the master-worker approach. For example:
 
