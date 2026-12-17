@@ -63,4 +63,5 @@ from the PyPI repository.
     09_CLI/01_Requirements
     09_CLI/02_Installation
     09_CLI/03_Usage_CLI
+    09_CLI/03_Usage_CLI_Advanced
     09_CLI/04_Usage_GUI
