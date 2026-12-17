@@ -295,7 +295,7 @@ The main features of this example are:
   results of the original workflow). The main program reacts by canceling
   the remaining tasks of the member with ``compss_cancel_group`` and
   cleaning up its data. See
-  :ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/18_Failures_and_exceptions:@on_failure`
+  :ref:`Sections/02_App_Development/02_Python/01_Programming_model/03_Failures_and_exceptions:@on_failure`
   for further details about failures and task groups.
 
 

@@ -380,7 +380,7 @@ compss_barrier_group(group_name)
    have finished. If a task of the group has raised a ``COMPSsException``,
    the barrier raises it in the main program so that the user can react to
    the failure (e.g. with a ``try``/``except`` block). Please, refer to the
-   :ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/18_Failures_and_exceptions:@on_failure`
+   :ref:`Sections/02_App_Development/02_Python/01_Programming_model/03_Failures_and_exceptions:@on_failure`
    section for further details about failure management with task groups.
 
 compss_cancel_group(group_name)

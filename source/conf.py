@@ -230,6 +230,9 @@ sphinxemoji_style = 'twemoji'
 # Redirects
 
 redirects = {
+    "Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/16_Prolog_decorator": "16_17_Prolog_Epilog_decorator/01_Prolog_Epilog_decorator.html",
+    "Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/17_Epilog_decorator": "16_17_Prolog_Epilog_decorator/01_Prolog_Epilog_decorator.html",
+    "Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/18_Failures_and_exceptions": "../03_Failures_and_exceptions.html",
     "Sections/08_PyCOMPSs_CLI/02_Usage": "../04_Ecosystem/09_CLI/03_Usage_CLI.html",
 }
 

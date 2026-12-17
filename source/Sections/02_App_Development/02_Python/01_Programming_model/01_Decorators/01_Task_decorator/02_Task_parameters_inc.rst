@@ -7,20 +7,24 @@ value defines the type and direction of the parameter. The parameter types and
 directions can be:
 
 Types
-   * *Primitive types* (integer, long, float, boolean, strings)
-   * *Objects* (instances of user-defined classes, dictionaries, lists, tuples, complex numbers)
-   * *Files*
-   * *Collections* (instances of lists)
-   * *Dictionaries* (instances of dictionary)
-   * *Streams*
-   * *IO streams* (for binaries)
+^^^^^
+
+* *Primitive types* (integer, long, float, boolean, strings)
+* *Objects* (instances of user-defined classes, dictionaries, lists, tuples, complex numbers)
+* *Files*
+* *Collections* (instances of lists)
+* *Dictionaries* (instances of dictionary)
+* *Streams*
+* *IO streams* (for binaries)
 
 Direction
-   * Read-only (``IN`` - default or ``IN_DELETE``)
-   * Read-write (``INOUT``)
-   * Write-only (``OUT``)
-   * Concurrent (``CONCURRENT``)
-   * Commutative (``COMMUTATIVE``)
+^^^^^^^^^
+
+* Read-only (``IN`` - default or ``IN_DELETE``)
+* Read-write (``INOUT``)
+* Write-only (``OUT``)
+* Concurrent (``CONCURRENT``)
+* Commutative (``COMMUTATIVE``)
 
 COMPSs is able to automatically infer the parameter type for primitive
 types, strings and objects, while the user needs to specify it for
@@ -48,6 +52,66 @@ The parameter metadata is available from the *pycompss* library
     :caption: Python task parameters import
 
     from pycompss.api.parameter import *
+
+The following topics describe each parameter type and direction in depth:
+
+.. grid:: 2
+    :gutter: 2
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`category` :ref:`Types <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Types>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`swap_horiz` :ref:`Direction <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Direction>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`cached` :ref:`Parameter Cache <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Parameter Cache>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`widgets` :ref:`Objects <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Objects>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`insert_drive_file` :ref:`Files <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Files>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`folder` :ref:`Directories <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Directories>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`format_list_bulleted` :ref:`Collections <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Collections>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`dynamic_feed` :ref:`Collections of files <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Collections of files>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`account_tree` :ref:`Dictionaries <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Dictionaries>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`waves` :ref:`Streams <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Streams>`
+
+    .. grid-item-card::
+        :columns: 3
+
+        :material-twotone:`terminal` :ref:`Standard Streams <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Standard Streams>`
 
 Parameter Cache
 ^^^^^^^^^^^^^^^

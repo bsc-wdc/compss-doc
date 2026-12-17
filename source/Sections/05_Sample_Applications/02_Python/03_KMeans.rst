@@ -299,7 +299,7 @@ number of iterations set to 10.
     ----------------- Executing kmeans.py --------------------------
 
     WARNING: COMPSs Properties file is null. Setting default values
-    [(1027)    API]  -  Starting COMPSs Runtime v3.4(build 20231107-1626.rfd920cb7d4a03b1e84725271049e91f5de261e8c)
+    [(1027)    API]  -  Starting COMPSs Runtime v3.4
     Generation/Load done
     Starting kmeans
     Doing iteration #1/10
@@ -348,3 +348,11 @@ to the convergence/max iterations check.
    :width: 75.0%
 
    Python kmeans tasks graph
+
+.. rubric:: See also
+
+This application returns Python objects from tasks (``returns=np.ndarray``,
+``returns=dict``) and synchronizes them with ``compss_wait_on``. See the :ref:`Objects
+<Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Objects>`
+section of the Task Parameters reference for the full description of
+object parameters and their serialization.

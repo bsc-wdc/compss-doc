@@ -259,3 +259,26 @@ check the :ref:`Sections/04_Ecosystem/03_Tracing:|:dart:| Tracing` Section.
     .. code-block:: console
 
             $ pycompss stop
+
+
+.. rubric:: Where to go from here
+
+You have run your first PyCOMPSs application. The following pages
+take you further, roughly in the order we suggest newcomers read them:
+
+- The :ref:`PyCOMPSs in a Nutshell
+  <Sections/02_App_Development/02_Python/00_PyCOMPSs_Nutshell:PyCOMPSs in a Nutshell>`
+  page for the mental model behind the ``@task`` decorator,
+  parameter directions and synchronization.
+- The :ref:`@task decorator <task_selection>` reference for the full
+  task definition.
+- The :ref:`Task Parameters
+  <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Task Parameters>`
+  reference for types and directions in depth.
+- The :ref:`Application execution
+  <Sections/02_App_Development/02_Python/02_Application_execution:Application Execution>`
+  page for running real applications.
+- The :ref:`Python Sample Applications <python_sample_applications>`
+  for full worked examples.
+- The :doc:`Cheat Sheet </Sections/02_App_Development/02_Python/04_Cheat_Sheet>`
+  for a one-page summary.
