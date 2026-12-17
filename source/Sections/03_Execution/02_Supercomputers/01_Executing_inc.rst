@@ -224,7 +224,7 @@ supercomputer configuration can be found in
 :ref:`install_for_supercomputer_configuration_files`).
 In addition, it requires defining which node is going to be the master, and
 which ones the workers (if none, takes the default worker in master).
-Finally, the ``--ipython`` flag indicates that the use of iPython is expected.
+Finally, the ``--ipython`` flag indicates that the use of IPython is expected.
 
 When ipython is started, the COMPSs infrastructure is ready, and the user can
 start running interactive commands considering the PyCOMPSs API for jupyter
