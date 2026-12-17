@@ -631,3 +631,12 @@ obtain the graph show in :numref:`knn_r`.
    :width: 100.0%
 
    R KNN tasks graph
+
+.. rubric:: See also
+
+This application runs the K-Nearest Neighbors classification in
+parallel across training and testing data fragments. See the :ref:`Task Selection
+<Sections/02_App_Development/04_R/01_Programming_model/01_Decorators/01_Task_selection:Task Selection>`
+reference for the full description of task decorators, and the :ref:`API
+<Sections/02_App_Development/04_R/01_Programming_model/02_API:API>`
+page for synchronization functions.

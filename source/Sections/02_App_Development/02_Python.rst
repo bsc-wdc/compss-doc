@@ -14,7 +14,7 @@ brief overview on how to execute it.
     .. grid-item::
         :columns: 12
 
-        .. grid:: 1 1 1 2
+        .. grid:: 1 1 1 1
             :gutter: 2
 
             .. grid-item-card:: PyCOMPSs in a Nutshell
@@ -23,6 +23,12 @@ brief overview on how to execute it.
                 :text-align: center
 
                 :material-twotone:`menu_book;3em;sd-text-success`
+
+    .. grid-item::
+        :columns: 12
+
+        .. grid:: 1 1 1 2
+            :gutter: 2
 
             .. grid-item::
 

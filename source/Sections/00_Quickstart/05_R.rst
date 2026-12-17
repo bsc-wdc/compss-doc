@@ -268,3 +268,20 @@ check the :ref:`Sections/04_Ecosystem/03_Tracing:|:dart:| Tracing` Section.
     .. code-block:: console
 
             $ pycompss stop
+
+.. rubric:: Where to go from here
+
+You have run your first R COMPSs application. The following pages
+take you further, roughly in the order we suggest newcomers read them:
+
+- The :ref:`Programming model
+  <Sections/02_App_Development/04_R/01_Programming_model:Programming Model>`
+  reference for the full guide on tasks, parameters and dependencies.
+- The :ref:`API
+  <Sections/02_App_Development/04_R/01_Programming_model/02_API:API>`
+  page for data synchronization and barrier calls.
+- The :ref:`Application execution
+  <Sections/02_App_Development/04_R/02_Application_execution:Application Execution>`
+  page for running real applications.
+- The :ref:`R Sample Applications <r_sample_applications>`
+  for full worked examples.

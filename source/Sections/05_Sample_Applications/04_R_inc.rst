@@ -3,6 +3,12 @@
 |:bar_chart:| R
 ###############
 
+New to RCOMPSs? The :ref:`Quickstart
+<Sections/00_Quickstart:Write your first app>` walks you through a
+first application, and the :ref:`R programming model
+<Sections/02_App_Development/04_R/01_Programming_model:Programming Model>`
+reference holds the full guide on tasks, parameters and dependencies.
+
 The example in this section is a simple applications developed
 in RCOMPSs to easily illustrate how to code and run COMPSs
 applications. This application is executed locally and show different

@@ -797,3 +797,12 @@ to the convergence/max iterations check.
    :width: 75.0%
 
    R kmeans tasks graph
+
+.. rubric:: See also
+
+This application runs the clustering algorithm in iterations with
+synchronization points between them. See the :ref:`Task Selection
+<Sections/02_App_Development/04_R/01_Programming_model/01_Decorators/01_Task_selection:Task Selection>`
+reference for the full description of task decorators, and the :ref:`API
+<Sections/02_App_Development/04_R/01_Programming_model/02_API:API>`
+page for synchronization functions.

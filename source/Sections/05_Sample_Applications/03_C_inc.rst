@@ -3,6 +3,13 @@
 |:mage:| C/C++
 ##############
 
+New to C COMPSs? The :ref:`COMPSs C in a Nutshell
+<Sections/02_App_Development/03_C/00_COMPSs_C_Nutshell:COMPSs C in a Nutshell>`
+page summarizes the programming model, and the
+:ref:`app_development_c` section holds the full reference for the task
+definition interface, parameter types and directions, and application
+compilation and execution.
+
 The first two examples in this section are simple applications developed
 in COMPSs to easily illustrate how to code, compile and run COMPSs
 applications. These applications are executed locally and show different

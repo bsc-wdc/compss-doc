@@ -143,3 +143,14 @@ following commands:
     [(3755)    API]  -  Execution Finished
 
     ------------------------------------------------------------
+
+.. rubric:: See also
+
+This application relies on a task with a single ``inout`` ``File``
+parameter. See the :ref:`C programming model
+<Sections/02_App_Development/03_C/01_Programming_model:Programming Model>`
+reference for the full description of parameter directions in the
+interface file, and the :ref:`COMPSs C in a Nutshell
+<Sections/02_App_Development/03_C/00_COMPSs_C_Nutshell:COMPSs C in a Nutshell>`
+page for the mental model behind task definitions and synchronization.
+

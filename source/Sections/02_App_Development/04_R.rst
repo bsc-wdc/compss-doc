@@ -13,6 +13,15 @@ King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia
 
 The code can be found in: https://github.com/stsds/RCOMPSs
 
+Newcomers should start with the :ref:`Quickstart
+<Sections/00_Quickstart:Write your first app>` if they prefer a
+hands-on first application, or with the :ref:`Programming model
+<Sections/02_App_Development/04_R/01_Programming_model:Programming Model>`
+reference for the full guide on tasks, parameters and dependencies.
+A sensible reading path through this section is to begin with the
+programming model, continue with the execution pages, and browse the
+:ref:`R sample applications <r_sample_applications>`.
+
 
 .. grid:: 1 1 2 2
     :gutter: 2

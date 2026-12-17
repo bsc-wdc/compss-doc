@@ -32,7 +32,7 @@ The development of this software has been supported by the following institution
 |:flag_eu:| European Commission's through the following R&D projects
 ####################################################################
 
-* FP6 CoreGrid Network of Excelence (Contract IST-2002-004265)
+* FP6 CoreGrid Network of Excellence (Contract IST-2002-004265)
 * FP7 Optimis Project (Contract 257115)
 * FP7 Venus-C Project (Contract 261565)
 * FP7 transPLANT (contract 283496)

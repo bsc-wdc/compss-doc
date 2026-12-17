@@ -18,7 +18,7 @@ this section is to begin with the task definition guide of the
 programming model, continue with the compilation and execution pages,
 and browse the Java sample applications.
 
-.. grid:: 1 1 2 4
+.. grid:: 1
     :gutter: 2
 
     .. grid-item-card:: COMPSs Java in a Nutshell
@@ -27,6 +27,9 @@ and browse the Java sample applications.
         :text-align: center
 
         :material-twotone:`menu_book;3em;sd-text-success`
+
+.. grid:: 1 1 2 3
+    :gutter: 2
 
     .. grid-item-card:: Programming model
         :link: 01_Java/01_Programming_model
