@@ -95,6 +95,8 @@ or supported languages:
           :alt: Multi-band array detection and location of seismic sources
           :target: https://meetingorganizer.copernicus.org/GC11-solidearth/GC11-solidearth-7.html
 
+    `CORDIS project page <https://cordis.europa.eu/project/id/823844>`_
+
   .. grid-item-card:: RCOMPSs (KAUST)
 
     .. container:: logo-cell

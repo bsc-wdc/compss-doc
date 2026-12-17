@@ -135,7 +135,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/MuG.jpg
         :alt: H2020 MuG Project
-        :target: https://www.multiscalegenomics.eu
+        :target: https://cordis.europa.eu/project/id/676556
 
   .. grid-item::
 
@@ -167,7 +167,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/mf2c.jpg
         :alt: H2020 mf2c Project
-        :target: https://www.mf2c-project.eu/
+        :target: https://cordis.europa.eu/project/id/730929
 
   .. grid-item::
 
@@ -183,7 +183,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/CLASS.png
         :alt: H2020 CLASS Project
-        :target: https://class-project.eu/
+        :target: https://cordis.europa.eu/project/id/780622
 
   .. grid-item::
 
@@ -191,7 +191,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/IBiDaaS.jpg
         :alt: H2020 I-BiDaaS project
-        :target: https://www.ibidaas.eu/
+        :target: https://cordis.europa.eu/project/id/780787
 
   .. grid-item::
 
@@ -231,7 +231,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/CAELESTIS.jpg
         :alt: Horizon Europe CAELESTIS project
-        :target: https://twitter.com/caelestisEU
+        :target: https://caelestis-project.eu/
 
   .. grid-item::
 
@@ -247,7 +247,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/ICOS.png
         :alt: Horizon Europe ICOS project
-        :target: https://www.icos-project.eu/
+        :target: https://cordis.europa.eu/project/id/101070177
 
 
 National projects

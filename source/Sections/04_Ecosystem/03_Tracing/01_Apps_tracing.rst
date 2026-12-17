@@ -577,7 +577,7 @@ configuration. At runtime, this term will be replaced by the actual log dir.
 
 
 .. [1]
-   For more information: https://www.bsc.es/computer-sciences/extrae
+   For more information: https://tools.bsc.es/extrae
 
 .. [2]
    For more information: https://www.bsc.es/computer-sciences/performance-tools/paraver

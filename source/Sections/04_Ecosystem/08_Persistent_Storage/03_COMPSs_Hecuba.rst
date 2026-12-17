@@ -35,7 +35,7 @@ Download the Hecuba source code from the following repository:
 https://github.com/bsc-dd/hecuba.
 
 And follow the instructions for the
-`Hecuba Installation Procedure <https://github.com/bsc-dd/hecuba#installation-procedure>`_.
+`Hecuba Installation Procedure <https://github.com/bsc-dd/hecuba/blob/master/README.md>`_.
 
 
 Enabling COMPSs applications with Hecuba

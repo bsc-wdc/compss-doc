@@ -42,13 +42,13 @@ To run and deploy Docker-based environments, the following installations are req
           1. **Install Docker** (skip this step if already installed):
 
              - Suggested installation instructions:
-                - `Docker for Ubuntu <https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce-1>`__.
+                - `Docker for Ubuntu <https://docs.docker.com/engine/install/ubuntu/>`__.
                 - `Docker for Arch Linux <https://wiki.archlinux.org/index.php/Docker#Installation>`__.
              - **Note**: In some distributions, the Docker package has been renamed from ``docker`` to ``docker-ce``. Ensure you install the correct package.
 
           2. **Configure permissions**: Add the user to the docker group to run containers as a non-root user:
 
-             - `Instructions <https://docs.docker.com/install/linux/linux-postinstall/>`__
+             - `Instructions <https://docs.docker.com/engine/install/linux-postinstall/>`__
 
           3. **Verify installation**:
 
@@ -82,7 +82,7 @@ To run and deploy Docker-based environments, the following installations are req
 
           2. **Configure permissions**: Add the user to the docker group to run containers as a non-root user:
 
-             - `Instructions <https://docs.docker.com/install/linux/linux-postinstall/>`__
+             - `Instructions <https://docs.docker.com/engine/install/linux-postinstall/>`__
 
           3. **Verify installation**:
 

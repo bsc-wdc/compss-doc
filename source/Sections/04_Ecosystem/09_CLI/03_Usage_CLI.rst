@@ -658,8 +658,8 @@ To run a Jupyter notebook on a remote environment, it must be bound to a previou
 Inside the notebook, PyCOMPSs must be imported and the runtime started. For more details, please refer to the following resources:
 
 - `PyCOMPSs programming model <https://pycompss.readthedocs.io/en/stable/Sections/02_App_Development/02_Python/01_Programming_model.html>`_
-- `Jupyter API (pycompss start, stop, etc.) <https://pycompss.readthedocs.io/en/stable/Sections/TO_RELOCATE/PYTHON/03_Jupyter_integration.html>`_
-- `Sample notebooks <https://pycompss.readthedocs.io/en/stable/Sections/08_PyCOMPSs_Notebooks.html>`_
+- `Jupyter API (pycompss start, stop, etc.) <https://pycompss.readthedocs.io/en/stable/Sections/02_App_Development/02_Python/03_Integrations/01_Jupyter.html>`_
+- `Sample notebooks <https://pycompss.readthedocs.io/en/stable/Sections/06_PyCOMPSs_Notebooks.html>`_
 - `Tutorial <https://pycompss.readthedocs.io/en/stable/Sections/08_Tutorial/02_PyCOMPSs.html>`_
 
 .. CAUTION::

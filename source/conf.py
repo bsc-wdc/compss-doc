@@ -612,6 +612,24 @@ texinfo_documents = [
 ]
 
 
+# -- Options for linkcheck ----------------------------------------------
+
+# External sites that block automated requests (403/timeout) but work in
+# a normal browser. If any of them becomes reachable again, remove it
+# from this list.
+linkcheck_ignore = [
+    r'https://www\.ibm\.com/docs/en/spectrum-lsf',   # IBM WAF blocks bots (403)
+    r'https://icpp2024\.org/.*',                      # WAF blocks bots (403)
+    r'https://workflowhub\.eu/login.*',               # requires session (403)
+    r'https?://appdb\.egi\.eu/.*',                    # responds too slowly (timeout)
+    r'https://cheese-coe\.eu/.*',                     # site currently down (500)
+]
+
+# Seconds to wait for a linkcheck request before marking it as timed out.
+# Default is 30, but some sites (e.g. maven.apache.org) occasionally need longer.
+linkcheck_timeout = 60
+
+
 # -- Foot banners ---------------------------------------------------------
 
 
