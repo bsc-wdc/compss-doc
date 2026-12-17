@@ -1,27 +1,40 @@
 # CI for the COMPSs documentation.
+#
+# Pipelines are created only for:
+#   - Merge requests targeting master (gate for merging)
+#   - Pushes to master (post-merge validation)
+#
+# Jobs run in a clean Docker container, built from ci/Dockerfile and pushed
+# to the project Container Registry:
+#
+#   registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
+#
+# To update the image (e.g. after changing doc dependencies), see ci/Dockerfile.
 
-image: python:3.12
+workflow:
+  rules:
+    # MRs targeting master only
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH == $CI_DEFAULT_BRANCH
+    # Pushes to master
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 docs:html:
+  image: registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
   script:
-    - apt-get update && apt-get install -y pandoc hunspell-en-us libenchant-2-2
-    - pip install -r doc/requirements.txt
     - sphinx-build -b html source build/html
     - sphinx-build -b spelling source build/spelling
     - test -f build/html/index.html
 
 docs:pdf:
+  image: registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
   script:
-    - apt-get update && apt-get install -y pandoc libenchant-2-2 texlive-latex-extra texlive-fonts-recommended texlive-latex-recommended texlive-plain-generic latexmk imagemagick librsvg2-bin
-    - pip install -r doc/requirements.txt
     - sphinx-build -b latex source build/latex
-    - LATEXOPTS='-interaction=nonstopmode' LATEXMKOPTS='-f' make -C build/latex all-pdf
+    - make -C build/latex all-pdf
     - test -f build/latex/COMPSs.pdf
 
 docs:linkcheck:
   # Advisory only: sphinx exits 1 on the corpus's pre-existing broken external links
+  image: registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
   allow_failure: true
   script:
-    - apt-get update && apt-get install -y pandoc libenchant-2-2
-    - pip install -r doc/requirements.txt
     - sphinx-build -b linkcheck source build/linkcheck
