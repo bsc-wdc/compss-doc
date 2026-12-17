@@ -19,6 +19,7 @@ workflow:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 docs:html:
+  tags: docker
   image: registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
   script:
     - sphinx-build -b html source build/html
@@ -26,6 +27,7 @@ docs:html:
     - test -f build/html/index.html
 
 docs:pdf:
+  tags: docker
   image: registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
   script:
     - sphinx-build -b latex source build/latex
@@ -34,6 +36,7 @@ docs:pdf:
 
 docs:linkcheck:
   # Advisory only: sphinx exits 1 on the corpus's pre-existing broken external links
+  tags: docker
   image: registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
   allow_failure: true
   script:
