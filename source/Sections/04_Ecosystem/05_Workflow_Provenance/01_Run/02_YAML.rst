@@ -170,14 +170,20 @@ More specifically, in the **COMPSs Workflow Information** section, the most comm
   log files of the run (including the resource usage ``csv`` files of the profiling) must be included in the crate, in
   a directory named ``runtime_logs/``. They are useful to debug the run, but in executions with many nodes they can
   add a large number of files to the crate. If set to ``False``, runtime log files are neither included nor referenced
-  in the crate. The only exception are the task log files of the `jobs/`` sub-folder (only generated in debug
-  mode or for tasks that failed), which are always included in ``runtime_logs/jobs/`` to help diagnose the run.`
+  in the crate. The only exception are the task log files of the ``jobs/`` sub-folder (only generated in debug
+  mode or for tasks that failed), which are always included in ``runtime_logs/jobs/`` to help diagnose the run.
 
 - ``provenance_run`` value is ``True`` by default. It is a boolean to indicate whether the crate must include
   detailed provenance information about the individual task executions and hence correspond to the Provenance Run Crate profile.
   If set to ``False``, the crate will only include high-level information about the main workflow execution (corresponding to the Workflow Run Crate profile).
-  Even if set to `True``, the crate falls back to the Workflow Run Crate profile when the worker provenance log
-  files of the run (``static_binding_dp.out`` and ``static_worker_dp.out``) are missing, and a warning is printed.`
+  Even if set to ``True``, the crate falls back to the Workflow Run Crate profile when the worker provenance log
+  files of the run (``static_binding_dp.out`` and ``static_worker_dp.out``) are missing, and a warning is printed.
+  Java applications always get the Workflow Run Crate profile, since the Provenance Run Crate profile is only
+  supported for Python applications:
+
+  .. code-block:: text
+
+      PROVENANCE | WARNING: The Provenance Run Crate Profile (Level 3) is not supported for Java applications. Generating metadata with the Workflow Run Crate Profile (Level 2).
 
 - ``param_size_limit`` value is ``1500`` by default. It indicates the maximum number of characters that will be
   recorded for each task's parameter value. This is useful to avoid including very large
