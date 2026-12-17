@@ -41,7 +41,7 @@ following commands:
 The installation script will install COMPSs inside the given ``<targetDir>``
 folder and it will copy the ``<supercomputer.cfg>`` as default configuration.
 It also provides some options to skip the installation of optional features or
-bound the installation to an specific python version. You can see the available
+bound the installation to a specific python version. You can see the available
 options with the following command.
 
 .. code-block:: console
@@ -57,7 +57,7 @@ contact the COMPSs team at support-compss@bsc.es.
 
 The COMPSs package also provides a *compssenv* file that loads the
 required environment to allow users work more easily with COMPSs. Thus,
-after the installation process we recommend to source the
+after the installation process we recommend sourcing the
 ``<targetDir>/compssenv`` into the users *.bashrc*.
 
 Once done, remember to log out and back in again to end the

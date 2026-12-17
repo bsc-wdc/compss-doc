@@ -217,7 +217,7 @@ user must include a **@Parameter** annotation. Its properties are:
    -  **Return type:** Any object or a generic class object. In this
       case the direction is always OUT.
       Basic types are also supported as return types. However, we do
-      not recommend to use them because they cause an implicit
+      not recommend using them because they cause an implicit
       synchronization.
 
    -  **StdIOStream:** For non-native tasks (binaries, MPI, and OmpSs) COMPSs
@@ -229,7 +229,7 @@ user must include a **@Parameter** annotation. Its properties are:
       *StdIOStream.STDOUT* and *StdIOStream.STDERR*.
 
    -  **Prefix:** For non-native tasks (binaries, MPI, and OmpSs) COMPSs
-      allows to prepend a constant String to the parameter value to use
+      allows prepending a constant String to the parameter value to use
       the Linux joint-prefixes as parameters of the binary execution.
 
    -  **Weight:** Provides a hint of the size of this parameter compared to
@@ -496,7 +496,7 @@ Consequently, the *COMPSsException* must be combined with task groups.
 It is possible to use a non-blocking task group for asynchronous behavior
 (see :numref:`compss_exception_java_async`).
 In this case, the try/catch can be defined later in the code surrounding
-the *COMPSs.barrierGroup*, enabling to check exception from the defined
+the *COMPSs.barrierGroup*, making it possible to check exception from the defined
 groups without retrieving data while other tasks are being executed.
 
 .. code-block:: java

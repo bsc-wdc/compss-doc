@@ -50,7 +50,7 @@
                    Please, check the :ref:`install_from_sources_post_installation`
                    Section for detailed instructions.
 
-        See :ref:`Sections/01_Installation_Configuration:|:gear:| Installation and Configuration` section for more information
+        See :ref:`Sections/01_Installation_Configuration:|:gear:| Installation and Configuration` section for more information.
 
 
       .. tab-item:: Systemwide
@@ -82,7 +82,7 @@
                    Please, check the :ref:`install_from_sources_post_installation`
                    Section for detailed instructions.
 
-        See :ref:`Sections/01_Installation_Configuration:|:gear:| Installation and Configuration` section for more information
+        See :ref:`Sections/01_Installation_Configuration:|:gear:| Installation and Configuration` section for more information.
 
   .. tab-item:: Build from sources
 
@@ -115,7 +115,7 @@
 
         Please, check the :ref:`install_from_sources_post_installation` Section.
 
-        See :ref:`Sections/01_Installation_Configuration:|:gear:| Installation and Configuration` section for more information
+        See :ref:`Sections/01_Installation_Configuration:|:gear:| Installation and Configuration` section for more information.
 
       .. tab-item:: Systemwide
 
@@ -144,7 +144,7 @@
 
         Please, check the :ref:`install_from_sources_post_installation` Section.
 
-        See :ref:`Sections/01_Installation_Configuration:|:gear:| Installation and Configuration` section for more information
+        See :ref:`Sections/01_Installation_Configuration:|:gear:| Installation and Configuration` section for more information.
 
   .. tab-item:: Supercomputer
 

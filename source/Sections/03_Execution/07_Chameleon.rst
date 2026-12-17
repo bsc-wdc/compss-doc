@@ -26,7 +26,7 @@ is funded. Chameleon will also sets of partnerships with commercial and
 academic clouds, such as *Rackspace*, *CERN* and *Open Science Data
 Cloud (OSDC)*.
 
-For more information please check https://www.chameleoncloud.org/ .
+For more information please check https://www.chameleoncloud.org/.
 
 Execution in Chameleon
 ----------------------

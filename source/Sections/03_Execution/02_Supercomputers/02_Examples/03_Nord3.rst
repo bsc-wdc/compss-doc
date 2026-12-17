@@ -16,8 +16,7 @@ manager. The basic commands to manage jobs are listed below:
 -  **bqueues** Information about LSF batch queues
 
 For more extended information please check the *IBM Platform LSF Command Reference* at
-https://www.ibm.com/support/knowledgecenter/en/SSETD4_9.1.2/lsf_kc_cmd_ref.html
-.
+https://www.ibm.com/docs/en/spectrum-lsf.
 
 Tracking COMPSs jobs
 """"""""""""""""""""
@@ -75,7 +74,7 @@ job information. For example:
     #BSUB -W 00:15
     ...
 
-Users can run the following command in order to track of the jobs state:
+Users can run the following command in order to track the jobs state:
 
 .. code-block:: console
 

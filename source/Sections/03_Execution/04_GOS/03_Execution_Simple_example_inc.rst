@@ -137,7 +137,7 @@ Jupyter notebook
 In this section, we show how to execute the a Jupyter notebook in
 **batch mode**.
 
-The **first step** requires to make sure that COMPSs is available in the remote
+The **first step** requires making sure that COMPSs is available in the remote
 machine (e.g. ``glogin1.bsc.es``). For this example, we assume that COMPSs is
 installed in ``/apps/GPP/COMPSs/3.4``.
 

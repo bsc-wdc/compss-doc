@@ -22,9 +22,9 @@ The development of this software has been supported by the following institution
 * 2014-SGR-1051
 * 2017-SGR-01414
 * 2021-SGR-00412
-* CECH project, co-funded with 50% by the European Regional Development Fund under the framework of the ERFD Operative Programme for Catalunya 2014-2020.
+* CECH project, co-funded with 50% by the European Regional Development Fund under the framework of the ERDF Operative Programme for Catalunya 2014-2020.
 
-|:flag_es:| Spanish Ministry for the Digital Processing and Civil Service and the European Union - NextGenerationEU (PRTR and MRR)
+|:flag_es:| Spanish Ministry for the Digital Transformation and the Civil Service and the European Union - NextGenerationEU (PRTR and MRR)
 ##################################################################################################################################
 
 * UNICO I+D Cloud COLMENA project

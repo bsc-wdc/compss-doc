@@ -131,7 +131,7 @@ The output describes that there has been an issue with the task number 1. Since
 the default behavior of the runtime is to resubmit the failed task, task
 2 also fails.
 
-In this case, the runtime suggests to check the log files of the tasks:
+In this case, the runtime suggests checking the log files of the tasks:
 ``/home/user/.COMPSs/error_in_task.py_01/jobs/job[1|2]``
 
 Looking into the logs folder, it can be seen that the ``jobs`` folder contains

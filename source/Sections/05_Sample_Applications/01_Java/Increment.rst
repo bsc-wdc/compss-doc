@@ -7,7 +7,7 @@ task. The purpose of this application is to show parallelism between the
 three counters.
 
 Next we provide the main code of this application. The code inside the
-*increment* task is the same than the previous example.
+*increment* task is the same as the previous example.
 
 .. code-block:: java
 

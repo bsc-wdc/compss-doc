@@ -145,7 +145,7 @@ This particular case is intended to show all the power of the
 decorator. Please note that although the *hide* parameter is used as a
 prefix for the binary invocation, the ``fileToHide.txt`` would also be
 transferred to the worker (if necessary) since its type is defined as
-``FILE_IN``. This feature enables to build more complex binary invocations.
+``FILE_IN``. This feature enables building more complex binary invocations.
 
 In addition, the ``@binary`` decorator also supports the ``fail_by_exit_value``
 parameter to define the failure of the task by the exit value of the binary

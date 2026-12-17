@@ -238,7 +238,7 @@ This particular case is intended to show all the power of the
 decorator. Please note that although the ``hide`` parameter is used as a
 prefix for the julia invocation, the ``fileToHide.txt`` would also be
 transferred to the worker (if necessary) since its type is defined as
-``FILE_IN``. This feature enables to build more complex julia invocations.
+``FILE_IN``. This feature enables building more complex julia invocations.
 
 In addition, the ``@julia`` decorator also supports the ``fail_by_exit_value``
 parameter to define the failure of the task by the exit value of the julia
@@ -297,14 +297,14 @@ to define that the ``julia_mandelbrot`` task requires 2 computing nodes (cores).
 In this scenario, the julia script (``mandelbrot.jl``) needs to implement a mechanism
 to exploit multiple cores.
 
-Finally, the PyCOMPSs integration with Julia also enables to use multiple computing
-nodes, enabling to have two levels of parallelism (PyCOMPSs and
+Finally, the PyCOMPSs integration with Julia also enables using multiple computing
+nodes, enabling two levels of parallelism (PyCOMPSs and
 `Julia Parallel ClusterManagers <https://github.com/JuliaParallel/ClusterManagers.jl>`_)
 However, this feature is limited to SLURM enabled clusters (i.e. supercomputers
 with SLURM queuing system).
 
 The following code snippet (:numref:`complex_julia_task_python_multinode`)
-shows the definition of a Julia task that requires to be executed using 2
+shows the definition of a Julia task that needs to be executed using 2
 nodes and with 2 processes on each node (4 total processes).
 The julia script executed as task (:numref:`julia_distributed_code`)
 used the `Julia Parallel ClusterManagers <https://github.com/JuliaParallel/ClusterManagers.jl>`_
@@ -357,8 +357,8 @@ and on each node and process prints its identifier and node name.
 .. TIP::
 
     If the julia script sets the number or processes based on the ``SLURM_NTASKS``
-    environment variable allows to change the number of total processes and
-    nodes without modifying the julia script. This enables to adapt the
+    environment variable allows changing the number of total processes and
+    nodes without modifying the julia script. This enables adapting the
     julia script parallelism in terms of the ``computing_units`` and ``computing_nodes``
     defined in the ``@constraint`` and ``@multinode`` decorators accordingly.
 

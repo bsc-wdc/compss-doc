@@ -17,7 +17,7 @@ Use of file paths
    The persistent workers implementation has a
    unique *Working Directory* per worker. That means that tasks should
    not use hardcoded file names to avoid file collisions and tasks
-   misbehavior. We recommend to use files declared as task parameters,
+   misbehavior. We recommend using files declared as task parameters,
    or to manually create a sandbox inside each task execution and/or to
    generate temporary random file names.
 
@@ -28,7 +28,7 @@ With Java Applications
 Java tasks
    Java tasks **must** be declared as **public**.
    Despite the fact that tasks can be defined in the main class or in
-   other ones, we recommend to define the tasks in a separated class
+   other ones, we recommend defining the tasks in a separate class
    from the main method to force its public declaration.
 
 Java objects
@@ -113,7 +113,7 @@ Intermediate files
 
 User defined classes in Python
    User defined classes in Python **must not be** declared **in the same file
-   that contains the main method** (``if __name__==__main__'``) to avoid
+   that contains the main method** (``if __name__ == '__main__':``) to avoid
    serialization problems of the objects.
 
 Python object hierarchy dependency detection
@@ -153,7 +153,7 @@ Python object hierarchy dependency detection
          main()
 
    Note that there should exist a dependency between ``A`` and ``A.b``.
-   However, PyCOMPSs is not capable to detect dependencies of that kind.
+   However, PyCOMPSs is not capable of detecting dependencies of that kind.
    These dependencies must be handled (and avoided) manually.
 
 Python modules with global states
@@ -200,7 +200,7 @@ Python early program exit
 Python with numpy and MKL
    Tasks that invoke numpy and MKL may experience issues if tasks use a
    different number of MKL threads.
-   This is due to the fact that MKL reuses threads along different calls
+   This is due to the fact that MKL reuses threads across different calls
    and it does not change the number of threads from one call to another.
 
 

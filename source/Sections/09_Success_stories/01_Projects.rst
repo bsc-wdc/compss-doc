@@ -71,7 +71,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/Optimis.jpg
         :alt: FP7 Optimis Project
-        :target: http://www.optimis-project.eu/
+        :target: https://cordis.europa.eu/project/id/257115
 
   .. grid-item::
 
@@ -79,7 +79,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/VenusC.png
         :alt: FP7 Venus-C Project
-        :target: http://www.venus-c.eu/
+        :target: https://cordis.europa.eu/project/id/261565
 
   .. grid-item::
 
@@ -87,7 +87,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/transPLANT.png
         :alt: FP7 transPLANT
-        :target: http://www.transplantdb.eu/
+        :target: https://www.transplantdb.eu/
 
   .. grid-item::
 
@@ -111,7 +111,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/Ascetic.jpg
         :alt: FP7 Ascetic Project
-        :target: http://www.ascetic-project.eu/
+        :target: https://cordis.europa.eu/project/id/610874
 
   .. grid-item::
 
@@ -119,7 +119,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/EUBrazilCC.png
         :alt: FP7 EUBrazilCC
-        :target: http://www.eubrazilcloudconnect.eu/
+        :target: https://www.eubrazilcloudconnect.eu/
 
   .. grid-item::
 
@@ -127,7 +127,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/NextGenIO.png
         :alt: H2020 NextGenIO
-        :target: http://www.nextgenio.eu/
+        :target: https://cordis.europa.eu/project/id/671591
 
   .. grid-item::
 
@@ -143,7 +143,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/TANGO.png
         :alt: H2020 TANGO Project
-        :target: http://www.tango-project.eu/
+        :target: https://www.tango-project.eu/
 
   .. grid-item::
 
@@ -199,7 +199,7 @@ European Projects
 
       .. image:: ../../_static/logos/eu_projects/completed/ExaQute.png
         :alt: H2020 ExaQute Project
-        :target: http://exaqute.eu/
+        :target: https://exaqute.eu/
 
   .. grid-item::
 
@@ -352,7 +352,7 @@ National projects
     .. container:: logo-cell
 
       .. image:: ../../_static/logos/national_projects/completed/CECH.png
-         :alt: CECH project, co-funded with 50% by the European Regional Development Fund under the framework of the ERFD Operative Programme for Catalunya 2014-2020.
+         :alt: CECH project, co-funded with 50% by the European Regional Development Fund under the framework of the ERDF Operative Programme for Catalunya 2014-2020.
          :target: https://www.upf.edu/web/cech
 
 

@@ -43,7 +43,7 @@ the container. In addition, to these ``@container`` parameters, it is possible
 to use the ``options`` parameter with a string containing the desired container
 specific flags.
 
-This feature allows to use specific containers for tasks where the library
+This feature allows using specific containers for tasks where the library
 dependencies are met.
 
 .. TIP::

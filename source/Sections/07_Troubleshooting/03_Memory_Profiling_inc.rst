@@ -108,7 +108,7 @@ By default, the ``@profile`` decorator reports the memory usage line by line:
    Initial memory: 8150122496
    Final memory: 7759843328
 
-But this information can be reduce to show only the peak memory usage of
+But this information can be reduced to show only the peak memory usage of
 each task by setting ``full_report=False`` in the ``@profile`` decorator
 (``@profile(full_report=False)``). More specifically, the profiling information
 reported will be a one-liner per task showing:

@@ -16,8 +16,7 @@ are listed below:
    in the SLURM queue
 
 For more extended information please check the *SLURM: Quick start user guide* at
-https://slurm.schedmd.com/quickstart.html
-.
+https://slurm.schedmd.com/quickstart.html.
 
 Tracking COMPSs jobs
 """"""""""""""""""""
@@ -76,7 +75,7 @@ job information. For example:
     #SBATCH -t00:15:00
     ...
 
-Users can run the following command in order to track of the jobs state:
+Users can run the following command in order to track the jobs state:
 
 .. code-block:: console
 

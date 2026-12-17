@@ -117,9 +117,9 @@ parameters are grouped in *Runtime configuration*, *Tools enablers* and
         --streaming=<type>                      Enable the streaming mode for the given type.
                                                 Supported types: FILES, OBJECTS, PSCOS, ALL, NONE
                                                 Default: NONE
-        --streaming_master_name=<str>           Use an specific streaming master node name.
+        --streaming_master_name=<str>           Use a specific streaming master node name.
                                                 Default: Empty
-        --streaming_master_port=<int>           Use an specific port for the streaming master.
+        --streaming_master_port=<int>           Use a specific port for the streaming master.
                                                 Default: Empty
         --scheduler=<className>                 Class that implements the Scheduler for COMPSs
                                                 Supported schedulers:
@@ -362,7 +362,7 @@ specifying the *lang* flag.
     Executing without debug (e.g. default log level or ``--log_level=off``)
     uses -O2 compiled sources, disabling ``asserts`` and ``__debug__``.
 
-Alternatively, it is possible to execute the a COMPSs Python application
+Alternatively, it is possible to execute a COMPSs Python application
 using ``pycompss`` as module:
 
 .. code-block:: console
@@ -581,7 +581,7 @@ Some of the **runcompss** flags are only for PyCOMPSs application execution:
 
     For macOS systems, the flag ``--python_interpreter=/path_to/python`` must be passed to ensure the
     same Python version is used both in master and worker parts of the application (the application will crash
-    otherwise). We recommend to use `pyenv <https://github.com/pyenv/pyenv>`_ to manage the macOS installed
+    otherwise). We recommend using `pyenv <https://github.com/pyenv/pyenv>`_ to manage the macOS installed
     Python versions. An example using pyenv would be: ``--python_interpreter=/Users/username/.pyenv/shims/python3``
     In addition, be careful with ``Xcode`` updates, since they can modify the Python system version.
 
@@ -593,7 +593,7 @@ each worker node. More specifically, this flag enables a shared memory space
 between the worker processes, so that they can share objects between processes
 in order to leverage the deserialization overhead.
 If ``CUPY`` is installed the cache is enabled, the ``cupy.ndarrays`` will also
-be cacheables in each GPU memory.
+be cacheable in each GPU memory.
 
 The possible values are:
 
@@ -614,14 +614,14 @@ deserialize from file.
 
 .. IMPORTANT::
 
-    The supported objects to be stored in the cache is **limited** to:
+    The supported objects to be stored in the cache are **limited** to:
     **python primitives** (int, float, bool, str (less than 10 Mb), bytes (less
-    than 10 Mb) and None), **lists** (composed by python primitives),
-    **tuples** (composed by python primitives), **Numpy ndarrays** and **Cupy ndarrays**.
+    than 10 Mb) and None), **lists** (composed of python primitives),
+    **tuples** (composed of python primitives), **Numpy ndarrays** and **Cupy ndarrays**.
 
 It is important to take into account that storing the objects in cache has
 some non negligible overhead that can be representative, while getting objects
-from cache shows to be more efficient than deserialization. Consequently,
+from cache is shown to be more efficient than deserialization. Consequently,
 the applications that most benefit from the cache are the ones that reuse
 many times the same objects.
 
@@ -753,7 +753,7 @@ If the time is reached, the execution is stopped.
 
 .. TIP::
 
-    This flag enables to stop the execution of an application in a controlled way
+    This flag enables stopping the execution of an application in a controlled way
     if the execution is taking more than expected.
 
 

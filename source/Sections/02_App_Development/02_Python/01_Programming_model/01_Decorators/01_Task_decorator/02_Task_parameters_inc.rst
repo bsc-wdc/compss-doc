@@ -629,7 +629,7 @@ the depth of the sub-objects can be limited through the use of the
 
    If the collection is intended to be used only once with ``IN`` direction, the
    ``COLLECTION_IN_DELETE`` type is recommended, since it automatically removes
-   the entire collection after the task. This enables to release as soon as
+   the entire collection after the task. This enables releasing as soon as
    possible memory and storage.
 
 
@@ -756,7 +756,7 @@ limited through the use of the ``depth`` parameter
 
     If the dictionary is intended to be used only once with ``IN`` direction, the
     ``DICTIONARY_IN_DELETE`` type is recommended, since it automatically removes
-    the entire dictionary after the task. This enables to release as soon as
+    the entire dictionary after the task. This enables releasing as soon as
     possible memory and storage.
 
 Streams

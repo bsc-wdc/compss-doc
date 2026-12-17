@@ -270,7 +270,7 @@ Notebook
 In this section, we show how to execute the a Jupyter notebook in
 **batch mode** using multiple computing clusters.
 
-The **first step** requires to make sure that COMPSs is available in the remote
+The **first step** requires making sure that COMPSs is available in the remote
 machines (e.g. ``glogin1.bsc.es`` and ``alogin1.bsc.es``). For this example,
 we assume that COMPSs is installed in ``/apps/GPP/COMPSs/3.4`` within
 ``glogin1.bsc.es``, and ``/apps/ACC/COMPSs/3.4`` within ``alogin1.bsc.es``.

@@ -1,6 +1,6 @@
 |:brain:| Dislib
 ################
 
-Distributed Computing Library with (Dislib) tutorial:
+Distributed Computing Library (Dislib) tutorial:
 
 .. youtube:: MjPoxshxMMI
