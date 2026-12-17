@@ -135,3 +135,12 @@ for the task output.
       * Parameter values:
     Hello World! (from a task)
     [JAVA EXECUTOR] executeTask - End task execution
+
+
+.. rubric:: See also
+
+This application declares a task without parameters. See the
+:ref:`Task-definition Annotations
+<Sections/02_App_Development/01_Java/01_Programming_model:Task-definition Annotations>`
+section of the programming model reference for the full description of
+the task-definition annotations and their properties.

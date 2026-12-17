@@ -74,3 +74,12 @@ Example:
                             4 \
                             /tmp/ \
                             /home/compss/out.txt
+
+
+.. rubric:: See also
+
+This application invokes an external binary from a task. See the
+:ref:`Task-definition Annotations
+<Sections/02_App_Development/01_Java/01_Programming_model:Task-definition Annotations>`
+section of the programming model reference for the description of the
+``@Binary`` annotation.

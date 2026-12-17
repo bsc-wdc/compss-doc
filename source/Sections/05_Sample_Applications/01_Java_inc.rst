@@ -3,6 +3,13 @@
 |:coffee:| Java
 ###############
 
+New to Java COMPSs? The :ref:`COMPSs Java in a Nutshell
+<Sections/02_App_Development/01_Java/00_COMPSs_Java_Nutshell:COMPSs Java in a Nutshell>`
+page summarizes the programming model, and the
+:ref:`app_development_java` section holds the full reference for the
+task-definition interface, parameter types and directions, and application
+compilation and execution.
+
 The first two examples in this section are simple applications developed
 in COMPSs to easily illustrate how to code, compile and run COMPSs
 applications. These applications are executed locally and show different

@@ -88,3 +88,12 @@ following commands:
     [(3813)    API]  -  Execution Finished
 
     ------------------------------------------------------------
+
+
+.. rubric:: See also
+
+This application relies on file parameters (``Type.FILE`` with
+``Direction.INOUT``). See the :ref:`Parameter-level annotations
+<Sections/02_App_Development/01_Java/01_Programming_model:Parameter-level annotations>`
+section of the programming model reference for the full description of
+file parameters and their directions.

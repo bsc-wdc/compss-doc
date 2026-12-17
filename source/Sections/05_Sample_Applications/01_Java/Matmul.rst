@@ -127,3 +127,12 @@ Finally, we provide an example of execution for each implementation.
     [(7811)    API]  -  Execution Finished
 
     ------------------------------------------------------------
+
+
+.. rubric:: See also
+
+This application passes Java objects (``Block``) as task parameters.
+See the :ref:`Parameter-level annotations
+<Sections/02_App_Development/01_Java/01_Programming_model:Parameter-level annotations>`
+section of the programming model reference for the full description of
+object parameters and their directions.
