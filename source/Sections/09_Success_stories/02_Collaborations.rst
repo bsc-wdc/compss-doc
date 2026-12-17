@@ -23,8 +23,6 @@ Here you will find the collaborations where PyCOMPSs is or has been involved.
 
   .. grid-item::
 
-  .. grid-item::
-
     .. container:: logo-cell
 
       .. image:: ../../_static/logos/other/discoverus.jpeg

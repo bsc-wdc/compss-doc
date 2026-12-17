@@ -104,9 +104,7 @@ class ArgumentDirective(CLIElementDirective):
 # ones.
 extensions = ['sphinx.ext.todo',
               'sphinx.ext.coverage',
-              'sphinx.ext.imgmath',
               'sphinx.ext.ifconfig',
-              'sphinx.ext.imgconverter',
               'sphinx.ext.viewcode',
               'sphinx.ext.githubpages',
               'sphinx.ext.autosectionlabel',
@@ -117,10 +115,10 @@ extensions = ['sphinx.ext.todo',
               #'myst_nb',  # Alternative to nbsphinx
               'sphinx_design',
               'sphinx_copybutton',
+              'sphinx.ext.imgconverter',  # Convert GIF images for the LaTeX/PDF build
               'sphinxcontrib.rsvgconverter',
               'sphinxcontrib.youtube',
               'sphinxemoji.sphinxemoji',
-              'sphinx_toolbox.collapse',
               'sphinxcontrib.spelling',
               'sphinx_tippy',
               'sphinx_reredirects']
@@ -232,7 +230,7 @@ sphinxemoji_style = 'twemoji'
 # Redirects
 
 redirects = {
-    "Sections/08_PyCOMPSs_CLI/02_Usage": "../04_Ecosystem/09_CLI/02_Usage.html",
+    "Sections/08_PyCOMPSs_CLI/02_Usage": "../04_Ecosystem/09_CLI/03_Usage_CLI.html",
 }
 
 # -- Options for HTML output ----------------------------------------------
@@ -349,11 +347,17 @@ tippy_doi_api = "https://api.datacite.org/dois/"
 
 # -- Options for Youtube in latex output ------------------------------------------
 youtube_cmd = r"\newcommand{\sphinxcontribyoutube}[3]{\begin{figure}\sphinxincludegraphics{{#2}.jpg}\caption{\url{#1#2#3}}\end{figure}}" + "\n"
-latex_elements = {"preamble": youtube_cmd}
 
 
 # -- Options for LaTeX output ---------------------------------------------
 latex_engine = 'pdflatex'
+# Sphinx 8 defaults latex_table_style to ['booktabs', 'colorrows']. The
+# colorrows machinery (Sphinx 8.2.x with the colortbl of TeX Live 2026,
+# where \CT@everycr is aliased to \everycr) recurses infinitely at
+# \end{tabulary} ("TeX capacity exceeded, input stack size"). Drop the
+# row striping and keep the booktabs look, which builds on old and new
+# TeX Live alike.
+latex_table_style = ['booktabs']
 latex_additional_files = ['./_static/bsc_logo.jpg']
 latex_elements = {
     # The paper size ('letterpaper' or 'a4paper').
@@ -372,7 +376,7 @@ latex_elements = {
 
     # Additional stuff for the LaTeX preamble.
     #
-    'preamble': r'''
+    'preamble': youtube_cmd + r'''
         %%%%%%%%%%%%%%%%%%%% PREAMBLE %%%%%%%%%%%%%%%%%%
         %%% Add number to subsubsection 2=subsection, 3=subsubsection
         %%% Below subsubsection is not good idea.
@@ -386,9 +390,62 @@ latex_elements = {
         \usepackage{graphicx}
         % \usepackage[strings]{underscore}
 
+        %%% Unicode characters that pdflatex cannot encode.
+        %%% Box-drawing characters (terminal-output examples in verbatim
+        %%% blocks): pmboxdraw provides real glyphs for U+2500-U+25FF.
+        \usepackage{pmboxdraw}
+        %%% Emoji used in titles, cards and terminal examples have no glyph
+        %%% in the pdflatex fonts: map each one to nothing so the build
+        %%% succeeds (the HTML output keeps the emoji).
+        \DeclareUnicodeCharacter{23E9}{}  % fast-forward button
+        \DeclareUnicodeCharacter{2615}{}  % hot beverage
+        \DeclareUnicodeCharacter{2620}{}  % skull and crossbones
+        \DeclareUnicodeCharacter{2699}{}  % gear
+        \DeclareUnicodeCharacter{26A0}{}  % warning sign
+        \DeclareUnicodeCharacter{26A1}{}  % high voltage sign
+        \DeclareUnicodeCharacter{26F9}{}  % person with ball
+        \DeclareUnicodeCharacter{2705}{}  % white heavy check mark
+        \DeclareUnicodeCharacter{2718}{}  % heavy ballot X
+        \DeclareUnicodeCharacter{2728}{}  % sparkles
+        \DeclareUnicodeCharacter{274C}{}  % cross mark
+        \DeclareUnicodeCharacter{2753}{}  % black question mark ornament
+        \DeclareUnicodeCharacter{FE0F}{}  % variation selector-16 (zero width)
+        \DeclareUnicodeCharacter{1F1EA}{} % regional indicator E (flag)
+        \DeclareUnicodeCharacter{1F1F8}{} % regional indicator S (flag)
+        \DeclareUnicodeCharacter{1F1FA}{} % regional indicator U (flag)
+        \DeclareUnicodeCharacter{1F31F}{} % glowing star
+        \DeclareUnicodeCharacter{1F339}{} % rose
+        \DeclareUnicodeCharacter{1F370}{} % shortcake
+        \DeclareUnicodeCharacter{1F3AF}{} % direct hit
+        \DeclareUnicodeCharacter{1F3C6}{} % trophy
+        \DeclareUnicodeCharacter{1F3D7}{} % building construction
+        \DeclareUnicodeCharacter{1F3DB}{} % classical building
+        \DeclareUnicodeCharacter{1F3E2}{} % office building
+        \DeclareUnicodeCharacter{1F3F7}{} % label
+        \DeclareUnicodeCharacter{1F40D}{} % snake
+        \DeclareUnicodeCharacter{1F440}{} % eyes
+        \DeclareUnicodeCharacter{1F48E}{} % gem stone
+        \DeclareUnicodeCharacter{1F4A1}{} % electric light bulb
+        \DeclareUnicodeCharacter{1F4BB}{} % personal computer
+        \DeclareUnicodeCharacter{1F4CA}{} % bar chart
+        \DeclareUnicodeCharacter{1F4CD}{} % round pushpin
+        \DeclareUnicodeCharacter{1F4D4}{} % notebook with decorative cover
+        \DeclareUnicodeCharacter{1F4DC}{} % scroll
+        \DeclareUnicodeCharacter{1F4E7}{} % e-mail symbol
+        \DeclareUnicodeCharacter{1F575}{} % sleuth spy
+        \DeclareUnicodeCharacter{1F5A5}{} % desktop computer
+        \DeclareUnicodeCharacter{1F5C4}{} % card file box
+        \DeclareUnicodeCharacter{1F64F}{} % person with folded hands
+        \DeclareUnicodeCharacter{1F680}{} % rocket
+        \DeclareUnicodeCharacter{1F691}{} % ambulance
+        \DeclareUnicodeCharacter{1F6E0}{} % hammer and wrench
+        \DeclareUnicodeCharacter{1F914}{} % thinking face
+        \DeclareUnicodeCharacter{1F9D9}{} % mage
+        \DeclareUnicodeCharacter{1F9E0}{} % brain
+        \DeclareUnicodeCharacter{1FA84}{} % magic wand
+
         %%% Reduce spaces for Table of contents, figures and tables-
         %%% It is used "\addtocontents{toc}{\vskip -1.2cm}" etc. in the document
-        \usepackage[notlot,nottoc,notlof]{}
 
         \usepackage{color}
         \usepackage{transparent}

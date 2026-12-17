@@ -62,13 +62,13 @@ The dependencies **MUST** be installed before building, and it is only necessary
 ## 2. Clone the current repository
 
 ```bash
-git clone https://gitlab.bsc.es/wdc/documents/documentation.git
+git clone https://gitlab.bsc.es/wdc/compss/documentation.git
 ```
 
 ## 3. Go to the documentation folder
 
 ```bash
-cd documentation/COMPSs_documentation
+cd documentation
 ```
 
 ## 4. Add/modify/remove documentation contents
@@ -149,7 +149,7 @@ firefox build/html/index.html
 Now add the changes, commit them, and push it to gitlab:
 
 ```bash
-git add ./sources/path/to/modifications
+git add ./source/Sections/path/to/modifications
 git commit -m "Message describing the changes"
 git push -u origin BRANCH_NAME
 ```

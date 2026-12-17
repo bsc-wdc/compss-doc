@@ -94,7 +94,7 @@ required ``--ear`` flag for power consumption measurement:
     #!/bin/bash -e
 
     export COMPSS_PYTHON_VERSION=3.12.1
-    module load COMPSs/Trunk
+    module load COMPSs/<version>  # e.g. 4.0.0
 
     # Define script variables
     scriptDir=$(pwd)/$(dirname $0)
@@ -203,7 +203,7 @@ script that converts them automatically. For example, in MareNostrum V:
 
     $ cd ${HOME}/.COMPSs/123456/energy/
     $ energy> export COMPSS_PYTHON_VERSION=3.12.1
-    $ energy> module load COMPSs/Trunk
+    $ energy> module load COMPSs/<version>  # e.g. 4.0.0
     $ energy> compss_genenergy
       Merging energy metrics...
       - Found 2 app files.
@@ -236,7 +236,7 @@ available in the COMPSs installation directory:
 
 .. code-block:: console
 
-    $ ls -l /apps/GPP/COMPSs/Trunk/Dependencies/paraver/cfgs/energy/ear_cfgs
+    $ ls -l /opt/COMPSs/Dependencies/paraver/cfgs/energy/ear_cfgs
     -rw-r--r-- 1 user users 102387 ago 22 15:50 basic_and_gpu_5.0.cfg
     -rw-r--r-- 1 user users  24311 ago 22 15:50 basic_metrics_5.0.cfg
 
@@ -258,7 +258,7 @@ trace, and finally merges and synchronizes the events.
 
     $ cd ${HOME}/.COMPSs/123456/
     $ 123456> export COMPSS_PYTHON_VERSION=3.12.1
-    $ 123456> module load COMPSs/Trunk
+    $ 123456> module load COMPSs/<version>  # e.g. 4.0.0
     $ 123456> compss_gentrace_full
       [...]
     $ 123456> cd final_trace
@@ -274,5 +274,5 @@ we provide specific Paraver cfg files:
 
 .. code-block:: console
 
-    $ ls -l /apps/GPP/COMPSs/Trunk/Dependencies/paraver/cfgs/energy/
+    $ ls -l /opt/COMPSs/Dependencies/paraver/cfgs/energy/
     -rw-r--r-- 1 user users 7804 ago 27 16:02 tasks_energy_io.cfg

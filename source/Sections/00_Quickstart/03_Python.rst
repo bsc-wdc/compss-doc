@@ -184,7 +184,7 @@ Let's run it again with the tracing flag enabled:
 
       ----------------- Executing increment.py --------------------------
 
-      Welcome to Extrae 3.5.3
+      Welcome to Extrae 3.8.3
 
       [... Extrae prolog ...]
 

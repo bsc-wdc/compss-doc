@@ -1,0 +1,36 @@
+# Minimal CI for the COMPSs documentation.
+# docs:html and docs:pdf are blocking; docs:linkcheck is advisory
+# (the corpus has many pre-existing dead external links, out of scope).
+
+image: python:3.12
+
+# The notebooks (nbsphinx) need pandoc at read time in every builder.
+# conf.py loads sphinxcontrib.spelling in every builder, so every job needs
+# libenchant-2-2 (the C library pyenchant imports); only the spelling build
+# itself also needs the hunspell-en-us dictionary.
+
+docs:html:
+  script:
+    - apt-get update && apt-get install -y pandoc hunspell-en-us libenchant-2-2
+    - pip install -r doc/requirements.txt
+    - sphinx-build -b html source build/html
+    - sphinx-build -b spelling source build/spelling
+    - test -f build/html/index.html
+
+docs:pdf:
+  script:
+    - apt-get update && apt-get install -y pandoc libenchant-2-2 texlive-latex-extra texlive-fonts-recommended texlive-latex-recommended texlive-plain-generic latexmk imagemagick librsvg2-bin
+    - pip install -r doc/requirements.txt
+    - sphinx-build -b latex source build/latex
+    - LATEXOPTS='-interaction=nonstopmode' LATEXMKOPTS='-f' make -C build/latex all-pdf
+    - test -f build/latex/COMPSs.pdf
+
+docs:linkcheck:
+  # Advisory only: sphinx exits 1 on the corpus's pre-existing broken
+  # external links; allow_failure turns that into a warning, so there is
+  # deliberately no post-check here.
+  allow_failure: true
+  script:
+    - apt-get update && apt-get install -y pandoc libenchant-2-2
+    - pip install -r doc/requirements.txt
+    - sphinx-build -b linkcheck source build/linkcheck

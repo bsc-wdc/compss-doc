@@ -12,8 +12,8 @@ OmpSs
 COMPSs C/C++ binding supports the use of the programming model OmpSs. To
 use OmpSs inside COMPSs tasks we have to annotate the implemented tasks.
 The implementation of tasks was described in section
-[sec:functionsfile]. The following code shows a COMPSs C/C++ task
-without the use of OmpSs.
+:ref:`Sections/02_App_Development/03_C/01_Programming_model:Functions file`.
+The following code shows a COMPSs C/C++ task without the use of OmpSs.
 
 .. code-block:: C
 

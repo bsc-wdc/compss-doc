@@ -107,6 +107,12 @@ Monitoring data persists while the monitor is running. Stopping it resets this
 persistence, so the next session starts without the data collected during the
 previous one.
 
+.. WARNING::
+
+   This section describes the legacy monitor. The current Docker-based
+   monitor serves on port 5173 (see above). This section is pending an
+   update to reflect the new monitor.
+
 Service configuration
 =====================
 
@@ -142,7 +148,7 @@ shown in :numref:`monitor_start`.
 
     The monitor can be started and stopped in multiple environments (local,
     docker and supercomputer) automatically using the CLI.
-    Please check: :ref:`Sections/04_Ecosystem/09_CLI/03_Usage_CLI:COMPSs monitor`
+    Please check: :ref:`Sections/04_Ecosystem/09_CLI/03_Usage_CLI:COMPSs Monitor`
 
 And use a web browser to open the specific URL:
 

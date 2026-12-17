@@ -81,9 +81,9 @@ for a detailed description of its content).
 
         PROVENANCE | STARTING WORKFLOW PROVENANCE SCRIPT
         PROVENANCE | If needed, Provenance generation can be triggered by hand using the following commands:
-            /apps/GPP/COMPSs/3.4/Runtime/scripts/utils/compss_gengraph svg /home/bsc/bsc019057/.COMPSs/36966789/monitor/complete_graph.dot
-            export PYTHONPATH=/apps/GPP/COMPSs/3.4/Runtime/scripts/system/:$PYTHONPATH
-            python3 /apps/GPP/COMPSs/3.4/Runtime/scripts/system/provenance/generate_COMPSs_RO-Crate.py NON_PERSISTENCE.yaml /home/bsc/bsc019057/.COMPSs/36966789/ MATMUL_NP true
+            /opt/COMPSs/Runtime/scripts/utils/compss_gengraph svg /home/user/.COMPSs/<execution_id>/monitor/complete_graph.dot
+            export PYTHONPATH=/opt/COMPSs/Runtime/scripts/system/:$PYTHONPATH
+            python3 /opt/COMPSs/Runtime/scripts/system/provenance/generate_COMPSs_RO-Crate.py NON_PERSISTENCE.yaml /home/user/.COMPSs/<execution_id>/ MATMUL_NP true
         PROVENANCE | TIP for BSC cluster users: before triggering generation by hand, run first: salloc --account=<your_group> --qos=gp_debug -p interactive
 
         ...

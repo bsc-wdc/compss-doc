@@ -276,7 +276,7 @@ output:
 
     Package configuration for Extrae VERSION based on extrae/trunk rev. 3966:
     -----------------------
-    Installation prefix: /gpfs/apps/MN3/COMPSs/Trunk/Dependencies/extrae
+    Installation prefix: /gpfs/apps/MN3/COMPSs/<version>/Dependencies/extrae
     Cross compilation: no
     CC: gcc
     CXX: g++

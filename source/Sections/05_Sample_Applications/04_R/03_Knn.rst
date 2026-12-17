@@ -4,7 +4,7 @@ KNN
 The K-Nearest Neighbors (KNN) classification algorithm is a supervised learning method for classification tasks.
 It is based on the principle that similar data points tend to be close to one another in the feature space.
 Let :math:`\mathcal{D} = \{(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)\}` denote a training dataset,
-where each :math:`x_i \in \mathbb{R}^d`` is a feature vector and :math:`y_i \in \mathcal{Y}`` is the corresponding label.
+where each :math:`x_i \in \mathbb{R}^d` is a feature vector and :math:`y_i \in \mathcal{Y}` is the corresponding label.
 Given a query point :math:`x \in \mathbb{R}^d`, the algorithm computes the distance to all training points, typically using the Euclidean metric:
 
 .. math::
@@ -355,9 +355,9 @@ Next we provide the main code of this application.
                     use_RCOMPSs = use_RCOMPSs,
                     use_R_default = use_R_default
                     ))
-        }
+    }
 
-        print_parameters <- function(params) {
+    print_parameters <- function(params) {
         cat("Parameters:\n")
         cat(sprintf("  Seed: %d\n", params$seed))
         cat(sprintf("  Number of training points: %d\n", params$n_train))
@@ -598,7 +598,7 @@ generate the final graph at the end of the execution.
 
     ----------------- Executing knn.R --------------------------
 
-    [(951)    API]  -  Starting COMPSs Runtime v3.4 (build 20250515-0858.rb6a767530b0120119c45956d05fa3a1578cad401)
+    [(951)    API]  -  Starting COMPSs Runtime v<version>
     COMPSs started!
     -----------------------------------------
     -------------- RESULTS ------------------

@@ -33,7 +33,7 @@ Currently, COMPSs agents allow interaction through two interfaces: the Comm inte
     COMPSs options:
 
         --appdir=<path>                         Path for the application class folder.
-                                                Default: /home/flordan/git/compss/framework/builders
+                                                Default: /home/user/git/compss/framework/builders
 
         --classpath=<path>                      Path for the application classes / modules
                                                 Default: Working Directory
@@ -67,7 +67,7 @@ Currently, COMPSs agents allow interaction through two interfaces: the Comm inte
                                                 Default: [43000,44000]
 
         --pythonpath=<path>                     Additional folders or paths to add to the PYTHONPATH
-                                                Default: /home/flordan/git/compss/framework/builders
+                                                Default: /home/user/git/compss/framework/builders
 
         --python_interpreter=<string>           Python interpreter to use (python/python2/python3).
                                                 Default: python Version:

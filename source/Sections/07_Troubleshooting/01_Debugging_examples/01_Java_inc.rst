@@ -4,15 +4,13 @@
 |:coffee:| Exception in the main code
 =====================================
 
-.. ADMONITION:: TODO
-    :class: warning
+.. warning::
 
-    Missing subsection
+    [TODO] : Examples for this case are not yet available.
 
 |:coffee:| Exception in a task
 ==============================
 
-.. ADMONITION:: TODO
-    :class: warning
+.. warning::
 
-    Missing subsection
+    [TODO] : Examples for this case are not yet available.

@@ -174,9 +174,9 @@ parameters are grouped in *Runtime configuration*, *Tools enablers* and
         --classpath=<path>                      Path for the application classes / modules
                                                 Default: Working Directory
         --appdir=<path>                         Path for the application class folder.
-                                                Default: /home/user/gitlab/documentation/COMPSs_Manuals
+                                                Default: /home/user
         --pythonpath=<path>                     Additional folders or paths to add to the PYTHONPATH
-                                                Default: /home/user/gitlab/documentation/COMPSs_Manuals
+                                                Default: /home/user
         --env_script=<path>                     Path to the script file where the application environment variables are defined.
                                                 COMPSs sources this script before running the application.
                                                 Default: Empty

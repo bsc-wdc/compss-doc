@@ -364,9 +364,9 @@ workflow with the same inputs, and obtain the same results). To illustrate this 
 
         .. code-block:: console
 
-          $ scp ~/Downloads/workflow-839-1.crate.zip bsc019057@glogin2.bsc.es:~
+          $ scp ~/Downloads/workflow-839-1.crate.zip user@glogin2.bsc.es:~
             workflow-839-1.crate.zip                            100%   19KB 333.4KB/s   00:00
-          $ ssh bsc019057@glogin2.bsc.es
+          $ ssh user@glogin2.bsc.es
 
           $ mkdir ~/workflow-839-1/
           $ mv ~/workflow-839-1.crate.zip ~/workflow-839-1/
@@ -384,7 +384,7 @@ workflow with the same inputs, and obtain the same results). To illustrate this 
         .. code-block:: console
 
           $ cat compss_submission_command_line.txt
-            enqueue_compss --provenance=matmul_reproducibility_no_persistence.yaml --project_name=bsc19 --qos=gp_debug --num_nodes=1 --job_name=matmul-DP --lang=python --log_level=debug --summary --exec_time=5 /home/bsc/bsc019057/WorkflowHub/reproducible_matmul/src/matmul_files.py inputs/ outputs/
+            enqueue_compss --provenance=matmul_reproducibility_no_persistence.yaml --project_name=bsc19 --qos=gp_debug --num_nodes=1 --job_name=matmul-DP --lang=python --log_level=debug --summary --exec_time=5 /home/bsc/user/WorkflowHub/reproducible_matmul/src/matmul_files.py inputs/ outputs/
 
         - Inspect the ``ro-crate-metadata.json`` metadata file.
 
@@ -398,13 +398,13 @@ workflow with the same inputs, and obtain the same results). To illustrate this 
 
         .. code-block:: console
 
-          $ enqueue_compss --project_name=bsc19 --qos=gp_debug --num_nodes=1 --job_name=matmul-DP --lang=python --log_level=debug --summary --exec_time=5 $(pwd)/application_sources/src/matmul_files.py /gpfs/home/bsc/bsc019057/WorkflowHub/reproducible_matmul/inputs/ new_outputs/
+          $ enqueue_compss --project_name=bsc19 --qos=gp_debug --num_nodes=1 --job_name=matmul-DP --lang=python --log_level=debug --summary --exec_time=5 $(pwd)/application_sources/src/matmul_files.py /gpfs/home/bsc/user/WorkflowHub/reproducible_matmul/inputs/ new_outputs/
 
         - Once the execution is finished, compare the new outputs generated with the outputs referenced in the crate.
 
         .. code-block:: console
 
-          $ diff new_outputs/ /gpfs/home/bsc/bsc019057/WorkflowHub/reproducible_matmul/outputs/
+          $ diff new_outputs/ /gpfs/home/bsc/user/WorkflowHub/reproducible_matmul/outputs/
 
       .. tab-item:: Java COMPSs application
 
@@ -415,9 +415,9 @@ workflow with the same inputs, and obtain the same results). To illustrate this 
 
         .. code-block:: console
 
-          $ scp ~/Downloads/workflow-1088-1.crate.zip bsc019057@glogin2.bsc.es:~
+          $ scp ~/Downloads/workflow-1088-1.crate.zip user@glogin2.bsc.es:~
             workflow-1088-1.crate.zip                            100%   19KB 333.4KB/s   00:00
-          $ ssh bsc019057@glogin2.bsc.es
+          $ ssh user@glogin2.bsc.es
 
           $ mkdir ~/workflow-1088-1/
           $ mv ~/workflow-1088-1.crate.zip ~/workflow-1088-1/
@@ -453,7 +453,7 @@ workflow with the same inputs, and obtain the same results). To illustrate this 
         .. code-block:: console
 
           $ cat compss_submission_command_line.txt
-            enqueue_compss --provenance=java_matmul_reproducible_mn5.yaml --project_name=bsc19 --qos=gp_debug --num_nodes=1 --job_name=matmul --summary --exec_time=5 --classpath=jar/matmul.jar matmul.files.Matmul /gpfs/projects/bsc19/bsc019057/matmul_java_datasets/inputs/ /gpfs/projects/bsc19/bsc019057/matmul_java_datasets/outputs/
+            enqueue_compss --provenance=java_matmul_reproducible_mn5.yaml --project_name=bsc19 --qos=gp_debug --num_nodes=1 --job_name=matmul --summary --exec_time=5 --classpath=jar/matmul.jar matmul.files.Matmul /gpfs/projects/bsc19/user/matmul_java_datasets/inputs/ /gpfs/projects/bsc19/user/matmul_java_datasets/outputs/
 
         - Inspect the ``ro-crate-metadata.json`` metadata file.
 
@@ -467,13 +467,13 @@ workflow with the same inputs, and obtain the same results). To illustrate this 
 
         .. code-block:: console
 
-          $ enqueue_compss --project_name=bsc19 --qos=gp_debug --num_nodes=1 --job_name=matmul --summary --exec_time=5 --classpath=application_sources/jar/matmul.jar matmul.files.Matmul /gpfs/projects/bsc19/bsc019057/matmul_java_datasets/inputs/ new_outputs/
+          $ enqueue_compss --project_name=bsc19 --qos=gp_debug --num_nodes=1 --job_name=matmul --summary --exec_time=5 --classpath=application_sources/jar/matmul.jar matmul.files.Matmul /gpfs/projects/bsc19/user/matmul_java_datasets/inputs/ new_outputs/
 
         - Once the execution is finished, compare the new outputs generated with the outputs referenced in the crate.
 
         .. code-block:: console
 
-          $ diff new_outputs/ /gpfs/projects/bsc19/bsc019057/matmul_java_datasets/outputs
+          $ diff new_outputs/ /gpfs/projects/bsc19/user/matmul_java_datasets/outputs
 
   .. tab-item:: With REMOTE datasets
 

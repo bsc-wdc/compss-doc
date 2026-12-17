@@ -16,11 +16,23 @@ if [ $spelling_dict -ne 0 ]; then
     echo "Could not find myspell-en dictionary."
     echo "Please, install package myspell-en"
     deactivate
+    exit 1
 fi
 
 #make clean
 make -b html spelling
-# make latexpdf  # Fails with latest versions, waiting to be patched.
+# -E: force a fresh Sphinx environment for the latex pass so that the
+# sphinxcontrib-youtube directives re-run and download their thumbnails
+# (reusing the pickled env from the html pass skips directive execution,
+# leaving build/latex/_video_thumbnail/ empty and the PDF build broken).
+# LATEXOPTS: run pdflatex in nonstopmode so recoverable errors do not
+# abort the build waiting for terminal input.
+# LATEXMKOPTS=-f: defensive, keep rerunning pdflatex to convergence even
+# if it exits nonzero on a recoverable error (historically two "Missing $
+# inserted" from a raw notebook cell, since fixed); without it latexmk
+# stops after one pass and all cross-references remain unresolved in the
+# PDF.
+LATEXOPTS='-interaction=nonstopmode' LATEXMKOPTS='-f' make latexpdf SPHINXOPTS='-E'
 
 # End step: deactivate environment
 deactivate

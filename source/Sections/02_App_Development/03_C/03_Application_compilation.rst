@@ -2,9 +2,9 @@ Application Compilation
 ***********************
 
 To compile user's applications with the C/C++ binding two commands are
-used: The "\ **compss_build_app**\ ' command allows to compile
+used: The ``compss_build_app`` command allows to compile
 applications for a single architecture, and the
-"**compss_build_app_multi_arch**" command for multiple
+``compss_build_app_multi_arch`` command for multiple
 architectures. Both commands must be executed in the directory of the
 main application code.
 
@@ -13,8 +13,8 @@ Single architecture
 
 .. include:: ./03_Application_compilation/01_Single_application_compilation_inc.rst
 
-In order to build an application for a different architecture e.g.
-*armhf*, an environment must be provided, indicating the compiler used
+In order to build an application for a different architecture (e.g.
+*armhf*), an environment must be provided, indicating the compiler used
 to cross-compile, and also the location of some COMPSs dependencies such
 as java or boost which must be compliant with the target architecture.
 This environment is passed by flags and arguments;
@@ -51,15 +51,15 @@ in the builders README.
 
 *[The previous outputs have been cut for simplicity]*
 
-The **--cross-compile** flag is used to indicate the users desire to
+The ``--cross-compile`` flag is used to indicate the users desire to
 cross-compile the application. It enables the use of
-**--cross-compile-prefix** flag to define the prefix for the
+``--cross-compile-prefix`` flag to define the prefix for the
 cross-compiler. Setting $CROSS_COMPILE environment variable will also
 work (in case you use the environment variable, the prefix passed by
 arguments is overridden with the variable value). This prefix is added to
 *$CC* and *$CXX* to be used by the user *Makefile* and lastly by the
-*GNU toolchain* . Regarding java and boost, **--java_home** and
-**--boostlib** flags are used respectively. In this case, users can
+*GNU toolchain* . Regarding java and boost, ``--java_home`` and
+``--boostlib`` flags are used respectively. In this case, users can
 also use teh *$JAVA_HOME* and *$BOOST_LIB* variables to indicate the
 java and boost for the target architecture. Note that these last
 arguments are purely for linkage, where *$LD_LIBRARY_PATH* is used by
@@ -179,11 +179,11 @@ master and one worker is expected per architecture.
 Using OmpSs
 ===========
 
-As described in section [sec:ompss] applications can use OmpSs and
-OmpSs-2 programming models. The compilation process differs a little bit
-compared with a normal COMPSs C/C++ application. Applications using
-OmpSs must be compiled using the ``--ompss`` option in the
-compss_build_app command.
+As described in section :ref:`Sections/02_App_Development/03_C/02_Other_programming_models:OmpSs`
+applications can use OmpSs and OmpSs-2 programming models.
+The compilation process differs a little bit compared with a normal
+COMPSs C/C++ application. Applications using OmpSs must be compiled
+using the ``--ompss`` option in the ``compss_build_app`` command.
 
 .. code-block:: console
 

@@ -100,4 +100,4 @@ so the user should double check if the decision taken is correct. Some examples 
     In case of need for debugging the workflow provenance generation, an environment variable called ``COMPSS_PROV_DEBUG``
     has been defined to enable a larger amount of provenance generation output messages in order to detect any possible issues.
     Before the execution, users must define the variable using the command ``export COMPSS_PROV_DEBUG=True``.
-    Any non-empty value enables the debug messages (even `False``), so use ``unset COMPSS_PROV_DEBUG`` to disable them.`
+    Any non-empty value enables the debug messages (even ``False``), so use ``unset COMPSS_PROV_DEBUG`` to disable them.

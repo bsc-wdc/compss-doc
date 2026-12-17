@@ -75,7 +75,6 @@ following commands:
 
     compss@bsc:~$ cd ~/tutorial_apps/java/simple/jar
     compss@bsc:~/tutorial_apps/java/simple/jar$ runcompss simple.Simple 1
-    compss@bsc:~/tutorial_apps/java/simple/jar$ runcompss simple.Simple 1
     [  INFO] Using default execution type: compss
     [  INFO] Using default location for project file: /opt/COMPSs/Runtime/configuration/xml/projects/default_project.xml
     [  INFO] Using default location for resources file: /opt/COMPSs/Runtime/configuration/xml/resources/default_resources.xml
