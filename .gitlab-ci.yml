@@ -14,7 +14,7 @@
 workflow:
   rules:
     # MRs targeting master only
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
     # Pushes to master
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
