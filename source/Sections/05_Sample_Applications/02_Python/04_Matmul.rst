@@ -154,7 +154,7 @@ of 1024 x 1024 elements each block, which conforms matrices of 4096 x 4096 eleme
     ----------------- Executing matmul.py --------------------------
 
     WARNING: COMPSs Properties file is null. Setting default values
-    [(1044)    API]  -  Starting COMPSs Runtime v3.4(build 20231107-1626.rfd920cb7d4a03b1e84725271049e91f5de261e8c)
+    [(1044)    API]  -  Starting COMPSs Runtime v3.4
     -----------------------------------------
     -------------- RESULTS ------------------
     -----------------------------------------
@@ -178,3 +178,11 @@ the multiplication of a block with another.
    :width: 100.0%
 
    Python matrix multiplication tasks graph
+
+.. rubric:: See also
+
+This application uses the ``INOUT`` parameter direction (``C=INOUT``) to
+accumulate results in place. See the :ref:`Direction
+<Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Direction>`
+section of the Task Parameters reference for the full description of
+parameter directions (``IN``, ``OUT``, ``INOUT``).

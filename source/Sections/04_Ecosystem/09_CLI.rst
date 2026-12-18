@@ -5,7 +5,7 @@
 
 The PyCOMPSs CLI (``pycompss-cli``) provides a standalone tool to use PyCOMPSs
 interactively within docker environments, local machines, remote clusters and UNICORE machines.
-This tool has been implemented on top of the `PyCOMPSs programming model <http://compss.bsc.es>`__,
+This tool has been implemented on top of the `PyCOMPSs programming model <https://compss.bsc.es>`__,
 and it is being developed by the `Workflows and Distributed Computing
 group <https://github.com/bsc-wdc>`__ of the `Barcelona Supercomputing
 Center <https://www.bsc.es/>`__, and can be easily downloaded and installed
@@ -63,4 +63,5 @@ from the PyPI repository.
     09_CLI/01_Requirements
     09_CLI/02_Installation
     09_CLI/03_Usage_CLI
+    09_CLI/03_Usage_CLI_Advanced
     09_CLI/04_Usage_GUI

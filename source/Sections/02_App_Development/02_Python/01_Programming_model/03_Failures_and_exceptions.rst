@@ -117,7 +117,7 @@ section for further details about task groups).
 It is possible to use a non-blocking task group for asynchronous behavior
 (see :numref:`task_group_compss_exception_async`).
 In this case, the *try-except* can be defined later in the code surrounding
-the *compss_barrier_group*, enabling to check the exceptions of the defined
+the *compss_barrier_group*, making it possible to check the exceptions of the defined
 groups without retrieving data while other tasks are being executed.
 
 .. code-block:: python

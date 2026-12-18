@@ -1,6 +1,6 @@
 |:office:| Supercomputers Hands-on
 ##################################
 
-Exercises in supercomputer (MareNostrum 4) with exercises:
+Exercises on the MareNostrum 4 supercomputer:
 
 .. youtube:: YnBtBUafHWY

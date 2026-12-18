@@ -12,7 +12,7 @@ COMPSs  provides a **programming interface for** the development of the
 of applications **at execution time**.
 
 To improve programming productivity, the **COMPSs programming model** has
-following **characteristics**:
+the following **characteristics**:
 
 - **Sequential programming:** COMPSs programmers do not need to deal with the
   typical duties of parallelization and distribution, such as thread creation
@@ -72,7 +72,7 @@ following **characteristics**:
 - **No APIs:** In the case of COMPSs applications in Java, the model does not
   require to use any special API call, pragma or construct in the application;
   everything is pure standard Java syntax and libraries.
-  With regard the Python and C/C++ bindings, a small set of API calls should
+  With regard to the Python and C/C++ bindings, a small set of API calls should
   be used on the COMPSs applications.
 
 PyCOMPSs/COMPSs can be seen as a **programming environment for the development
@@ -95,7 +95,7 @@ then scheduled and executed by the COMPSs runtime in the computing resources.
 
 The COMPSs runtime is also able to **react to tasks failures and to exceptions**
 in order to adapt the behavior accordingly.
-These functionalities, offer the possibility of designing a **new category of
+These functionalities offer the possibility of designing a **new category of
 workflows with very dynamic behavior**, that can change their configuration
 at execution time upon the occurrence of given events.
 
@@ -104,6 +104,6 @@ at execution time upon the occurrence of given events.
 
     **More information:**
 
-        - Project website: http://compss.bsc.es
+        - Project website: https://compss.bsc.es
 
         - Project repository: https://github.com/bsc-wdc/compss

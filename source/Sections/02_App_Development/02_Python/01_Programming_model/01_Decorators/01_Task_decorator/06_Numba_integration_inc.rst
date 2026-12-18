@@ -1,7 +1,7 @@
 Integration with Numba
 ----------------------
 
-PyCOMPSs can also be used with Numba. Numba (http://numba.pydata.org/)
+PyCOMPSs can also be used with Numba. Numba (https://numba.pydata.org/)
 is an Open Source JIT compiler for Python which provides a set of
 decorators and functionalities to translate Python functions to optimized
 machine code.
@@ -43,7 +43,7 @@ The *numba* parameter accepts:
 
 - **Dictionary{k, v}**:
     Applies *jit* with the dictionary parameters to the function
-    (allows to specify specific jit parameters (e.g. ``nopython=True``)).
+    (allows specifying specific jit parameters (e.g. ``nopython=True``)).
 
 - **String**:
     - ``"jit"``: Applies *jit* to the function.
@@ -63,7 +63,7 @@ The *numba* parameter accepts:
 
       - *numba_signature*: String with the *cfunc* signature.
 
-Moreover, the *@task* decorator also allows to define specific flags for the
+Moreover, the *@task* decorator also allows defining specific flags for the
 *jit*, *njit*, *generated_jit*, *vectorize*, *guvectorize* and *cfunc*
 functionalities with the *numba_flags* hint.
 This hint is used to declare a dictionary with the flags expected to use
@@ -194,7 +194,7 @@ the ``copy_to_host`` function and the task result is returned.
     step to transfer the data to the GPU and backwards needs to be explicitly
     performed by the user.
 
-    For this reason, the appropriate structure is composed by a task that
+    For this reason, the appropriate structure is composed of a task that
     has the necessary constraints, deals with the data movements and invokes
     the function compiled with Numba for GPU.
 
@@ -215,4 +215,4 @@ the ``copy_to_host`` function and the task result is returned.
 
 More details about Numba and the specification of the signature, declaration
 and flags can be found in the Numba's webpage
-(http://numba.pydata.org/).
+(https://numba.pydata.org/).

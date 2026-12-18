@@ -74,7 +74,7 @@ MPI processes instead of multiprocessing, it is necessary to have ``openmpi``,
 
 .. CAUTION::
 
-    The ``mpi4py`` package requires to have the MPI header/development package available,
+    The ``mpi4py`` package requires having the MPI header/development package available,
     which has to be installed with the OS package manager.
 
     .. code-block:: console

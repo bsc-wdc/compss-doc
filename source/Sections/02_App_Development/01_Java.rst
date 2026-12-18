@@ -9,6 +9,25 @@ reference code. The user is required to select a set of methods, invoked
 in the sequential application, that will be run as remote tasks on the
 available resources.
 
+Newcomers should start with the :ref:`COMPSs Java in a Nutshell
+<Sections/02_App_Development/01_Java/00_COMPSs_Java_Nutshell:COMPSs Java in a Nutshell>`
+page for the conceptual overview, or with the
+:ref:`Quickstart <Sections/00_Quickstart:Write your first app>` if they
+prefer a hands-on first application. A sensible reading path through
+this section is to begin with the task definition guide of the
+programming model, continue with the compilation and execution pages,
+and browse the Java sample applications.
+
+.. grid:: 1
+    :gutter: 2
+
+    .. grid-item-card:: COMPSs Java in a Nutshell
+        :link: 01_Java/00_COMPSs_Java_Nutshell
+        :link-type: doc
+        :text-align: center
+
+        :material-twotone:`menu_book;3em;sd-text-success`
+
 .. grid:: 1 1 2 3
     :gutter: 2
 
@@ -39,6 +58,7 @@ available resources.
     :maxdepth: 4
     :caption: Table of Contents
 
+    01_Java/00_COMPSs_Java_Nutshell
     01_Java/01_Programming_model
     01_Java/02_Application_compilation
     01_Java/03_Application_execution

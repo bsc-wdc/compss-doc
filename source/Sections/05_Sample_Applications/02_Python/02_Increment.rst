@@ -7,7 +7,7 @@ task. The purpose of this application is to show parallelism between the
 three counters.
 
 Next we provide the main code of this application. The code inside the
-*increment* task is the same than the previous example.
+*increment* task is the same as the previous example.
 
 .. code-block:: python
 
@@ -159,7 +159,7 @@ generate the final graph at the end of the execution.
     ----------------- Executing incr.py --------------------------
 
     WARNING: COMPSs Properties file is null. Setting default values
-    [(698)    API]  -  Starting COMPSs Runtime v3.4(build 20231107-1626.rfd920cb7d4a03b1e84725271049e91f5de261e8c)
+    [(698)    API]  -  Starting COMPSs Runtime v3.4
     Initial counter values:
     - Counter1 value is 1
     - Counter2 value is 2
@@ -190,3 +190,11 @@ obtain the graph show in :numref:`increment_python`.
    :width: 25.0%
 
    Python increment tasks graph
+
+.. rubric:: See also
+
+This application relies on file parameters (``FILE_INOUT``) and uses
+``compss_open`` to access the counters from the master. See the :ref:`Files
+<Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Files>`
+section of the Task Parameters reference for the full description of
+file parameters and their directions.

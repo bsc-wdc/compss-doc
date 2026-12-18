@@ -744,7 +744,7 @@ to be retried, the retry is in ``job<N>_RESUBMITTED.out``.
 
 **What happens when a task fails?**
 COMPSs resubmits it, as described in
-:ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/18_Failures_and_exceptions:Failures and exceptions`,
+:ref:`Sections/02_App_Development/02_Python/01_Programming_model/03_Failures_and_exceptions:Failures and exceptions`,
 and the new execution picks up the last checkpoint. The failure is transparent
 to the application: the task simply takes longer to finish.
 

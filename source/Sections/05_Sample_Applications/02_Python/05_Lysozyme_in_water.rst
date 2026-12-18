@@ -347,7 +347,7 @@ standard output messages flushed during the execution:
     [  INFO] Relative Classpath resolved: /home/user/lysozyme/./src/:
 
     ----------------- Executing lysozyme_in_water.py --------------------------
-    [(974)    API]  -  Starting COMPSs Runtime v3.4(build 20231107-1626.rfd920cb7d4a03b1e84725271049e91f5de261e8c)
+    [(974)    API]  -  Starting COMPSs Runtime v3.4
     Starting demo
 
     # Here it takes some time to process the dataset
@@ -458,3 +458,12 @@ of the application, which can be visualized with GRACE.
    :width: 40.0%
 
    1xyw Potential result (plotted with GRACE)
+
+.. rubric:: See also
+
+This application combines the ``@binary``, ``@mpi`` and ``@constraint``
+decorators. See the :ref:`@binary
+<Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/04_Binary_decorator:@binary>`
+and :ref:`@mpi
+<Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/06_MPI_decorator:@mpi>`
+references for the full details of each decorator.

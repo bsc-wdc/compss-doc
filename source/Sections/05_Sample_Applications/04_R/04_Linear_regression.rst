@@ -2,7 +2,7 @@ Linear Regression
 *****************
 
 Linear regression models the relationship between a dependent variable ``y`` and a set of independent variables
-:math:`x_1, x_2, \dots, x_p`. For a given observation $i$, the model is expressed as:
+:math:`x_1, x_2, \dots, x_p`. For a given observation :math:`i`, the model is expressed as:
 
 .. math::
 
@@ -568,7 +568,7 @@ generate the final graph at the end of the execution.
     Arity: 2
     use_RCOMPSs: TRUE
     Compare accuracy? FALSE
-    [(823)    API]  -  Starting COMPSs Runtime v3.4 (build 20250515-0858.rb6a767530b0120119c45956d05fa3a1578cad401)
+    [(823)    API]  -  Starting COMPSs Runtime v<version>
     Doing replicate 1 ...
     -----------------------------------------
     -------------- RESULTS ------------------
@@ -599,3 +599,12 @@ obtain the graph show in :numref:`linear_regression_r`.
    :width: 100.0%
 
    R Linear Regression tasks graph
+
+.. rubric:: See also
+
+This application runs the linear regression model fitting and
+prediction in parallel across data fragments. See the :ref:`Task Selection
+<Sections/02_App_Development/04_R/01_Programming_model/01_Decorators/01_Task_selection:Task Selection>`
+reference for the full description of task decorators, and the :ref:`API
+<Sections/02_App_Development/04_R/01_Programming_model/02_API:API>`
+page for synchronization functions.

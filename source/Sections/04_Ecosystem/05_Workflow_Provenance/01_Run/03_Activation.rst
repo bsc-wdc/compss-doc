@@ -8,8 +8,8 @@ that the ``--provenance`` flag accepts a custom name for the YAML file with the 
 This is specified using the ``--provenance=my_yaml_file.yaml`` option, as shown in the ``runcompss`` help.  
 Also, the ``-z`` or ``--zip_provenance`` flag can be used to specify that the provenance RO-Crate will be yielded in .zip format and 
 the ``--provenance_folder=<path>`` flag can be used to give a specific name to the folder or zip file where the experiment's provenance is
-going to be generated. Any of these flags activates provenance on its own (e.g. using only `--provenance_folder=<path>`` or ``-z``
-is equivalent to adding ``-p`` as well):`
+going to be generated. Any of these flags activates provenance on its own (e.g. using only ``--provenance_folder=<path>`` or ``-z``
+is equivalent to adding ``-p`` as well):
 
 .. code-block:: console
 
@@ -81,9 +81,9 @@ for a detailed description of its content).
 
         PROVENANCE | STARTING WORKFLOW PROVENANCE SCRIPT
         PROVENANCE | If needed, Provenance generation can be triggered by hand using the following commands:
-            /apps/GPP/COMPSs/3.4/Runtime/scripts/utils/compss_gengraph svg /home/bsc/bsc019057/.COMPSs/36966789/monitor/complete_graph.dot
-            export PYTHONPATH=/apps/GPP/COMPSs/3.4/Runtime/scripts/system/:$PYTHONPATH
-            python3 /apps/GPP/COMPSs/3.4/Runtime/scripts/system/provenance/generate_COMPSs_RO-Crate.py NON_PERSISTENCE.yaml /home/bsc/bsc019057/.COMPSs/36966789/ MATMUL_NP true
+            /opt/COMPSs/Runtime/scripts/utils/compss_gengraph svg /home/user/.COMPSs/<execution_id>/monitor/complete_graph.dot
+            export PYTHONPATH=/opt/COMPSs/Runtime/scripts/system/:$PYTHONPATH
+            python3 /opt/COMPSs/Runtime/scripts/system/provenance/generate_COMPSs_RO-Crate.py NON_PERSISTENCE.yaml /home/user/.COMPSs/<execution_id>/ MATMUL_NP true
         PROVENANCE | TIP for BSC cluster users: before triggering generation by hand, run first: salloc --account=<your_group> --qos=gp_debug -p interactive
 
         ...

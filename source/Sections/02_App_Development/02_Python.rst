@@ -14,6 +14,19 @@ brief overview on how to execute it.
     .. grid-item::
         :columns: 12
 
+        .. grid:: 1 1 1 1
+            :gutter: 2
+
+            .. grid-item-card:: PyCOMPSs in a Nutshell
+                :link: 02_Python/00_PyCOMPSs_Nutshell
+                :link-type: doc
+                :text-align: center
+
+                :material-twotone:`menu_book;3em;sd-text-success`
+
+    .. grid-item::
+        :columns: 12
+
         .. grid:: 1 1 1 2
             :gutter: 2
 
@@ -114,6 +127,7 @@ brief overview on how to execute it.
     :maxdepth: 2
     :caption: Table of Contents
 
+    02_Python/00_PyCOMPSs_Nutshell
     02_Python/01_Programming_model
     02_Python/02_Application_execution
     02_Python/03_Integrations

@@ -58,7 +58,7 @@ other cells from the notebook, and will keep updating every second until stopped
 Alternatively, it will show a snapshot of the tasks information status if ipywidgets is
 not available.
 
-The information displayed is composed by two plots: the left plot shows the
+The information displayed is composed of two plots: the left plot shows the
 average time per task, while the right plot shows the amount of tasks.
 Then, a table with the specific number of number of executed tasks,
 maximum execution time, mean execution time and minimum execution time, per task
@@ -96,7 +96,7 @@ other cells from the notebook, and will keep updating every second until stopped
 Alternatively, it will show a snapshot of the tasks status if ipywidgets is
 not available.
 
-The information displayed is composed by a pie chart and a table showing
+The information displayed is composed of a pie chart and a table showing
 the number of running tasks, and the number of completed tasks.
 
 Resources status

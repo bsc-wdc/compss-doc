@@ -2,7 +2,7 @@ Time statistics, log and debug
 ==============================
 
 When provenance generation is activated, and after the application has finished, the workflow provenance generation
-script will be automatically triggered. A number of log messages related to provenance can bee seen, which return
+script will be automatically triggered. A number of log messages related to provenance can be seen, which return
 interesting information regarding the provenance generation process. They can all be filtered by doing a ``grep`` in
 the output log of the application using the ``PROVENANCE`` expression.
 
@@ -100,4 +100,4 @@ so the user should double check if the decision taken is correct. Some examples 
     In case of need for debugging the workflow provenance generation, an environment variable called ``COMPSS_PROV_DEBUG``
     has been defined to enable a larger amount of provenance generation output messages in order to detect any possible issues.
     Before the execution, users must define the variable using the command ``export COMPSS_PROV_DEBUG=True``.
-    Any non-empty value enables the debug messages (even `False``), so use ``unset COMPSS_PROV_DEBUG`` to disable them.`
+    Any non-empty value enables the debug messages (even ``False``), so use ``unset COMPSS_PROV_DEBUG`` to disable them.

@@ -658,8 +658,8 @@ To run a Jupyter notebook on a remote environment, it must be bound to a previou
 Inside the notebook, PyCOMPSs must be imported and the runtime started. For more details, please refer to the following resources:
 
 - `PyCOMPSs programming model <https://pycompss.readthedocs.io/en/stable/Sections/02_App_Development/02_Python/01_Programming_model.html>`_
-- `Jupyter API (pycompss start, stop, etc.) <https://pycompss.readthedocs.io/en/stable/Sections/TO_RELOCATE/PYTHON/03_Jupyter_integration.html>`_
-- `Sample notebooks <https://pycompss.readthedocs.io/en/stable/Sections/08_PyCOMPSs_Notebooks.html>`_
+- `Jupyter API (pycompss start, stop, etc.) <https://pycompss.readthedocs.io/en/stable/Sections/02_App_Development/02_Python/03_Integrations/01_Jupyter.html>`_
+- `Sample notebooks <https://pycompss.readthedocs.io/en/stable/Sections/06_PyCOMPSs_Notebooks.html>`_
 - `Tutorial <https://pycompss.readthedocs.io/en/stable/Sections/08_Tutorial/02_PyCOMPSs.html>`_
 
 .. CAUTION::
@@ -678,13 +678,13 @@ COMPSs can produce a task graph showing the dependencies respected during execut
     $ cd python/matmul_files/src
     $ pycompss run --graph matmul_files.py 4 4
 
-Once the application finishes, the graph is stored in the ``.COMPSs\app_name_XX\monitor\complete_graph.dot`` file. This `.dot` file can be converted to PDF (or other formats) for easier visualization using the ``gengraph`` action:
+Once the application finishes, the graph is stored in the ``.COMPSs\app_name_XX\monitor\complete_graph.dot`` file. This ``.dot`` file can be converted to PDF (or other formats) for easier visualization using the ``gengraph`` action:
 
 .. code-block:: console
 
     $ pycompss gengraph .COMPSs/matmul_files.py_01/monitor/complete_graph.dot
 
-The resulting PDF will be stored in the same folder as the `.dot` file.
+The resulting PDF will be stored in the same folder as the ``.dot`` file.
 
 Tracing Applications and Notebooks
 ----------------------------------

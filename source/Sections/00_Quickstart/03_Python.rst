@@ -51,10 +51,10 @@ API call.
 
             $ pycompss init
 
-    Please, be aware that the first time needs to download the docker image from the
+    Please, be aware that the first deployment needs to download the docker image from the
     repository, and it may take a while.
 
-*Copy and paste the increment code it into* ``increment.py``.
+*Copy and paste the increment code into* ``increment.py``.
 
 .. rubric:: Execution
 
@@ -90,7 +90,7 @@ container):
        $ python -m pycompss -g increment.py  # Parallel execution
          [Output in next step]
 
-    Having PyCOMPSs installed also enables to run the same code sequentially without the need of removing the PyCOMPSs syntax.
+    Having PyCOMPSs installed also enables running the same code sequentially without the need to remove the PyCOMPSs syntax.
 
     .. code-block:: console
 
@@ -119,7 +119,7 @@ container):
 
       ------------------------------------------------------------
 
-**Nice!** it run successfully in my 8 core laptop, we have the expected output,
+**Nice!** it ran successfully in my 8 core laptop, we have the expected output,
 and PyCOMPSs has been able to run the ``increment.py`` application in almost half
 of the time required by the sequential execution. *What happened under the hood?*
 
@@ -184,7 +184,7 @@ Let's run it again with the tracing flag enabled:
 
       ----------------- Executing increment.py --------------------------
 
-      Welcome to Extrae 3.5.3
+      Welcome to Extrae 3.8.3
 
       [... Extrae prolog ...]
 
@@ -193,7 +193,7 @@ Let's run it again with the tracing flag enabled:
       [2, 3, 4, 5]
       Elapsed time: 13.1016821861
 
-      [... Extrae eplilog ...]
+      [... Extrae epilog ...]
 
       mpi2prv: Congratulations! ./trace/increment.py_compss_trace_1587562240.prv has been generated.
       [(24117)    API]  -  Execution Finished
@@ -219,7 +219,7 @@ which can be displayed and analyzed with `PARAVER <https://tools.bsc.es/paraver>
         $ cd .COMPSs/increment.py_02/trace
         $ wxparaver increment.py_compss_trace_*.prv
 
-Once Paraver has started, lets visualize the tasks:
+Once Paraver has started, let's visualize the tasks:
 
 - Click in ``File`` and then in ``Load Configuration``
 
@@ -228,7 +228,7 @@ Once Paraver has started, lets visualize the tasks:
 .. NOTE::
 
     In the case of using the PyCOMPSs CLI, the configuration files can be
-    obtained by downloading them from the `COMPSs repositoy <https://github.com/bsc-wdc/compss/tree/stable/files/paraver/cfgs>`_.
+    obtained by downloading them from the `COMPSs repository <https://github.com/bsc-wdc/compss/tree/stable/files/paraver/cfgs>`_.
 
 And you should see:
 
@@ -245,7 +245,7 @@ to the master process in the worker (1.2.1) whose events are
 shown with the ``compss_runtime.cfg`` configuration file).
 
 The ``increment`` tasks are depicted in blue.
-We can quickly see that the four `increment` tasks have been executed in parallel
+We can quickly see that the four ``increment`` tasks have been executed in parallel
 (one per core), and that their lengths are different (depending on the
 computing time of the task represented by the ``time.sleep(value * 2)`` line).
 
@@ -259,3 +259,26 @@ check the :ref:`Sections/04_Ecosystem/03_Tracing:|:dart:| Tracing` Section.
     .. code-block:: console
 
             $ pycompss stop
+
+
+.. rubric:: Where to go from here
+
+You have run your first PyCOMPSs application. The following pages
+take you further, roughly in the order we suggest newcomers read them:
+
+- The :ref:`PyCOMPSs in a Nutshell
+  <Sections/02_App_Development/02_Python/00_PyCOMPSs_Nutshell:PyCOMPSs in a Nutshell>`
+  page for the mental model behind the ``@task`` decorator,
+  parameter directions and synchronization.
+- The :ref:`@task decorator <task_selection>` reference for the full
+  task definition.
+- The :ref:`Task Parameters
+  <Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Task Parameters>`
+  reference for types and directions in depth.
+- The :ref:`Application execution
+  <Sections/02_App_Development/02_Python/02_Application_execution:Application Execution>`
+  page for running real applications.
+- The :ref:`Python Sample Applications <python_sample_applications>`
+  for full worked examples.
+- The :doc:`Cheat Sheet </Sections/02_App_Development/02_Python/04_Cheat_Sheet>`
+  for a one-page summary.

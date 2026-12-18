@@ -122,7 +122,7 @@ And the task dependency graph achieved:
 .. TIP::
 
    The larger the ``initial`` array, the more parallelism can be achieved
-   (larger width in the task dependency graph enabling to be executed in more
+   (larger width in the task dependency graph enabling execution in more
    resources).
 
    If the ``nsteps`` is increased, the more iterations will be performed

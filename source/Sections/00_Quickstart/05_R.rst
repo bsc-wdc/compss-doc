@@ -2,7 +2,7 @@
 
    <br />
 
-Let's write your first R application parallelized with PyCOMPSs. |qpybrr|
+Let's write your first R application parallelized with RCOMPSs. |qpybrr|
 Consider the following code:
 
 .. code-block:: r
@@ -78,10 +78,10 @@ decorator which wraps the ``add`` function instantiating the
 
             $ pycompss init
 
-    Please, be aware that the first time needs to download the docker image from the
+    Please, be aware that the first deployment needs to download the docker image from the
     repository, and it may take a while.
 
-*Copy and paste the addition code it into* ``addition.R`` *and
+*Copy and paste the addition code into* ``addition.R`` *and
 add code into* ``add.R``.
 
 .. rubric:: Execution
@@ -131,7 +131,7 @@ container):
       ------------------------------------------------------------
 
 
-**Nice!** it run successfully in my 8 core laptop, we have the expected output,
+**Nice!** it ran successfully in my 8 core laptop, we have the expected output,
 and RCOMPSs has been able to run the ``addition.R`` application in almost half
 of the time required by the sequential execution. *What happened under the hood?*
 
@@ -178,7 +178,7 @@ And you should see:
 
 COMPSs has detected that the addition of ``a+b`` and ``c+d`` is independent,
 and consequently, that they can be done in parallel. While the addition
-of ``res1+res2`` waits for the previous additions.
+of ``abcd+efgh`` waits for the previous additions.
 
 .. rubric:: Check the performance
 
@@ -202,7 +202,7 @@ Let's run it again with the tracing flag enabled:
       [(843)    API]  -  Starting COMPSs Runtime v3.4
       The result is: 44
 
-      [... Extrae eplilog ...]
+      [... Extrae epilog ...]
 
       mpi2prv: Congratulations! ./trace/addition.R_compss_trace.prv has been generated.
       [(24117)    API]  -  Execution Finished
@@ -228,7 +228,7 @@ which can be displayed and analyzed with `PARAVER <https://tools.bsc.es/paraver>
         $ cd .COMPSs/addition.R_02/trace
         $ wxparaver addition.R_compss_trace.prv
 
-Once Paraver has started, lets visualize the tasks:
+Once Paraver has started, let's visualize the tasks:
 
 - Click in ``File`` and then in ``Load Configuration``
 
@@ -249,12 +249,12 @@ And you should see:
       Trace of the addition.R application
 
 The X axis represents the time, and the Y axis the deployed processes
-(the first five (1.1.1-1.1.5) belong to the master and the next three belongs
+(the first five (1.1.1-1.1.5) belong to the master and the next three belong
 to the master process in the worker (2.1.1-2.1.3) whose events are
 shown with the ``compss_runtime.cfg`` configuration file).
 
 The ``addition`` tasks are depicted in blue.
-We can quickly see that the first four `add` tasks have been executed in parallel
+We can quickly see that the first four ``add`` tasks have been executed in parallel
 (one per core), the next two as well, and finally, the last one that accumulates
 all partial results at the end.
 
@@ -263,8 +263,25 @@ check the :ref:`Sections/04_Ecosystem/03_Tracing:|:dart:| Tracing` Section.
 
 .. NOTE::
 
-    If you are using the COMPSs CLI, it is time to stop the COMPSs environment:
+    If you are using the PyCOMPSs CLI, it is time to stop the COMPSs environment:
 
     .. code-block:: console
 
             $ pycompss stop
+
+.. rubric:: Where to go from here
+
+You have run your first R COMPSs application. The following pages
+take you further, roughly in the order we suggest newcomers read them:
+
+- The :ref:`Programming model
+  <Sections/02_App_Development/04_R/01_Programming_model:Programming Model>`
+  reference for the full guide on tasks, parameters and dependencies.
+- The :ref:`API
+  <Sections/02_App_Development/04_R/01_Programming_model/02_API:API>`
+  page for data synchronization and barrier calls.
+- The :ref:`Application execution
+  <Sections/02_App_Development/04_R/02_Application_execution:Application Execution>`
+  page for running real applications.
+- The :ref:`R Sample Applications <r_sample_applications>`
+  for full worked examples.

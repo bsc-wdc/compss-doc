@@ -7,7 +7,7 @@ task. The purpose of this application is to show parallelism between the
 three counters.
 
 Next we provide the main code of this application. The code inside the
-*increment* task is the same than the previous example.
+*increment* task is the same as the previous example.
 
 .. code-block:: C
 
@@ -368,3 +368,13 @@ obtain the graph show in :numref:`increment_c`.
    :width: 25.0%
 
    C increment tasks graph
+
+.. rubric:: See also
+
+Each counter is incremented by an independent task: since the three
+counters are different files, the runtime can schedule the three task
+families in parallel, only respecting the order of the tasks that touch
+the same file. See the :ref:`C programming model
+<Sections/02_App_Development/03_C/01_Programming_model:Programming Model>`
+reference for the full description of how the runtime builds the task
+dependency graph from the parameter directions of the interface files.

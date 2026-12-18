@@ -14,7 +14,7 @@ potentially caused by two facts: the resources are not correctly loaded
 into the runtime, or the task constraints do not match with any
 resource.
 
-In the first case, users should take a look at the ``resouces.log`` and
+In the first case, users should take a look at the ``resources.log`` and
 check that all the resources defined in the ``project.xml`` file are
 available to the runtime. In the second case users should re-define the
 task constraints taking into account the resources capabilities defined
@@ -25,12 +25,12 @@ Jobs fail
 
 If all the application's tasks fail because all the submitted jobs fail,
 it is probably due to the fact that there is a resource
-miss-configuration. In most of the cases, the resource that the
+misconfiguration. In most of the cases, the resource that the
 application is trying to access has no passwordless access through the
 configured user. This can be checked by:
 
 -  Open the ``project.xml``. (The default file is stored under
-   ``/opt/COMPSs/ Runtime/configuration/xml/projects/project.xml``)
+   ``/opt/COMPSs/Runtime/configuration/xml/projects/project.xml``)
 
 -  For each resource annotate its name and the value inside the ``User``
    tag. Remember that if there is no ``User`` tag COMPSs will try to
@@ -57,8 +57,8 @@ Exceptions when starting the Worker processes
 *********************************************
 
 When the COMPSs master is not able to communicate with one of the COMPSs
-workers described in the `project.xml` and `resources.xml` files, different
-exceptions can be raised and logged on the `runtime.log` of the application.
+workers described in the ``project.xml`` and ``resources.xml`` files, different
+exceptions can be raised and logged on the ``runtime.log`` of the application.
 All of them are raised during the worker start up and contain the
 *[WorkerStarter]* prefix. Next we provide a list with the common
 exceptions:
@@ -77,13 +77,13 @@ This means that **the worker machine is not properly configured** and thus,
 you need to check the environment of the failing worker. Further information
 about the specific error can be found on the worker log, available at the
 working directory path in the remote worker machine (the worker working
-directory specified in the `project.xml`}
+directory specified in the ``project.xml``
 file).
 
 Next, we list the most common errors and their solutions:
 
 java command not found
-    Invalid path to the java binary. Check the `JAVA_HOME` definition at the
+    Invalid path to the java binary. Check the ``JAVA_HOME`` definition at the
     remote worker machine.
 
 Cannot create WD
@@ -162,7 +162,7 @@ the user session:
     $ export CLASSPATH=$CLASSPATH:/opt/COMPSs/Runtime/compss-engine.jar
 
 However, you will need to remember to export this variable every time
-you log out and back in again. Consequently, we recommend to add this
+you log out and back in again. Consequently, we recommend adding this
 export to the ``.bashrc`` file:
 
 .. code-block:: console
@@ -276,7 +276,7 @@ output:
 
     Package configuration for Extrae VERSION based on extrae/trunk rev. 3966:
     -----------------------
-    Installation prefix: /gpfs/apps/MN3/COMPSs/Trunk/Dependencies/extrae
+    Installation prefix: /gpfs/apps/MN3/COMPSs/<version>/Dependencies/extrae
     Cross compilation: no
     CC: gcc
     CXX: g++
@@ -325,7 +325,7 @@ present and that MPI path is correct and exists. Sample output:
     fail anyways.
 
 The **second option** is to increase the OS maximum number of open
-files. For instance, in Ubuntu add `` ulimit -n 40000 `` just before the
+files. For instance, in Ubuntu add ``ulimit -n 40000`` just before the
 start-stop-daemon line in the do_start section.
 
 

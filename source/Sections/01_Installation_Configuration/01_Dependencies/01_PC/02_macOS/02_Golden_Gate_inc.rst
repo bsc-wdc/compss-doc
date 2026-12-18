@@ -54,7 +54,7 @@ The package ``xdg-utils`` has to be installed by hand (after installing ``libxsl
     a ``Permission denied`` error. In that case, run ``sudo make install`` instead.
 
 
-You can download the following script for your reference, but we **STRONGLY** recommend to run it command by
+You can download the following script for your reference, but we **STRONGLY** recommend running it command by
 command, since every installation step with ``brew`` usually includes post-installation instructions.
 
 .. literalinclude:: ./01_PC/02_macOS/02_Golden_Gate/COMPSs_deps_Golden_Gate_27_2.sh

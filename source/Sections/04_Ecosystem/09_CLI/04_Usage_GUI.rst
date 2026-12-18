@@ -133,7 +133,7 @@ Dedicated actions for managing applications in remote environments.
 - **Name definition**: Assign a unique name to your application.
 - **Source directory**: Select the local folder containing the application code.
 - **Main application file**: Specify the entry point of the application.
-- **Destination directory**: Define the remote path (defaults to the `.COMPSsApps` folder).
+- **Destination directory**: Define the remote path (defaults to the ``.COMPSsApps`` folder).
 - **Deploy**: Launch the deployment process to the remote machine.
 - **Application list**: A side panel that displays all deployed applications, allowing you to refresh the list or remove selected entries.
 

@@ -124,7 +124,7 @@ We emphasize the importance of correctly defining the following entries:
 
 installDir
     Indicates the path of the COMPSs installation **inside the
-    resource** (not necessarily the same than in the local machine).
+    resource** (not necessarily the same as in the local machine).
 
 User
     Indicates the username used to connect via ssh to the resource. This

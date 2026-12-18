@@ -106,7 +106,7 @@ indicated as follows:
 
 .. CAUTION::
 
-   If an user is not provided, the current user in the local node will be used
+   If a user is not provided, the current user in the local node will be used
    for the remote nodes.
 
 As shown before, the ``InstallDir`` tag is necessary and must be the absolute

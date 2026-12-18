@@ -16,8 +16,7 @@ are listed below:
    in the SLURM queue
 
 For more extended information please check the *SLURM: Quick start user guide* at
-https://slurm.schedmd.com/quickstart.html
-.
+https://slurm.schedmd.com/quickstart.html.
 
 Tracking COMPSs jobs
 """"""""""""""""""""

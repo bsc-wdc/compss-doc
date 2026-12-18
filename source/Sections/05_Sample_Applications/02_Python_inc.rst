@@ -3,6 +3,13 @@
 |:snake:| Python
 ################
 
+New to PyCOMPSs? The :ref:`PyCOMPSs in a Nutshell
+<Sections/02_App_Development/02_Python/00_PyCOMPSs_Nutshell:PyCOMPSs in a Nutshell>`
+page summarizes the programming model, and the
+:ref:`app_development_python` section holds the full reference for the
+``@task`` decorator, parameter types and directions, and application
+execution.
+
 The first two examples in this section are simple applications developed
 in COMPSs to easily illustrate how to code, compile and run COMPSs
 applications. These applications are executed locally and show different

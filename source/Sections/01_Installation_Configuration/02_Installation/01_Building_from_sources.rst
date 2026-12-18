@@ -82,7 +82,7 @@ Finally you just need to run the installation script. You have two options:
 
 .. TIP::
 
-    The ``buildlocal`` script allows to disable the installation of
+    The ``buildlocal`` script allows disabling the installation of
     components. The options can be found in the command help:
 
     .. code-block:: console
@@ -185,7 +185,7 @@ in again to end the installation process.
 
 .. CAUTION::
 
-    Using Ubuntu version 18.04 or higher requires to comment the following
+    Using Ubuntu version 18.04 or higher requires commenting the following
     lines in your ``.bashrc`` in order to have the appropriate environment
     after logging out and back again (which in these distributions it must be
     from the complete system (e.g. gnome) not only from the terminal,

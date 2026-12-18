@@ -71,9 +71,16 @@ The following lines provide an example of its execution.
     ----------------- Executing simple.py --------------------------
 
     WARNING: COMPSs Properties file is null. Setting default values
-    [(983)    API]  -  Starting COMPSs Runtime v3.4(build 20231107-1626.rfd920cb7d4a03b1e84725271049e91f5de261e8c)
+    [(983)    API]  -  Starting COMPSs Runtime v3.4
     Initial counter value is 1
     Final counter value is 2
     [(9286)    API]  -  Execution Finished
 
     ------------------------------------------------------------
+
+.. rubric:: See also
+
+This application relies on file parameters (``FILE_INOUT``). See the :ref:`Files
+<Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/01_Task_decorator:Files>`
+section of the Task Parameters reference for the full description of
+file parameters and their directions.

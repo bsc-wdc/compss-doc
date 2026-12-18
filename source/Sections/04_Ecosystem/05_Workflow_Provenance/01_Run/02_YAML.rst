@@ -263,7 +263,7 @@ describe the individuals that wrote the source code of the application. For each
 - ``orcid`` refers to the ORCID identifier of the author. The IDs can be found and created at https://orcid.org/
 
 - ``ror`` refers to the Research Organization Registry (ROR) identifier for an institution.
-  They can be found at http://ror.org/
+  They can be found at https://ror.org/
 
 .. WARNING::
 

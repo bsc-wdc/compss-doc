@@ -16,7 +16,7 @@ results, and details on the environment where the application was run). This is 
 and Java COMPSs applications. More technical details on how Provenance is generated in COMPSs using a lightweight approach
 that does not introduce overhead to the workflow execution can be found in the paper:
 
-- `Automatic, Efficient and Scalable Provenance Registration for FAIR HPC Workflows <http://dx.doi.org/10.1109/WORKS56498.2022.00006>`_ (`Slides <https://zenodo.org/record/7701868>`_)
+- `Automatic, Efficient and Scalable Provenance Registration for FAIR HPC Workflows <https://dx.doi.org/10.1109/WORKS56498.2022.00006>`_ (`Slides <https://zenodo.org/record/7701868>`_)
 
 Provenance information can be useful for a number of things, including **Governance, Reproducibility, Replicability, Traceability,
 or Knowledge Extraction**, among others.

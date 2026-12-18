@@ -22,10 +22,10 @@ The development of this software has been supported by the following institution
 * 2014-SGR-1051
 * 2017-SGR-01414
 * 2021-SGR-00412
-* CECH project, co-funded with 50% by the European Regional Development Fund under the framework of the ERFD Operative Programme for Catalunya 2014-2020.
+* CECH project, co-funded with 50% by the European Regional Development Fund under the framework of the ERDF Operative Programme for Catalunya 2014-2020.
 
-|:flag_es:| Spanish Ministry for the Digital Processing and Civil Service and the European Union - NextGenerationEU (PRTR and MRR)
-##################################################################################################################################
+|:flag_es:| Spanish Ministry for the Digital Transformation and the Civil Service and the European Union - NextGenerationEU (PRTR and MRR)
+##########################################################################################################################################
 
 * UNICO I+D Cloud COLMENA project
 
@@ -63,6 +63,9 @@ The development of this software has been supported by the following institution
 * Horizon EuroHPC JU CEEC project (Contract 101093393)
 * Horizon EuroHPC JU DARE project (Contract 101202459)
 * Horizon EuroHPC JU SEANERGYS (Contract 101177590)
+* Horizon EuroHPC JU EuroQHPC-I (Contract 101159808)
+* Horizon Europe Earth-AID project (Contract 101291194)
+* Horizon Europe AI4SOCIAL+ project (Contract 101292886)
 
 |:classical_building:| Other entities
 #####################################

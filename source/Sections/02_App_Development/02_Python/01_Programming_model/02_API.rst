@@ -67,7 +67,7 @@ compss_wait_on_any(collection, mode="r" | "rw")
 compss_wait_on_generator(collection, mode="r" | "rw")
    Returns an iterator that yields the future objects contained in
    *collection* as they become available, that is, in completion order
-   instead of submission order. It allows to start processing each result
+   instead of submission order. It allows processing each result
    as soon as its task finishes, rather than waiting for all of them.
    It can have an optional string parameter *mode*, which defaults to *rw*,
    with the same meaning as in *compss_wait_on*.
@@ -225,7 +225,7 @@ order in which the tasks were submitted.
     programmer **should not use relative imports** in the code. Relative imports
     can lead to ambiguous code and they are discouraged in Python, as
     explained in:
-    http://docs.python.org/2/faq/programming.html#what-are-the-best-practices-for-using-import-in-a-module
+    https://docs.python.org/2/faq/programming.html#what-are-the-best-practices-for-using-import-in-a-module
 
 
 Local Decorator
@@ -380,7 +380,7 @@ compss_barrier_group(group_name)
    have finished. If a task of the group has raised a ``COMPSsException``,
    the barrier raises it in the main program so that the user can react to
    the failure (e.g. with a ``try``/``except`` block). Please, refer to the
-   :ref:`Sections/02_App_Development/02_Python/01_Programming_model/01_Decorators/18_Failures_and_exceptions:@on_failure`
+   :ref:`Sections/02_App_Development/02_Python/01_Programming_model/03_Failures_and_exceptions:@on_failure`
    section for further details about failure management with task groups.
 
 compss_cancel_group(group_name)

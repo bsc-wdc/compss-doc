@@ -3,7 +3,7 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-:gitlab_url: http://compss.bsc.es/gitlab/documents/documentation/tree/rtd-documentation/COMPSs_Manuals/rtd
+:gitlab_url: https://gitlab.bsc.es/wdc/compss/documentation
 
 ###########################
 |:wave:| Welcome to COMPSs!
@@ -87,7 +87,7 @@ COMPSs  provides a **programming interface for** the development of the
 of applications **at execution time**.
 
 To improve programming productivity, the **COMPSs programming model** has
-following **characteristics**:
+the following **characteristics**:
 
 - **Agnostic of the actual computing infrastructure:** COMPSs offers a model
   that abstracts the application from the underlying distributed infrastructure.
@@ -110,11 +110,11 @@ following **characteristics**:
 - **No APIs:** In the case of COMPSs applications in Java, the model does not
   require to use any special API call, pragma or construct in the application;
   everything is pure standard Java syntax and libraries.
-  With regard the Python and C/C++ bindings, a small set of API calls should
+  With regard to the Python and C/C++ bindings, a small set of API calls should
   be used on the COMPSs applications.
 
 
-This manual is divided in 10 sections:
+This manual is divided into the following sections:
 
 .. toctree::
    :maxdepth: 1

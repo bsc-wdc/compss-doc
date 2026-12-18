@@ -10,3 +10,24 @@
 .. rubric:: Application Execution
 
 .. include:: /Sections/02_App_Development/03_C/04_Application_execution/01_Application_execution_inc.rst
+
+.. rubric:: Where to go from here
+
+You have run your first C/C++ COMPSs application. The following pages
+take you further, roughly in the order we suggest newcomers read them:
+
+- The :ref:`COMPSs C in a Nutshell
+  <Sections/02_App_Development/03_C/00_COMPSs_C_Nutshell:COMPSs C in a Nutshell>`
+  page for the mental model behind the task definition interface,
+  parameter directions and synchronization.
+- The :ref:`Programming model
+  <Sections/02_App_Development/03_C/01_Programming_model:Programming Model>`
+  reference for the full task definition guide.
+- The :ref:`Application compilation
+  <Sections/02_App_Development/03_C/03_Application_compilation:Application Compilation>`
+  page for packaging the application.
+- The :ref:`Application execution
+  <Sections/02_App_Development/03_C/04_Application_execution:Application Execution>`
+  page for running real applications.
+- The :ref:`C Sample Applications <c_sample_applications>`
+  for full worked examples.

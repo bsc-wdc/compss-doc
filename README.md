@@ -29,186 +29,67 @@ the inherent parallelism of applications at execution time.
 This repository contains the COMPSs documentation ready to be built into
 html (with/for the readTheDocs format).
 
-<!-- SECTIONS -->
+## Where This Documentation Is Published
 
-<!-- BUILDING COMPSS -->
-# Building COMPSs documentation
+| Build                    | URL                                            |
+|--------------------------|------------------------------------------------|
+| Stable — tracks `master` | <https://compss-doc.readthedocs.io/en/stable/> |
+| Latest                   | <https://compss-doc.readthedocs.io/en/latest/> |
 
-Follow the next steps to build COMPSs in your current machine.
+## Repository Layout
 
-**IMPORTANT:** **Steps 1 and 2 have to be done only ONCE** while the next
-steps will have to be repeated in a loop for every documentation modification.
+```text
+documentation/
+├── source/               # The documentation itself (RST pages, images, notebooks)
+│   ├── Sections/         # One numbered folder per major section
+│   └── conf.py           # Sphinx configuration
+├── doc/                  # Build requirements (pip)
+├── scripts/              # Build and environment shell scripts
+├── build/                # Generated output (created by builds, not committed)
+└── Makefile             # Sphinx make targets
+```
 
-## 1. Dependencies
+### Build Scripts
 
-The dependencies **MUST** be installed before building, and it is only necessary once.
+| Script                            | Purpose                                                                        |
+|-----------------------------------|--------------------------------------------------------------------------------|
+| `scripts/build.sh`                | Full local build (HTML + spelling + PDF). Creates the virtualenv on first run. |
+| `scripts/clean.sh`                | Removes the virtualenv, the builds and the temporary files.                    |
+| `scripts/create_venv.sh`          | Creates the `documentation-builder` virtualenv.                                |
+| `scripts/install_dependencies.sh` | Installs the Python requirements into the virtualenv.                          |
+| `scripts/create_conda.sh`         | Creates the conda environment (alternative to the virtualenv).                 |
+| `scripts/activate_conda.sh`       | Activates the conda environment.                                               |
+| `scripts/build_with_conda.sh`     | Builds the documentation using the conda environment.                          |
 
-* System dependencies
+## Documentation Contents
 
-  * For Ubuntu:
+| #  | Section                      | What you will find                                              |
+|----|------------------------------|-----------------------------------------------------------------|
+| 00 | Quickstart                   | Installing COMPSs and creating your first application           |
+| 01 | Installation & Configuration | Dependencies, installation, configuration and post-installation |
+| 02 | Application Development      | Developing COMPSs applications in Java, Python, C and R         |
+| 03 | Execution                    | Executing COMPSs applications                                   |
+| 04 | Ecosystem                    | Tools for monitoring and measuring performance                  |
+| 05 | Sample Applications          | Example applications in Java, Python, C/C++ and R               |
+| 06 | PyCOMPSs Notebooks           | PyCOMPSs tutorial notebooks                                     |
+| 07 | Troubleshooting              | Answers to the most common issues                               |
+| 08 | Tutorial                     | Seven guided tutorials on COMPSs usage                          |
+| 09 | Success Stories              | Research fields where COMPSs is used successfully               |
 
-    ```bash
-    sudo apt-get install python3 pandoc myspell-en
-    python3 -m pip install virtualenv
-    ```
-
-  * For OpenSuse:
-
-    ```bash
-    sudo zypper install python3 pandoc myspell-en
-    python3 -m pip install virtualenv
-    ```
-
-## 2. Clone the current repository
+## Building Locally
 
 ```bash
-git clone https://gitlab.bsc.es/wdc/documents/documentation.git
+./scripts/build.sh
 ```
 
-## 3. Go to the documentation folder
+Then open `build/html/index.html`. The full workflow — branching, reviewing,
+merging and publishing — lives in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-```bash
-cd documentation/COMPSs_documentation
-```
+## Contributing
 
-## 4. Add/modify/remove documentation contents
-
-### 4.1. Create a new branch
-
-First, create a git branch with a name describing the work:
-
-```bash
-git checkout -b "BRANCH_NAME"
-```
-
-### 4.1. Update the sources
-
-* Add new contents:
-    1. Go to `source/Sections/` and locate the place where you want to add
-    a new file.
-    2. Add a new file with `.rst` extension.
-    3. Populate the file with the new content.
-    4. Add a reference to the new file in the section index.
-* Modify existing documentation:
-    1. Go to `source/Sections/` and locate the file that you want to modify.
-    2. Edit the file.
-* Remove contents:
-    1. Go to `source/Sections/` and locate the file that you want to delete.
-    2. Delete the file
-    3. Remove the reference to the file on its section index.
-
-**The structure convention:**
-
-```markdown
-####################################
-Part -- Number Signs above and below
-####################################
-
-************************************
-Chapter -- Asterisks above and below
-************************************
-
-Title -- Number Signs
-#####################
-
-Subtitle -- Asterisks
-*********************
-
-Section -- Equal Signs
-======================
-
-Subsection -- Hyphens
----------------------
-
-Subsubsection -- Circumflex
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Paragraph -- Double Quotes
-""""""""""""""""""""""""""
-```
-
-### 4.2 Build the documentation
-
-This step builds the documentation so that it can be checked locally.
-Execute:
-
-```bash
-./build.sh
-```
-
-**IMPORTANT:** The building output remarks any issue with **RED** lines. Please, **MAKE SURE TO FIX ALL OF THEM BEFORE CONTINUING**.
-
-And visualize the output:
-
-```bash
-firefox build/html/index.html
-```
-
-### 4.3 Commit the changes
-
-Now add the changes, commit them, and push it to gitlab:
-
-```bash
-git add ./sources/path/to/modifications
-git commit -m "Message describing the changes"
-git push -u origin BRANCH_NAME
-```
-
-**IMPORTANT:** Go back to step 4.1 in order to do the next modification within
-the same git branch. Each loop across these three steps is intended to contain
-a specific action on the documentation.
-
-### 4.4 Rebase the branch
-
-Once all modifications have been committed, it is time to rebase the branch
-to ensure that all changes do not have conflict when merging.
-
-```bash
-git pull --rebase origin master
-```
-
-If the rebase ends successfully, go to step 4.5.
-Otherwise, if conflicts appear, please, fix them and iterate over:
-
-```bash
-git add ./path/to/modified/files
-git rebase --continue
-```
-
-### 4.5 Merge the branch
-
-1. Go to documentation's gitlab (<https://gitlab.bsc.es/wdc/documents/documentation>).
-2. Create a new merge request for your branch.
-3. Click on merge.
-
-And the branch should be merged in or internal gitlab repository.
-
-## 5. Publish the documentation
-
-In order to make the modifications visible to the public, the next step
-is to launch the `compss-doc-github-mirroring` job in Jenkins:
-
-1. Go to Jenkins `compss-doc-github-mirroring` job:
-<https://compss.bsc.es/jenkins/view/Mirrorings/job/compss-doc-github-mirroring/>
-2. Click on `Build with Parameters` (left panel).
-3. Click on `Ejecución`
-
-This triggers the mirror of our internal gitlab reporitory (for the master)
-branch into the public github repository.
-
-ReadTheDocs is already configured to detect any modification in the github
-repository, so it will update the documentation automatically. This process
-usually takes from 2-5 minutes. You can check the progress going to ReadTheDocs
-and login with the COMPSs user (user and pass available in the documentation
-wiki) and look into `Compilations`.
-
-## 6. Clean local files
-
-Once the whole process is finished, you can clean all your local folder (removes the virtual environment, built documentation and temporary files):
-
-```bash
-./clean.sh
-```
+All contributions follow the issue-first workflow described in
+[CONTRIBUTING.md](CONTRIBUTING.md): open a GitLab issue, create the branch and
+merge request from it, edit, build, and merge when CI is green.
 
 # Contact
 
@@ -219,6 +100,3 @@ Workflows and Distributed Computing Group (WDC)
 Department of Computer Science (CS)
 
 Barcelona Supercomputing Center (BSC)
-
-<!-- LINKS -->
-[1](http://compss.bsc.es)

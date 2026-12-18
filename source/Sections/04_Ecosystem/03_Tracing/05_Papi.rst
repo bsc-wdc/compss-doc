@@ -32,7 +32,7 @@ detected in the Extrae config report:
 PAPI installation and requirements depend on the OS. On Ubuntu 14.04 it
 is available under *papi-tools* package; on OpenSuse *libpapi*, *papi* and
 *papi-devel* packages. For more information check
-https://icl.cs.utk.edu/projects/papi/wiki/Installing_PAPI.
+https://github.com/icl-utk-edu/papi/wiki/Downloading-and-Installing-PAPI.
 
 Extrae only supports 8 active hardware counters at the same time. Both
 basic and advanced mode have the same default counters list:
@@ -102,5 +102,4 @@ PAPI_FP_INS
 
 To further customize the tracked counters, modify the XML to suit your
 needs. For more information about Extrae's XML
-configuration refer to
-https://www.bsc.es/computer-sciences/performance-tools/trace-generation/extrae/extrae-user-guide.
+configuration refer to https://tools.bsc.es/doc/html/extrae/.

@@ -3,7 +3,7 @@
 
 The ``@compss`` (or ``@COMPSs``) decorator shall be used to define that a task is
 going to be a COMPSs application (:numref:`compss_task_python`).
-It enables to have nested COMPSs applications.
+It enables having nested COMPSs applications.
 
 Definition
 ----------

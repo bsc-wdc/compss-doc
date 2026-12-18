@@ -13,7 +13,7 @@ file, and how to adjust the view to display the data properly.
 
 For further information about Paraver, please visit the following site:
 
-http://www.bsc.es/computer-sciences/performance-tools/paraver
+https://tools.bsc.es/paraver
 
 Trace Loading
 =============
@@ -49,7 +49,7 @@ the available configurations can be found in
 :ref:`Sections/04_Ecosystem/03_Tracing/06_Paraver_configs:Paraver: configurations`.
 
 The following guide uses a kmeans trace (result from executing the
-:ref:`Sections/05_Sample_Applications/02_Python/03_kmeans:KMeans` sample code with
+:ref:`Sections/05_Sample_Applications/02_Python/03_KMeans:KMeans` sample code with
 the ``--tracing`` flag.) with the *compss_tasks.cfg* configuration file as an
 example to illustrate the basic usage of Paraver. After accepting the load of
 the configuration file, another window appears showing the view.

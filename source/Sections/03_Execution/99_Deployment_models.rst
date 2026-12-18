@@ -19,7 +19,7 @@ on their drawbacks. So that you can decide which of them best fits your needs.
         This section is intended to show how to execute the COMPSs applications deploying
         COMPSs as a master-worker structure.
 
-        [TODO]
+        [TODO] : Detailed deployment instructions for this model are not yet documented.
 
         [ADD FIGURE]
 
@@ -87,7 +87,7 @@ on their drawbacks. So that you can decide which of them best fits your needs.
         hierarchy; thus, one of its nodes can act as the gateway to receive external requests and share
         the workload across the whole system.
 
-        .. figure:: ./Figures/agents_infra_example.png
+        .. figure:: ./03_Agents/Figures/agents_infra_example.png
             :alt: Agents hierarchy example
             :align: center
             :width: 500px
@@ -103,11 +103,11 @@ on their drawbacks. So that you can decide which of them best fits your needs.
         .. grid-item:: **Why choose Master-Worker?**
             :outline:
 
-            [TODO]
+            [TODO] : Comparison guidelines for this model are not yet documented.
 
         .. grid-item:: **Why choose Agents?**
             :outline:
 
-            [TODO]
+            [TODO] : Comparison guidelines for this model are not yet documented.
 
     :octicon:`ellipsis` For more information, please check the :ref:`Sections/03_Execution/99_Deployment_models:Deployment Models` Section.

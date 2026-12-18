@@ -6,7 +6,7 @@ Configure SSH passwordless
 By default, COMPSs uses SSH libraries for communication between nodes.
 Consequently, after COMPSs is installed on a set of machines, the SSH
 keys must be configured on those machines so that COMPSs can establish
-passwordless connections between them. This requires to install the
+passwordless connections between them. This requires installing the
 OpenSSH package (if not present already) and follow these steps **on
 each machine**:
 

@@ -1,0 +1,43 @@
+# CI for the COMPSs documentation.
+#
+# Pipelines are created only for:
+#   - Merge requests targeting master (gate for merging)
+#   - Pushes to master (post-merge validation)
+#
+# Jobs run in a clean Docker container, built from ci/Dockerfile and pushed
+# to the project Container Registry:
+#
+#   registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
+#
+# To update the image (e.g. after changing doc dependencies), see ci/Dockerfile.
+
+workflow:
+  rules:
+    # MRs targeting master only
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
+    # Pushes to master
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+docs:html:
+  tags: [doc]
+  image: registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
+  script:
+    - sphinx-build -b html source build/html
+    - sphinx-build -b spelling source build/spelling
+    - test -f build/html/index.html
+
+docs:pdf:
+  tags: [doc]
+  image: registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
+  script:
+    - sphinx-build -b latex source build/latex
+    - make -C build/latex all-pdf
+    - test -f build/latex/COMPSs.pdf
+
+docs:linkcheck:
+  # Advisory only: sphinx exits 1 on the corpus's pre-existing broken external links
+  tags: [doc]
+  image: registry.gitlab.bsc.es/wdc/compss/documentation/ci:latest
+  allow_failure: true
+  script:
+    - sphinx-build -b linkcheck source build/linkcheck

@@ -15,7 +15,7 @@ Tools enablers:
                                           Supported values:
                                             - true|false                Enable tracing using extrae's backend or disable.
                                             - <backend>[,<backend>...]  Comma-separated list of tracing backends
-                                                  (e.g., "extrae,monitor").
+                                                                        (e.g., "extrae,monitor").
   --monitoring=<int>, --monitoring, -m    Period between monitoring samples (milliseconds)
                                           When no value is provided it is set to 2000
                                           Default: 0
@@ -130,9 +130,9 @@ Advanced options:
   --classpath=<path>                      Path for the application classes / modules
                                           Default: Working Directory
   --appdir=<path>                         Path for the application class folder.
-                                          Default: /home/user/gitlab/documentation/COMPSs_Manuals
+                                          Default: /home/user
   --pythonpath=<path>                     Additional folders or paths to add to the PYTHONPATH
-                                          Default: /home/user/gitlab/documentation/COMPSs_Manuals
+                                          Default: /home/user
   --env_script=<path>                     Path to the script file where the application environment variables are defined.
                                           COMPSs sources this script before running the application.
                                           Default: Empty

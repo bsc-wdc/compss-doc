@@ -764,7 +764,7 @@ number of iterations set to 10.
     ----------------- Executing kmeans.R --------------------------
 
     Welcome to Extrae 3.8.3
-    [(1352)    API]  -  Starting COMPSs Runtime v3.4 (build 20250513-0839.rfcc8f551ada00b095448810eee6b34a1baca40f8)
+    [(1352)    API]  -  Starting COMPSs Runtime v<version>
     COMPSs started!
     Doing iteration #1/10. Iteration time: 44,889
     Doing iteration #2/10. Iteration time: 32,095
@@ -797,3 +797,12 @@ to the convergence/max iterations check.
    :width: 75.0%
 
    R kmeans tasks graph
+
+.. rubric:: See also
+
+This application runs the clustering algorithm in iterations with
+synchronization points between them. See the :ref:`Task Selection
+<Sections/02_App_Development/04_R/01_Programming_model/01_Decorators/01_Task_selection:Task Selection>`
+reference for the full description of task decorators, and the :ref:`API
+<Sections/02_App_Development/04_R/01_Programming_model/02_API:API>`
+page for synchronization functions.
